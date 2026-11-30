@@ -1,0 +1,9418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>FIG ★ THE INTERNET WAS A MISTAKE</title>
+
+  <style>
+    /* =========================================================
+       FIG'S BLOG
+       THE NINTH ROOM
+
+       punk zine + 2000s social media + gossip landfill
+
+       IMPORTANT:
+       this page is SUPPOSED to look handmade,
+       cluttered, crooked, loud and slightly irresponsible.
+    ========================================================= */
+
+    :root {
+      --pink: #f58bb8;
+      --hot-pink: #ff2f86;
+      --acid-pink: #ff6eaf;
+      --baby-pink: #ffd4e5;
+
+      --blue: #78c4e7;
+      --deep-blue: #177ea9;
+      --ice-blue: #dff7ff;
+
+      --yellow: #f3d149;
+      --acid-yellow: #fff45d;
+
+      --burgundy: #76213d;
+      --blood: #9b2145;
+      --deep-red: #40101f;
+
+      --cream: #fff0c7;
+      --paper: #fffdf4;
+      --dirty-paper: #ead8ad;
+
+      --brown: #6f4931;
+
+      --black: #141113;
+      --soft-black: #252024;
+
+      --gray: #777075;
+      --light-gray: #ded8dc;
+    }
+
+
+    /* =========================================================
+       RESET
+    ========================================================= */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+
+      overflow-x: hidden;
+
+      color: var(--black);
+
+      font-family:
+        Verdana,
+        Arial,
+        Helvetica,
+        sans-serif;
+
+      font-size: 12px;
+
+      background:
+        radial-gradient(
+          circle at 10px 10px,
+          rgba(255,255,255,.11) 1px,
+          transparent 1.5px
+        ),
+        radial-gradient(
+          circle at 35px 26px,
+          rgba(245,139,184,.18) 2px,
+          transparent 3px
+        ),
+        linear-gradient(
+          135deg,
+          #2e0d19,
+          var(--deep-red) 45%,
+          #181014
+        );
+
+      background-size:
+        27px 27px,
+        49px 49px,
+        auto;
+    }
+
+    body::before {
+      content: "";
+
+      position: fixed;
+      inset: 0;
+
+      pointer-events: none;
+
+      z-index: 9999;
+
+      opacity: .055;
+
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          white 3px
+        );
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: var(--deep-blue);
+      font-weight: bold;
+    }
+
+    a:hover {
+      color: var(--hot-pink);
+    }
+
+    ::selection {
+      background: var(--hot-pink);
+      color: white;
+    }
+
+
+    /* =========================================================
+       ACCESSIBILITY
+    ========================================================= */
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+    }
+
+    .skip-link:focus {
+      left: 10px;
+      top: 10px;
+
+      z-index: 10000;
+
+      padding: 10px;
+
+      border: 4px solid black;
+
+      background: var(--yellow);
+      color: black;
+    }
+
+
+    /* =========================================================
+       TOP WARNING
+    ========================================================= */
+
+    .warning-marquee {
+      overflow: hidden;
+      white-space: nowrap;
+
+      border-bottom: 4px solid black;
+
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          var(--yellow),
+          var(--yellow) 14px,
+          black 14px,
+          black 18px
+        );
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .warning-marquee span {
+      display: inline-block;
+      min-width: max-content;
+
+      padding:
+        6px 0
+        6px 100%;
+
+      background: var(--yellow);
+
+      animation:
+        warningScroll
+        27s linear
+        infinite;
+    }
+
+    @keyframes warningScroll {
+      to {
+        transform:
+          translateX(-100%);
+      }
+    }
+
+
+    /* =========================================================
+       SITE
+    ========================================================= */
+
+    .site-shell {
+      width: 1140px;
+
+      max-width:
+        calc(100% - 18px);
+
+      margin:
+        20px auto
+        120px;
+
+      border: 6px solid black;
+
+      background: var(--paper);
+
+      box-shadow:
+        15px 15px 0
+        rgba(0,0,0,.33);
+    }
+
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    .site-header {
+      position: relative;
+
+      overflow: hidden;
+
+      border-bottom: 5px solid black;
+
+      background:
+        repeating-linear-gradient(
+          90deg,
+          #111,
+          #111 36px,
+          #26191f 36px,
+          #26191f 72px
+        );
+
+      color: white;
+    }
+
+    .site-header::after {
+      content:
+        "NO ADULT SUPERVISION ★ NO ADULT SUPERVISION ★";
+
+      position: absolute;
+
+      right: -50px;
+      bottom: -8px;
+
+      color:
+        rgba(255,255,255,.06);
+
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 60px;
+
+      transform:
+        rotate(-4deg);
+
+      pointer-events: none;
+    }
+
+    .header-top {
+      position: relative;
+
+      z-index: 2;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 18px;
+
+      padding: 13px 16px;
+    }
+
+    .logo {
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 39px;
+
+      letter-spacing: -2px;
+
+      transform:
+        rotate(-1deg);
+
+      text-shadow:
+        4px 4px 0
+        var(--burgundy);
+    }
+
+    .logo .pink {
+      color: var(--hot-pink);
+    }
+
+    .logo .yellow {
+      color: var(--yellow);
+    }
+
+    .logo small {
+      display: block;
+
+      margin-top: -4px;
+
+      color: var(--blue);
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 9px;
+
+      letter-spacing: 1px;
+
+      text-shadow: none;
+    }
+
+
+    /* =========================================================
+       SEARCH
+    ========================================================= */
+
+    .fake-search {
+      display: flex;
+
+      align-items: center;
+
+      gap: 5px;
+
+      padding: 5px;
+
+      border: 3px solid white;
+
+      background: var(--burgundy);
+
+      transform:
+        rotate(1deg);
+    }
+
+    .fake-search label {
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 9px;
+
+      font-weight: bold;
+    }
+
+    .fake-search input {
+      width: 175px;
+
+      border: 2px inset #aaa;
+
+      background: white;
+
+      padding: 3px 5px;
+    }
+
+    .fake-search button {
+      border: 2px outset white;
+
+      background: var(--yellow);
+
+      padding: 4px 8px;
+
+      font-size: 9px;
+    }
+
+
+    /* =========================================================
+       OLD NAV
+    ========================================================= */
+
+    .old-nav {
+      position: relative;
+
+      z-index: 2;
+
+      padding: 6px 8px;
+
+      text-align: center;
+
+      background: var(--blue);
+
+      font-size: 10px;
+    }
+
+    .old-nav a {
+      display: inline-block;
+
+      padding: 0 9px;
+
+      color: #0e4561;
+
+      text-decoration: none;
+
+      border-right:
+        1px solid #337d99;
+    }
+
+    .old-nav a:last-child {
+      border-right: 0;
+    }
+
+
+    /* =========================================================
+       STICKY JUMP MENU
+    ========================================================= */
+
+    .jump-menu {
+      position: sticky;
+      top: 0;
+
+      z-index: 800;
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      justify-content: center;
+
+      background: black;
+
+      border-bottom:
+        4px solid var(--hot-pink);
+    }
+
+    .jump-menu a {
+      padding: 7px 10px;
+
+      color: white;
+
+      text-decoration: none;
+
+      border-right:
+        1px solid #444;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 9px;
+    }
+
+    .jump-menu a:nth-child(3n) {
+      color: var(--yellow);
+    }
+
+    .jump-menu a:hover {
+      background: var(--hot-pink);
+      color: black;
+    }
+
+
+    /* =========================================================
+       PROFILE HERO
+    ========================================================= */
+
+    .profile-hero {
+      position: relative;
+
+      overflow: hidden;
+
+      display: grid;
+
+      grid-template-columns:
+        205px
+        minmax(0,1fr)
+        245px;
+
+      gap: 19px;
+
+      padding: 23px;
+
+      border-bottom:
+        6px solid black;
+
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          var(--pink),
+          var(--pink) 15px,
+          #eb78a6 15px,
+          #eb78a6 30px
+        );
+    }
+
+    .profile-hero::before {
+      content:
+        "HISS HISS HISS HISS HISS";
+
+      position: absolute;
+
+      right: -70px;
+      top: 10px;
+
+      color:
+        rgba(255,255,255,.24);
+
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 74px;
+
+      transform:
+        rotate(7deg);
+    }
+
+    .profile-photo-wrap {
+      position: relative;
+
+      z-index: 2;
+    }
+
+    .profile-photo {
+      display: block;
+
+      width: 198px;
+      height: 198px;
+
+      object-fit: cover;
+
+      border: 6px solid black;
+
+      background: white;
+
+      transform:
+        rotate(-2deg);
+
+      box-shadow:
+        9px 9px 0
+        var(--yellow);
+    }
+
+    .online-sticker {
+      position: absolute;
+
+      right: -11px;
+      bottom: -15px;
+
+      padding: 5px 8px;
+
+      border: 3px solid black;
+
+      background: var(--acid-yellow);
+      color: var(--burgundy);
+
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 14px;
+
+      transform:
+        rotate(7deg);
+    }
+
+    .profile-main {
+      position: relative;
+
+      z-index: 2;
+    }
+
+    .profile-name {
+      margin: 0;
+
+      color: var(--cream);
+
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 69px;
+
+      line-height: .85;
+
+      letter-spacing: -2px;
+
+      text-shadow:
+        5px 5px 0 black,
+        -1px -1px 0 black;
+    }
+
+    .handle {
+      display: inline-block;
+
+      margin-top: 13px;
+
+      padding: 5px 9px;
+
+      background: black;
+      color: var(--yellow);
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-weight: bold;
+
+      transform:
+        rotate(-1deg);
+    }
+
+    .profile-bio {
+      max-width: 600px;
+
+      margin-top: 13px;
+
+      padding: 10px 12px;
+
+      border: 3px dashed black;
+
+      background:
+        rgba(255,253,244,.92);
+
+      font-size: 11px;
+
+      font-weight: bold;
+
+      line-height: 1.55;
+
+      transform:
+        rotate(.3deg);
+    }
+
+    .bio-warning {
+      display: inline-block;
+
+      margin-top: 10px;
+
+      padding: 5px 8px;
+
+      border: 2px solid black;
+
+      background: var(--burgundy);
+      color: white;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 9px;
+
+      font-weight: bold;
+
+      transform:
+        rotate(-1deg);
+    }
+
+
+    /* =========================================================
+       PROFILE STATS
+    ========================================================= */
+
+    .profile-stats {
+      position: relative;
+
+      z-index: 2;
+
+      padding: 10px;
+
+      border: 4px solid black;
+
+      background: var(--cream);
+
+      box-shadow:
+        7px 7px 0
+        var(--deep-blue);
+
+      transform:
+        rotate(1deg);
+    }
+
+    .profile-stats h2 {
+      margin:
+        0 0 7px;
+
+      color: var(--burgundy);
+
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 18px;
+    }
+
+    .stat {
+      padding: 5px 0;
+
+      border-bottom:
+        1px dotted var(--brown);
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 9px;
+    }
+
+    .stat:last-child {
+      border-bottom: 0;
+    }
+
+
+    /* =========================================================
+       FLOATING NOTES
+    ========================================================= */
+
+    .floating-note {
+      position: fixed;
+
+      z-index: 60;
+
+      padding: 5px 7px;
+
+      border: 3px solid black;
+
+      box-shadow:
+        4px 4px 0
+        rgba(0,0,0,.35);
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 9px;
+
+      font-weight: bold;
+
+      pointer-events: none;
+    }
+
+    .note-one {
+      top: 210px;
+      right: 12px;
+
+      background: var(--hot-pink);
+      color: white;
+
+      transform:
+        rotate(9deg);
+    }
+
+    .note-two {
+      top: 430px;
+      left: 8px;
+
+      background: var(--blue);
+
+      transform:
+        rotate(-7deg);
+    }
+
+    .note-three {
+      bottom: 120px;
+      right: 18px;
+
+      background: var(--yellow);
+
+      transform:
+        rotate(5deg);
+    }
+
+
+    /* =========================================================
+       MAIN GRID
+    ========================================================= */
+
+    .page-grid {
+      display: grid;
+
+      grid-template-columns:
+        310px
+        minmax(0,1fr);
+
+      gap: 17px;
+
+      padding: 16px;
+
+      background:
+        linear-gradient(
+          rgba(255,255,255,.34),
+          rgba(255,255,255,.34)
+        ),
+        var(--cream);
+    }
+
+    .left-rail {
+      align-self: start;
+
+      position: sticky;
+
+      top: 43px;
+    }
+
+    .feed {
+      min-width: 0;
+    }
+
+
+    /* =========================================================
+       MODULES
+    ========================================================= */
+
+    .module {
+      margin-bottom: 13px;
+
+      border:
+        3px solid var(--deep-blue);
+
+      background: white;
+    }
+
+    .module-title {
+      margin: 0;
+
+      padding: 5px 8px;
+
+      background: var(--deep-blue);
+
+      color: white;
+
+      font-size: 11px;
+
+      font-weight: bold;
+    }
+
+    .module-title.pink {
+      background: var(--burgundy);
+    }
+
+    .module-title.yellow {
+      background: var(--yellow);
+      color: black;
+    }
+
+    .module-title.black {
+      background: black;
+      color: var(--hot-pink);
+    }
+
+    .module-body {
+      padding: 8px;
+    }
+
+
+    /* =========================================================
+       FIG RADIO
+    ========================================================= */
+
+    .punk-radio {
+      position: relative;
+
+      overflow: hidden;
+
+      padding: 9px;
+
+      border: 4px solid black;
+
+      background:
+        radial-gradient(
+          circle at 12px 12px,
+          rgba(255,255,255,.07) 2px,
+          transparent 2.5px
+        ),
+        var(--soft-black);
+
+      background-size:
+        26px 26px;
+
+      color: white;
+
+      box-shadow:
+        6px 6px 0
+        var(--hot-pink);
+    }
+
+    .punk-radio::after {
+      content:
+        "LOUD LOUD LOUD LOUD LOUD";
+
+      position: absolute;
+
+      left: -20px;
+      bottom: -9px;
+
+      color:
+        rgba(255,255,255,.04);
+
+      font-family:
+        Impact,
+        sans-serif;
+
+      font-size: 43px;
+
+      transform:
+        rotate(-6deg);
+
+      pointer-events: none;
+    }
+
+    .radio-label {
+      position: relative;
+
+      z-index: 2;
+
+      margin-bottom: 7px;
+
+      color: var(--yellow);
+
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 21px;
+    }
+
+    .radio-screen {
+      position: relative;
+
+      z-index: 2;
+
+      padding: 7px;
+
+      border: 3px inset #777;
+
+      background: black;
+
+      color: #8eff74;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 9px;
+
+      line-height: 1.5;
+    }
+
+    .radio-screen strong {
+      color: var(--yellow);
+    }
+
+    .radio-note {
+      margin-top: 5px;
+
+      color: var(--pink);
+
+      font-weight: bold;
+    }
+
+    .spotify-wrap {
+      position: relative;
+
+      z-index: 2;
+
+      margin: 8px 0;
+
+      border: 3px solid black;
+
+      background: black;
+
+      box-shadow:
+        4px 4px 0
+        var(--blue);
+    }
+
+    #figMusicPlayer {
+      display: block;
+
+      width: 100%;
+
+      height: 152px;
+
+      border: 0;
+
+      background: black;
+    }
+
+    .mixtape-label {
+      position: relative;
+
+      z-index: 2;
+
+      margin: 9px 0;
+
+      padding: 6px 7px;
+
+      border:
+        2px dashed black;
+
+      background: var(--cream);
+
+      color: var(--burgundy);
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 8px;
+
+      font-weight: bold;
+
+      transform:
+        rotate(.4deg);
+    }
+
+    .mixtape-label strong {
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 16px;
+    }
+
+    .track-list {
+      position: relative;
+
+      z-index: 2;
+
+      display: grid;
+
+      gap: 5px;
+    }
+
+    .track-button {
+      display: grid;
+
+      grid-template-columns:
+        30px
+        minmax(0,1fr);
+
+      gap: 6px;
+
+      align-items: center;
+
+      width: 100%;
+
+      padding: 5px;
+
+      border: 3px solid black;
+
+      background: var(--paper);
+
+      color: black;
+
+      text-align: left;
+
+      box-shadow:
+        2px 2px 0 #777;
+
+      transition:
+        transform .1s ease,
+        background .1s ease;
+    }
+
+    .track-button:hover {
+      transform:
+        translateX(3px)
+        rotate(-.3deg);
+
+      background: var(--yellow);
+    }
+
+    .track-button.active {
+      background: var(--hot-pink);
+      color: white;
+
+      box-shadow:
+        3px 3px 0
+        var(--blue);
+    }
+
+    .track-number {
+      display: grid;
+
+      place-items: center;
+
+      width: 29px;
+      height: 29px;
+
+      border: 2px solid black;
+
+      background: var(--yellow);
+      color: black;
+
+      font-family:
+        Impact,
+        sans-serif;
+
+      font-size: 13px;
+
+      transform:
+        rotate(-4deg);
+    }
+
+    .track-button.active
+    .track-number {
+      background: black;
+      color: var(--yellow);
+    }
+
+    .track-title {
+      display: block;
+
+      font-family:
+        "Arial Black",
+        Arial,
+        sans-serif;
+
+      font-size: 9px;
+
+      line-height: 1.15;
+    }
+
+    .track-artist {
+      display: block;
+
+      margin-top: 2px;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 7px;
+
+      opacity: .72;
+    }
+
+    .fig-track-note {
+      position: relative;
+
+      z-index: 2;
+
+      margin-top: 9px;
+
+      padding: 8px;
+
+      border-left:
+        6px solid var(--hot-pink);
+
+      background: var(--paper);
+      color: black;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 9px;
+
+      font-weight: bold;
+
+      line-height: 1.45;
+    }
+
+    .fig-track-note::before {
+      content:
+        "FIG'S REVIEW:";
+
+      display: block;
+
+      margin-bottom: 3px;
+
+      color: var(--burgundy);
+
+      font-family:
+        Impact,
+        sans-serif;
+
+      font-size: 13px;
+    }
+
+    .radio-stickers {
+      position: relative;
+
+      z-index: 2;
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 4px;
+
+      margin-top: 8px;
+    }
+
+    .radio-sticker {
+      padding: 3px 5px;
+
+      border: 2px solid black;
+
+      background: var(--blue);
+
+      color: black;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 7px;
+
+      font-weight: bold;
+
+      transform:
+        rotate(-2deg);
+    }
+
+    .radio-sticker:nth-child(2) {
+      background: var(--yellow);
+
+      transform:
+        rotate(2deg);
+    }
+
+    .radio-sticker:nth-child(3) {
+      background: var(--hot-pink);
+
+      color: white;
+
+      transform:
+        rotate(-1deg);
+    }
+
+    .radio-sticker:nth-child(4) {
+      background: var(--cream);
+
+      transform:
+        rotate(3deg);
+    }
+
+
+    /* =========================================================
+       CONTACT
+    ========================================================= */
+
+    .contact-grid {
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      border-top:
+        1px solid #aaa;
+
+      border-left:
+        1px solid #aaa;
+    }
+
+    .contact-item {
+      min-height: 37px;
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 5px;
+
+      padding: 5px;
+
+      border-right:
+        1px solid #aaa;
+
+      border-bottom:
+        1px solid #aaa;
+
+      background: #f4f4f4;
+
+      color: var(--deep-blue);
+
+      font-size: 9px;
+
+      font-weight: bold;
+    }
+
+    .contact-icon {
+      display: grid;
+
+      place-items: center;
+
+      flex: 0 0 22px;
+
+      width: 22px;
+      height: 22px;
+
+      border:
+        1px solid var(--burgundy);
+
+      background: var(--pink);
+
+      color: white;
+    }
+
+
+    /* =========================================================
+       TOP 8
+    ========================================================= */
+
+    .top-eight {
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap: 7px;
+    }
+
+    .friend {
+      text-align: center;
+
+      font-size: 8px;
+
+      transform:
+        rotate(-.5deg);
+    }
+
+    .friend:nth-child(even) {
+      transform:
+        rotate(.8deg);
+    }
+
+    .friend img {
+      display: block;
+
+      width: 100%;
+
+      aspect-ratio: 1;
+
+      object-fit: cover;
+
+      border:
+        3px solid var(--deep-blue);
+
+      background: #eee;
+    }
+
+    .friend-name {
+      display: block;
+
+      margin:
+        4px 0 2px;
+
+      color: var(--burgundy);
+
+      font-weight: bold;
+
+      font-size: 9px;
+    }
+
+    .empty-friend {
+      display: grid;
+
+      place-items: center;
+
+      aspect-ratio: 1;
+
+      border:
+        3px dashed #888;
+
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          #eee,
+          #eee 7px,
+          #d7d7d7 7px,
+          #d7d7d7 14px
+        );
+
+      color: #555;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-weight: bold;
+    }
+
+
+    /* =========================================================
+       BLINKIES
+    ========================================================= */
+
+    .blinkie {
+      margin-bottom: 6px;
+
+      padding: 5px;
+
+      border: 3px ridge white;
+
+      background: black;
+
+      color: var(--hot-pink);
+
+      text-align: center;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 9px;
+
+      font-weight: bold;
+    }
+
+    .blinkie:nth-child(2) {
+      background: var(--pink);
+      color: black;
+    }
+
+    .blinkie:nth-child(3) {
+      background: var(--blue);
+      color: white;
+    }
+
+    .blinkie:nth-child(4) {
+      background: var(--yellow);
+      color: var(--burgundy);
+    }
+
+    .blinkie:nth-child(5) {
+      background: var(--burgundy);
+      color: white;
+    }
+
+    .blink {
+      animation:
+        blinkText
+        .75s steps(1)
+        infinite;
+    }
+
+    @keyframes blinkText {
+      50% {
+        opacity: .25;
+      }
+    }
+
+
+    /* =========================================================
+       SECTION BANNERS
+    ========================================================= */
+
+    .punk-banner {
+      position: relative;
+
+      overflow: hidden;
+
+      margin:
+        22px 0 16px;
+
+      padding:
+        16px 13px;
+
+      border: 5px solid black;
+
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--yellow),
+          var(--yellow) 19px,
+          black 19px,
+          black 23px
+        );
+
+      box-shadow:
+        8px 8px 0
+        var(--hot-pink);
+
+      transform:
+        rotate(-.35deg);
+    }
+
+    .punk-banner.pink {
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          var(--pink),
+          var(--pink) 13px,
+          var(--hot-pink) 13px,
+          var(--hot-pink) 26px
+        );
+
+      box-shadow:
+        8px 8px 0
+        var(--blue);
+
+      transform:
+        rotate(.4deg);
+    }
+
+    .punk-banner.blue {
+      background:
+        repeating-linear-gradient(
+          90deg,
+          var(--blue),
+          var(--blue) 18px,
+          var(--deep-blue) 18px,
+          var(--deep-blue) 26px
+        );
+
+      box-shadow:
+        8px 8px 0
+        var(--yellow);
+    }
+
+    .punk-banner span {
+      display: inline-block;
+
+      padding:
+        6px 10px;
+
+      background: black;
+
+      color: white;
+
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 29px;
+
+      transform:
+        rotate(-1deg);
+    }
+
+
+    /* =========================================================
+       FEED POSTS
+    ========================================================= */
+
+    .feed-post {
+      position: relative;
+
+      margin-bottom: 15px;
+
+      border: 3px solid black;
+
+      background: white;
+
+      box-shadow:
+        6px 6px 0
+        rgba(0,0,0,.15);
+    }
+
+    .feed-post:nth-of-type(odd) {
+      transform:
+        rotate(-.12deg);
+    }
+
+    .post-head {
+      display: flex;
+
+      align-items: center;
+
+      gap: 8px;
+
+      padding: 7px;
+
+      border-bottom:
+        2px solid black;
+
+      background: var(--ice-blue);
+    }
+
+    .post-pfp {
+      width: 40px;
+      height: 40px;
+
+      object-fit: cover;
+
+      border:
+        2px solid black;
+    }
+
+    .post-user {
+      color: var(--burgundy);
+
+      font-weight: bold;
+    }
+
+    .post-handle {
+      color: #777;
+
+      font-size: 8px;
+    }
+
+    .post-time {
+      margin-left: auto;
+
+      color: #777;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 8px;
+    }
+
+    .post-body {
+      padding: 12px;
+
+      font-size: 12px;
+
+      line-height: 1.5;
+    }
+
+    .post-body.big {
+      font-size: 16px;
+
+      font-weight: bold;
+    }
+
+    .post-body.unhinged {
+      color: var(--burgundy);
+
+      font-family:
+        "Arial Black",
+        Arial,
+        sans-serif;
+
+      font-size: 19px;
+    }
+
+    .reply-block {
+      padding:
+        8px 11px;
+
+      border-top:
+        1px dashed #999;
+
+      background: #fff6ef;
+
+      font-size: 10px;
+
+      line-height: 1.6;
+    }
+
+    .reply-block strong {
+      color: var(--burgundy);
+    }
+
+    .post-actions {
+      display: flex;
+
+      flex-wrap: wrap;
+
+      gap: 5px;
+
+      padding: 6px 9px;
+
+      border-top:
+        1px dotted #aaa;
+
+      background: #f3eeee;
+    }
+
+    .reaction {
+      border: 2px solid #999;
+
+      background: white;
+
+      padding: 3px 7px;
+
+      font-size: 9px;
+    }
+
+    .reaction.active {
+      border-color: black;
+
+      background: var(--yellow);
+    }
+
+
+    /* =========================================================
+       SLANG
+    ========================================================= */
+
+    .slang-wrap {
+      margin: 18px 0;
+
+      border: 5px solid black;
+
+      background: white;
+
+      box-shadow:
+        9px 9px 0
+        var(--blue);
+    }
+
+    .slang-head {
+      padding: 11px;
+
+      border-bottom:
+        5px solid black;
+
+      background: var(--pink);
+    }
+
+    .slang-head h2 {
+      margin: 0;
+
+      color: var(--burgundy);
+
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 35px;
+    }
+
+    .slang-head p {
+      margin:
+        4px 0 0;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 9px;
+
+      font-weight: bold;
+    }
+
+    .slang-grid {
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+    }
+
+    .slang {
+      min-height: 100px;
+
+      padding: 9px;
+
+      border-right:
+        1px solid #aaa;
+
+      border-bottom:
+        1px solid #aaa;
+
+      background: #fff9f3;
+    }
+
+    .slang:nth-child(4n + 1),
+    .slang:nth-child(4n + 4) {
+      background: var(--ice-blue);
+    }
+
+    .slang-word {
+      color: var(--burgundy);
+
+      font-family:
+        "Arial Black",
+        Arial,
+        sans-serif;
+
+      font-size: 14px;
+    }
+
+    .slang-meaning {
+      margin:
+        3px 0 5px;
+
+      font-size: 10px;
+    }
+
+    .slang-example {
+      color: #555;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 9px;
+    }
+
+
+    /* =========================================================
+       GOSSIP
+    ========================================================= */
+
+    .gossip-warning {
+      padding: 10px;
+
+      margin-bottom: 13px;
+
+      border:
+        3px dashed var(--burgundy);
+
+      background: var(--acid-yellow);
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 10px;
+
+      font-weight: bold;
+    }
+
+    .gossip-post .post-head {
+      background: var(--burgundy);
+
+      color: white;
+    }
+
+    .gossip-post .post-user {
+      color: white;
+    }
+
+    .gossip-title {
+      margin-bottom: 7px;
+
+      color: var(--burgundy);
+
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 23px;
+    }
+
+    .receipt {
+      display: inline-block;
+
+      margin-top: 7px;
+
+      padding: 4px 6px;
+
+      border: 2px dashed black;
+
+      background: var(--yellow);
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 8px;
+
+      font-weight: bold;
+
+      transform:
+        rotate(-1deg);
+    }
+
+
+    /* =========================================================
+       ANONYMOUS INBOX
+    ========================================================= */
+
+    .anon-inbox {
+      margin: 16px 0;
+
+      padding: 12px;
+
+      border: 5px solid black;
+
+      background: var(--soft-black);
+      color: white;
+
+      box-shadow:
+        8px 8px 0
+        var(--pink);
+    }
+
+    .anon-inbox h2 {
+      margin:
+        0 0 8px;
+
+      color: var(--yellow);
+
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 29px;
+    }
+
+    .anon-message {
+      margin-bottom: 10px;
+
+      padding: 9px;
+
+      border: 2px solid white;
+
+      background: #2d242a;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 9px;
+
+      line-height: 1.5;
+    }
+
+    .fig-verdict {
+      margin-top: 5px;
+
+      padding: 5px;
+
+      border-left:
+        4px solid var(--hot-pink);
+
+      background: #1a1518;
+
+      color: var(--pink);
+
+      font-weight: bold;
+    }
+
+
+    /* =========================================================
+       INVESTIGATION
+    ========================================================= */
+
+    .investigation {
+      position: relative;
+
+      overflow: hidden;
+
+      margin: 18px 0;
+
+      padding: 17px;
+
+      border: 5px solid black;
+
+      background: #d4b687;
+
+      box-shadow:
+        9px 9px 0
+        var(--burgundy);
+    }
+
+    .investigation::after {
+      content: "";
+
+      position: absolute;
+      inset: 0;
+
+      pointer-events: none;
+
+      opacity: .14;
+
+      background:
+        repeating-linear-gradient(
+          25deg,
+          transparent,
+          transparent 30px,
+          #8d2b3b 31px,
+          #8d2b3b 33px
+        );
+    }
+
+    .investigation h2 {
+      position: relative;
+
+      z-index: 2;
+
+      margin:
+        0 0 13px;
+
+      color: var(--burgundy);
+
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 32px;
+    }
+
+    .evidence-grid {
+      position: relative;
+
+      z-index: 2;
+
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap: 11px;
+    }
+
+    .evidence-card {
+      padding: 10px;
+
+      border: 2px solid black;
+
+      background: var(--paper);
+
+      box-shadow:
+        4px 4px 0
+        rgba(0,0,0,.18);
+
+      transform:
+        rotate(-1deg);
+    }
+
+    .evidence-card:nth-child(even) {
+      transform:
+        rotate(1deg);
+    }
+
+    .evidence-card h3 {
+      margin:
+        0 0 6px;
+
+      color: var(--burgundy);
+
+      font-family:
+        "Arial Black",
+        Arial,
+        sans-serif;
+
+      font-size: 13px;
+    }
+
+    .evidence-card p {
+      margin: 0;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 9px;
+
+      line-height: 1.5;
+    }
+
+
+    /* =========================================================
+       POLL
+    ========================================================= */
+
+    .poll {
+      margin: 16px 0;
+
+      padding: 12px;
+
+      border: 4px solid black;
+
+      background: var(--blue);
+
+      box-shadow:
+        7px 7px 0
+        var(--yellow);
+    }
+
+    .poll h2 {
+      margin:
+        0 0 8px;
+
+      color: #103f55;
+
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 25px;
+    }
+
+    .poll-option {
+      margin: 6px 0;
+
+      padding: 7px;
+
+      border: 2px solid black;
+
+      background: white;
+
+      cursor: pointer;
+    }
+
+    .poll-option:hover {
+      background: var(--yellow);
+    }
+
+    .poll-option.selected {
+      background: var(--hot-pink);
+      color: white;
+    }
+
+
+    /* =========================================================
+       HISTORY
+    ========================================================= */
+
+    .archive {
+      margin: 20px 0;
+
+      padding-left: 15px;
+
+      border-left:
+        7px solid var(--burgundy);
+    }
+
+    .archive-story {
+      position: relative;
+
+      margin-bottom: 20px;
+
+      padding: 12px;
+
+      border: 3px solid black;
+
+      background: white;
+
+      box-shadow:
+        6px 6px 0
+        rgba(0,0,0,.15);
+    }
+
+    .archive-story::before {
+      content: "";
+
+      position: absolute;
+
+      left: -29px;
+      top: 24px;
+
+      width: 17px;
+      height: 17px;
+
+      border: 4px solid black;
+
+      border-radius: 50%;
+
+      background: var(--yellow);
+    }
+
+    .archive-year {
+      display: inline-block;
+
+      padding: 3px 8px;
+
+      background: black;
+      color: var(--yellow);
+
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 21px;
+    }
+
+    .archive-headline {
+      margin:
+        8px 0 6px;
+
+      color: var(--burgundy);
+
+      font-family:
+        "Arial Black",
+        Arial,
+        sans-serif;
+
+      font-size: 19px;
+    }
+
+    .archive-copy {
+      line-height: 1.6;
+    }
+
+    .fig-history-comment {
+      margin-top: 9px;
+
+      padding: 8px;
+
+      border-left:
+        6px solid var(--hot-pink);
+
+      background: #fff1f7;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 10px;
+
+      font-weight: bold;
+    }
+
+
+    /* =========================================================
+       OLD FORUM
+    ========================================================= */
+
+    .old-forum {
+      margin: 18px 0;
+
+      border: 4px solid #555;
+
+      background: #d9d9d9;
+
+      box-shadow:
+        7px 7px 0
+        var(--burgundy);
+
+      font-family:
+        Arial,
+        sans-serif;
+    }
+
+    .forum-top {
+      padding: 6px;
+
+      background: #173e67;
+      color: white;
+
+      font-size: 10px;
+
+      font-weight: bold;
+    }
+
+    .forum-post {
+      display: grid;
+
+      grid-template-columns:
+        120px 1fr;
+
+      border-top:
+        1px solid #888;
+    }
+
+    .forum-user {
+      padding: 8px;
+
+      background: #c8d2dc;
+
+      border-right:
+        1px solid #888;
+
+      font-size: 9px;
+    }
+
+    .forum-copy {
+      padding: 9px;
+
+      background: #eee;
+
+      font-size: 10px;
+
+      line-height: 1.5;
+    }
+
+
+    /* =========================================================
+       NEWS
+    ========================================================= */
+
+    .news-grid {
+      display: grid;
+
+      grid-template-columns:
+        1fr 1fr;
+
+      gap: 11px;
+    }
+
+    .news-card {
+      padding: 10px;
+
+      border: 3px solid black;
+
+      background: var(--paper);
+
+      transform:
+        rotate(-.4deg);
+    }
+
+    .news-card:nth-child(even) {
+      transform:
+        rotate(.5deg);
+    }
+
+    .news-source {
+      color: var(--burgundy);
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 8px;
+
+      font-weight: bold;
+    }
+
+    .news-card h3 {
+      margin: 5px 0;
+
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 18px;
+
+      line-height: 1.1;
+    }
+
+    .news-copy {
+      font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+      font-size: 10px;
+
+      line-height: 1.45;
+    }
+
+    .fig-news {
+      margin-top: 7px;
+
+      padding-top: 5px;
+
+      border-top:
+        1px dashed #888;
+
+      color: var(--burgundy);
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 9px;
+
+      font-weight: bold;
+    }
+
+
+    /* =========================================================
+       IDOLS
+    ========================================================= */
+
+    .idol-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(4,1fr);
+
+      gap: 9px;
+    }
+
+    .idol-card {
+      padding: 5px;
+
+      border: 3px solid black;
+
+      background: var(--cream);
+
+      text-align: center;
+
+      transform:
+        rotate(-1deg);
+
+      box-shadow:
+        4px 4px 0
+        var(--pink);
+    }
+
+    .idol-card:nth-child(even) {
+      transform:
+        rotate(1deg);
+
+      box-shadow:
+        4px 4px 0
+        var(--blue);
+    }
+
+    .idol-card img {
+      display: block;
+
+      width: 100%;
+
+      aspect-ratio: 1;
+
+      object-fit: cover;
+
+      border: 2px solid black;
+    }
+
+    .idol-name {
+      margin-top: 5px;
+
+      color: var(--burgundy);
+
+      font-weight: bold;
+    }
+
+    .idol-copy {
+      margin-top: 3px;
+
+      font-size: 8px;
+    }
+
+
+    /* =========================================================
+       MEMES
+    ========================================================= */
+
+    .meme-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(4,1fr);
+
+      gap: 8px;
+    }
+
+    .meme {
+      padding: 5px;
+
+      border: 3px solid black;
+
+      background: var(--pink);
+
+      transform:
+        rotate(-1deg);
+    }
+
+    .meme:nth-child(2) {
+      background: var(--yellow);
+
+      transform:
+        rotate(1deg);
+    }
+
+    .meme:nth-child(3) {
+      background: var(--blue);
+    }
+
+    .meme:nth-child(4) {
+      background: var(--cream);
+
+      transform:
+        rotate(1deg);
+    }
+
+    .meme img {
+      display: block;
+
+      width: 100%;
+
+      aspect-ratio: 1;
+
+      object-fit: cover;
+
+      border: 2px solid black;
+    }
+
+    .meme-caption {
+      margin-top: 4px;
+
+      text-align: center;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 8px;
+
+      font-weight: bold;
+    }
+
+
+    /* =========================================================
+       CRINGE ARCHIVE
+    ========================================================= */
+
+    .cringe-post {
+      margin: 10px 0;
+
+      padding: 10px;
+
+      border:
+        3px dotted var(--burgundy);
+
+      background: var(--baby-pink);
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 10px;
+    }
+
+    .cringe-year {
+      color: var(--burgundy);
+
+      font-weight: bold;
+    }
+
+
+    /* =========================================================
+       COMMENTS
+    ========================================================= */
+
+    .profile-comment {
+      display: grid;
+
+      grid-template-columns:
+        82px
+        minmax(0,1fr);
+
+      gap: 9px;
+
+      padding: 10px 0;
+
+      border-bottom:
+        1px solid #aaa;
+    }
+
+    .comment-profile {
+      text-align: center;
+
+      font-size: 9px;
+    }
+
+    .comment-profile img {
+      display: block;
+
+      width: 72px;
+      height: 72px;
+
+      margin: 4px auto;
+
+      object-fit: cover;
+
+      border:
+        2px solid var(--deep-blue);
+    }
+
+    .comment-message {
+      padding: 9px;
+
+      border: 1px solid #aaa;
+
+      background: #f4f4f4;
+
+      line-height: 1.55;
+    }
+
+    .comment-date {
+      margin-bottom: 4px;
+
+      color: #777;
+
+      font-size: 8px;
+    }
+
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+
+    .footer {
+      padding: 30px;
+
+      border-top:
+        6px solid black;
+
+      text-align: center;
+
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          var(--yellow),
+          var(--yellow) 15px,
+          #f9df71 15px,
+          #f9df71 30px
+        );
+    }
+
+    .footer h2 {
+      margin: 0;
+
+      color: var(--burgundy);
+
+      font-family:
+        Impact,
+        "Arial Black",
+        sans-serif;
+
+      font-size: 41px;
+    }
+
+    .footer p {
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-weight: bold;
+    }
+
+
+    /* =========================================================
+       KIWI NAV
+    ========================================================= */
+
+    .kiwi-wrap {
+      position: fixed;
+
+      left: 17px;
+      bottom: 17px;
+
+      z-index: 3000;
+    }
+
+    .kiwi-button {
+      width: 72px;
+      height: 72px;
+
+      padding: 0;
+
+      border: 0;
+
+      background: transparent;
+
+      filter:
+        drop-shadow(
+          4px 5px 0
+          rgba(0,0,0,.36)
+        );
+    }
+
+    .kiwi-button:hover {
+      transform:
+        rotate(-9deg)
+        scale(1.07);
+    }
+
+    .kiwi-button img {
+      width: 100%;
+      height: 100%;
+
+      object-fit: contain;
+    }
+
+    .kiwi-menu {
+      display: none;
+
+      position: absolute;
+
+      bottom: 78px;
+      left: 0;
+
+      width: 245px;
+
+      padding: 6px;
+
+      border: 4px solid black;
+
+      background: var(--cream);
+
+      box-shadow:
+        8px 8px 0
+        var(--hot-pink);
+    }
+
+    .kiwi-menu.open {
+      display: block;
+    }
+
+    .kiwi-menu a {
+      display: block;
+
+      padding: 8px;
+
+      border-bottom:
+        1px dashed var(--burgundy);
+
+      color: black;
+
+      text-decoration: none;
+
+      font-family:
+        "Courier New",
+        monospace;
+
+      font-size: 10px;
+    }
+
+    .kiwi-menu a:hover {
+      background: var(--yellow);
+    }
+
+    .kiwi-menu a:last-child {
+      border-bottom: 0;
+    }
+
+
+    /* =========================================================
+       RESPONSIVE
+    ========================================================= */
+
+    @media (max-width: 900px) {
+      .profile-hero {
+        grid-template-columns:
+          185px 1fr;
+      }
+
+      .profile-stats {
+        grid-column:
+          1 / -1;
+
+        transform: none;
+      }
+
+      .page-grid {
+        grid-template-columns:
+          1fr;
+      }
+
+      .left-rail {
+        position: static;
+      }
+
+      .floating-note {
+        display: none;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .header-top {
+        flex-direction: column;
+
+        align-items: flex-start;
+      }
+
+      .fake-search {
+        width: 100%;
+      }
+
+      .fake-search input {
+        flex: 1;
+
+        width: auto;
+      }
+
+      .profile-hero {
+        grid-template-columns:
+          1fr;
+      }
+
+      .profile-photo-wrap {
+        width: 198px;
+
+        margin: auto;
+      }
+
+      .profile-name {
+        font-size: 53px;
+      }
+
+      .slang-grid,
+      .news-grid,
+      .evidence-grid {
+        grid-template-columns:
+          1fr;
+      }
+
+      .idol-grid,
+      .meme-grid {
+        grid-template-columns:
+          1fr 1fr;
+      }
+
+      .jump-menu {
+        position: static;
+      }
+
+      .forum-post {
+        grid-template-columns:
+          90px 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+
+<body>
+
+  <a
+    href="#mainFeed"
+    class="skip-link"
+  >
+    Skip to Fig's feed
+  </a>
+
+
+  <!-- =======================================================
+       WARNING
+  ======================================================== -->
+
+  <div class="warning-marquee">
+
+    <span>
+      ★ PARENTAL ADVISORY:
+      MY MOM LOOKED AT THIS PAGE ONCE AND CUSSED
+      &nbsp;&nbsp;★&nbsp;&nbsp;
+
+      SHE DID NOT APPROVE THE LAYOUT
+      &nbsp;&nbsp;★&nbsp;&nbsp;
+
+      THIS ACCOUNT IS NOT A CONFESSION
+      &nbsp;&nbsp;★&nbsp;&nbsp;
+
+      ANYTHING POSTED AFTER 3AM IS LEGALLY NONE OF YOUR BUSINESS
+      &nbsp;&nbsp;★&nbsp;&nbsp;
+
+      DO NOT CONTACT MY SCHOOL
+      &nbsp;&nbsp;★&nbsp;&nbsp;
+
+      IF YOU'RE HERE BECAUSE I BLOCKED YOU:
+      REFLECT
+      &nbsp;&nbsp;★&nbsp;&nbsp;
+    </span>
+
+  </div>
+
+
+  <!-- =======================================================
+       FLOATING CHAOS
+  ======================================================== -->
+
+  <div class="floating-note note-one">
+    THIS PAGE HAS RECEIPTS
+  </div>
+
+  <div class="floating-note note-two">
+    HISS HISS HISS
+  </div>
+
+  <div class="floating-note note-three">
+    GO SNIFF OUTSIDE
+  </div>
+
+
+  <div class="site-shell">
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header class="site-header">
+
+      <div class="header-top">
+
+        <div class="logo">
+
+          ninth<span class="pink">ROOM</span><span class="yellow">//</span>SOCIAL
+
+          <small>
+            THE INTERNET WAS A MISTAKE
+          </small>
+
+        </div>
+
+
+        <form
+          class="fake-search"
+          onsubmit="return false;"
+        >
+
+          <label for="siteSearch">
+            SEARCH THE MESS:
+          </label>
+
+          <input
+            id="siteSearch"
+            type="text"
+          >
+
+          <button type="submit">
+            GO
+          </button>
+
+        </form>
+
+      </div>
+
+
+      <nav class="old-nav">
+
+        <a href="index.html">
+          Home
+        </a>
+
+        <a href="#friends">
+          Friends
+        </a>
+
+        <a href="#feed">
+          Feed
+        </a>
+
+        <a href="#gossip">
+          Blogs
+        </a>
+
+        <a href="#archive">
+          Archives
+        </a>
+
+        <a href="#news">
+          News
+        </a>
+
+        <a href="#idols">
+          Music
+        </a>
+
+        <a href="#comments">
+          Comments
+        </a>
+
+        <a href="photobooth.html">
+          Pics
+        </a>
+
+      </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+         JUMP MENU
+    ====================================================== -->
+
+    <nav
+      class="jump-menu"
+      aria-label="Fig blog sections"
+    >
+
+      <a href="#profile">
+        PROFILE
+      </a>
+
+      <a href="#friends">
+        TOP 8
+      </a>
+
+      <a href="#slang">
+        SLANG
+      </a>
+
+      <a href="#feed">
+        FEED
+      </a>
+
+      <a href="#gossip">
+        GOSSIP
+      </a>
+
+      <a href="#anon">
+        ANON
+      </a>
+
+      <a href="#investigates">
+        FIG INVESTIGATES
+      </a>
+
+      <a href="#archive">
+        HISTORY
+      </a>
+
+      <a href="#news">
+        ANIMAL NEWS
+      </a>
+
+      <a href="#idols">
+        IDOLS
+      </a>
+
+      <a href="#cringe">
+        CRINGE
+      </a>
+
+      <a href="#comments">
+        COMMENTS
+      </a>
+
+    </nav>
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section
+      class="profile-hero"
+      id="profile"
+    >
+
+      <div class="profile-photo-wrap">
+
+        <img
+          class="profile-photo"
+          src="images/blog/friends/fig-pfp.jpg"
+          alt="Fig's profile picture, a white cat with a moth"
+        >
+
+        <div class="online-sticker">
+          ONLINE NOW!!
+        </div>
+
+      </div>
+
+
+      <div class="profile-main">
+
+        <h1 class="profile-name">
+          FIG ★
+        </h1>
+
+        <div class="handle">
+          @figtheproblemchild
+        </div>
+
+
+        <div class="profile-bio">
+
+          i like coffee,
+          tuna,
+          screenshots,
+          music loud enough to create structural damage,
+          and making situations worse.
+
+          <br><br>
+
+          don't touch my stuff.
+
+          <br>
+
+          if you're here because i blocked you,
+          reflect.
+
+        </div>
+
+
+        <div class="bio-warning">
+          ★ THIS ACCOUNT IS NOT A CONFESSION ★
+        </div>
+
+      </div>
+
+
+      <aside class="profile-stats">
+
+        <h2>
+          USER INFO
+        </h2>
+
+        <div class="stat">
+          <strong>age:</strong>
+          not telling
+        </div>
+
+        <div class="stat">
+          <strong>pronouns:</strong>
+          he/him
+        </div>
+
+        <div class="stat">
+          <strong>location:</strong>
+          the ninth room
+        </div>
+
+        <div class="stat">
+          <strong>status:</strong>
+          alive unfortunately
+        </div>
+
+        <div class="stat">
+          <strong>mood:</strong>
+          malicious but sleepy
+        </div>
+
+        <div class="stat">
+          <strong>currently:</strong>
+          deleting evidence
+        </div>
+
+        <div class="stat">
+          <strong>occupation:</strong>
+          unemployed journalist
+        </div>
+
+        <div class="stat">
+          <strong>views:</strong>
+          00001337
+        </div>
+
+        <div class="stat">
+          <strong>last login:</strong>
+          3 mins ago
+        </div>
+
+      </aside>
+
+    </section>
+
+
+    <!-- =====================================================
+         PAGE GRID
+    ====================================================== -->
+
+    <div class="page-grid">
+
+
+      <!-- ===================================================
+           LEFT RAIL
+      ==================================================== -->
+
+      <aside class="left-rail">
+
+
+        <!-- =================================================
+             FIG'S ACTUAL MUSIC PLAYER
+        ================================================== -->
+
+        <section class="module">
+
+          <h2 class="module-title black">
+            ★ FIG'S ILLEGAL RADIO ★
+          </h2>
+
+          <div class="module-body">
+
+            <div class="punk-radio">
+
+              <div class="radio-label">
+                TURN IT UP.
+              </div>
+
+
+              <div
+                class="radio-screen"
+                aria-live="polite"
+              >
+
+                <strong>
+                  NOW SCREAMING:
+                </strong>
+
+                <br>
+
+                <span id="nowSong">
+                  Celebrity Skin
+                </span>
+
+                —
+
+                <span id="nowArtist">
+                  Hole
+                </span>
+
+                <div
+                  class="radio-note"
+                  id="radioStatus"
+                >
+                  for judging celebrity apologies
+                  while also judging their outfit.
+                </div>
+
+              </div>
+
+
+              <div class="spotify-wrap">
+
+                <iframe
+                  id="figMusicPlayer"
+                  title="Celebrity Skin by Hole"
+                  src="https://open.spotify.com/embed/track/2V4Bc2I962j7acQj1N0PiQ?theme=0"
+                  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                  loading="lazy"
+                ></iframe>
+
+              </div>
+
+
+              <div class="mixtape-label">
+
+                <strong>
+                  FIG'S MIXTAPE #09
+                </strong>
+
+                <br>
+
+                SIDE A:
+                gossip / yelling / being annoying
+
+                <br>
+
+                SIDE B:
+                staring dramatically out the window
+
+              </div>
+
+
+              <div
+                class="track-list"
+                id="trackList"
+              >
+
+
+                <!-- 01 -->
+
+                <button
+                  class="track-button active"
+                  type="button"
+
+                  data-id="2V4Bc2I962j7acQj1N0PiQ"
+
+                  data-song="Celebrity Skin"
+
+                  data-artist="Hole"
+
+                  data-note="for judging celebrity apologies while also judging their outfit."
+                >
+
+                  <span class="track-number">
+                    01
+                  </span>
+
+                  <span>
+
+                    <span class="track-title">
+                      Celebrity Skin
+                    </span>
+
+                    <span class="track-artist">
+                      HOLE
+                      ★ GLAM-GRUNGY MENACE
+                    </span>
+
+                  </span>
+
+                </button>
+
+
+                <!-- 02 -->
+
+                <button
+                  class="track-button"
+                  type="button"
+
+                  data-id="4tf04WrZTy60CawyvueIdK"
+
+                  data-song="Talk"
+
+                  data-artist="beabadoobee"
+
+                  data-note="me when i make a bad decision but aesthetically."
+                >
+
+                  <span class="track-number">
+                    02
+                  </span>
+
+                  <span>
+
+                    <span class="track-title">
+                      Talk
+                    </span>
+
+                    <span class="track-artist">
+                      BEABADOOBEE
+                      ★ FUZZY GUITAR PROBLEM
+                    </span>
+
+                  </span>
+
+                </button>
+
+
+                <!-- 03 -->
+
+                <button
+                  class="track-button"
+                  type="button"
+
+                  data-id="5sp71CUt0jXRNqHblPGp7b"
+
+                  data-song="ballad of a homeschooled girl"
+
+                  data-artist="Olivia Rodrigo"
+
+                  data-note="school recap. no questions."
+                >
+
+                  <span class="track-number">
+                    03
+                  </span>
+
+                  <span>
+
+                    <span class="track-title">
+                      ballad of a homeschooled girl
+                    </span>
+
+                    <span class="track-artist">
+                      OLIVIA RODRIGO
+                      ★ SOCIAL DISASTER
+                    </span>
+
+                  </span>
+
+                </button>
+
+
+                <!-- 04 -->
+
+                <button
+                  class="track-button"
+                  type="button"
+
+                  data-id="2zk4hWhyMeW22sneIZaJzr"
+
+                  data-song="Date With The Night"
+
+                  data-artist="Yeah Yeah Yeahs"
+
+                  data-note="2:17 AM. twelve tabs open. zero assignments completed. perfect."
+                >
+
+                  <span class="track-number">
+                    04
+                  </span>
+
+                  <span>
+
+                    <span class="track-title">
+                      Date With The Night
+                    </span>
+
+                    <span class="track-artist">
+                      YEAH YEAH YEAHS
+                      ★ DIRTY 2000s
+                    </span>
+
+                  </span>
+
+                </button>
+
+
+                <!-- 05 -->
+
+                <button
+                  class="track-button"
+                  type="button"
+
+                  data-id="57Xjny5yNzAcsxnusKmAfA"
+
+                  data-song="Reptilia"
+
+                  data-artist="The Strokes"
+
+                  data-note="walking home pretending the sidewalk is a music video set."
+                >
+
+                  <span class="track-number">
+                    05
+                  </span>
+
+                  <span>
+
+                    <span class="track-title">
+                      Reptilia
+                    </span>
+
+                    <span class="track-artist">
+                      THE STROKES
+                      ★ DIRT BAG CINEMA
+                    </span>
+
+                  </span>
+
+                </button>
+
+
+                <!-- 06 -->
+
+                <button
+                  class="track-button"
+                  type="button"
+
+                  data-id="2GnMqOzDPMWTiWGkC8uvIw"
+
+                  data-song="Misery Business"
+
+                  data-artist="Paramore"
+
+                  data-note="legally i am not dedicating this to anybody."
+                >
+
+                  <span class="track-number">
+                    06
+                  </span>
+
+                  <span>
+
+                    <span class="track-title">
+                      Misery Business
+                    </span>
+
+                    <span class="track-artist">
+                      PARAMORE
+                      ★ BAD IDEA MUSIC
+                    </span>
+
+                  </span>
+
+                </button>
+
+
+                <!-- 07 -->
+
+                <button
+                  class="track-button"
+                  type="button"
+
+                  data-id="01QRgRuJfoYdSLKd0ozWuj"
+
+                  data-song="Cherry Bomb"
+
+                  data-artist="The Runaways"
+
+                  data-note="when somebody tells me to behave and accidentally activates the opposite response."
+                >
+
+                  <span class="track-number">
+                    07
+                  </span>
+
+                  <span>
+
+                    <span class="track-title">
+                      Cherry Bomb
+                    </span>
+
+                    <span class="track-artist">
+                      THE RUNAWAYS
+                      ★ ORIGINAL TEEN MENACE
+                    </span>
+
+                  </span>
+
+                </button>
+
+
+                <!-- 08 -->
+
+                <button
+                  class="track-button"
+                  type="button"
+
+                  data-id="3evzjZqgrUihrfnCFEkNSQ"
+
+                  data-song="1979"
+
+                  data-artist="The Smashing Pumpkins"
+
+                  data-note="sometimes i experience an emotion. don't spread that around."
+                >
+
+                  <span class="track-number">
+                    08
+                  </span>
+
+                  <span>
+
+                    <span class="track-title">
+                      1979
+                    </span>
+
+                    <span class="track-artist">
+                      SMASHING PUMPKINS
+                      ★ WINDOW STARING
+                    </span>
+
+                  </span>
+
+                </button>
+
+
+                <!-- 09 -->
+
+                <button
+                  class="track-button"
+                  type="button"
+
+                  data-id="6WAWmmM5uGsCGxVu7Fgtz5"
+
+                  data-song="Get Off the Internet"
+
+                  data-artist="Le Tigre"
+
+                  data-note="you have been on my profile for 26 minutes. this song is directed at you."
+                >
+
+                  <span class="track-number">
+                    09
+                  </span>
+
+                  <span>
+
+                    <span class="track-title">
+                      Get Off the Internet
+                    </span>
+
+                    <span class="track-artist">
+                      LE TIGRE
+                      ★ EXTREMELY IRONIC
+                    </span>
+
+                  </span>
+
+                </button>
+
+
+                <!-- 10 -->
+
+                <button
+                  class="track-button"
+                  type="button"
+
+                  data-id="2Q5wSOwq6BDSu7sSVMNrtT"
+
+                  data-song="Rock Lobster"
+
+                  data-artist="The B-52's"
+
+                  data-note="animal society law requires this song. also it's weird as hell. approved."
+                >
+
+                  <span class="track-number">
+                    10
+                  </span>
+
+                  <span>
+
+                    <span class="track-title">
+                      Rock Lobster
+                    </span>
+
+                    <span class="track-artist">
+                      THE B-52'S
+                      ★ CREATURE MUSIC
+                    </span>
+
+                  </span>
+
+                </button>
+
+
+                <!-- 11 -->
+
+                <button
+                  class="track-button"
+                  type="button"
+
+                  data-id="1U0mXbREaTeDN7alQ3D3RE"
+
+                  data-song="Time to Pretend"
+
+                  data-artist="MGMT"
+
+                  data-note="for imagining fame before remembering i'd hate being perceived."
+                >
+
+                  <span class="track-number">
+                    11
+                  </span>
+
+                  <span>
+
+                    <span class="track-title">
+                      Time to Pretend
+                    </span>
+
+                    <span class="track-artist">
+                      MGMT
+                      ★ INTERNET DAYDREAM
+                    </span>
+
+                  </span>
+
+                </button>
+
+
+                <!-- 12 -->
+
+                <button
+                  class="track-button"
+                  type="button"
+
+                  data-id="4RVZxRP1KARsgLMO4A4jlB"
+
+                  data-song="Heads Will Roll"
+
+                  data-artist="Yeah Yeah Yeahs"
+
+                  data-note="when gossip stops being gossip and becomes an EVENT."
+                >
+
+                  <span class="track-number">
+                    12
+                  </span>
+
+                  <span>
+
+                    <span class="track-title">
+                      Heads Will Roll
+                    </span>
+
+                    <span class="track-artist">
+                      YEAH YEAH YEAHS
+                      ★ CLAWS OUT
+                    </span>
+
+                  </span>
+
+                </button>
+
+
+                <!-- 13 -->
+
+                <button
+                  class="track-button"
+                  type="button"
+
+                  data-id="0XyjtybwqSdqMAFfBEkmZf"
+
+                  data-song="Rebel Girl"
+
+                  data-artist="Bikini Kill"
+
+                  data-note="girl's girl anthem. everybody else move."
+                >
+
+                  <span class="track-number">
+                    13
+                  </span>
+
+                  <span>
+
+                    <span class="track-title">
+                      Rebel Girl
+                    </span>
+
+                    <span class="track-artist">
+                      BIKINI KILL
+                      ★ RIOT GRRRL
+                    </span>
+
+                  </span>
+
+                </button>
+
+              </div>
+
+
+              <div
+                class="fig-track-note"
+                id="figTrackNote"
+              >
+                for judging celebrity apologies
+                while also judging their outfit.
+              </div>
+
+
+              <div class="radio-stickers">
+
+                <span class="radio-sticker">
+                  NO SKIPS
+                </span>
+
+                <span class="radio-sticker">
+                  PLAY LOUD
+                </span>
+
+                <span class="radio-sticker">
+                  MOM HATES THIS
+                </span>
+
+                <span class="radio-sticker">
+                  HISS
+                </span>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =================================================
+             CONTACTING FIG
+        ================================================== -->
+
+        <section class="module">
+
+          <h2 class="module-title pink">
+            Contacting Fig
+          </h2>
+
+          <div class="module-body">
+
+            <div class="contact-grid">
+
+              <div class="contact-item">
+                <span class="contact-icon">
+                  ✉
+                </span>
+
+                Message
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-icon">
+                  ＋
+                </span>
+
+                Add Friend
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-icon">
+                  ★
+                </span>
+
+                Favorite
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-icon">
+                  ↗
+                </span>
+
+                Forward
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-icon">
+                  ⊘
+                </span>
+
+                Block
+              </div>
+
+              <div class="contact-item">
+                <span class="contact-icon">
+                  ⚑
+                </span>
+
+                Snitch
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =================================================
+             TOP 8
+        ================================================== -->
+
+        <section
+          class="module"
+          id="friends"
+        >
+
+          <h2 class="module-title yellow">
+            FIG'S TOP 8
+          </h2>
+
+          <div class="module-body">
+
+            <p
+              style="
+                margin-top:0;
+                font-size:9px;
+              "
+            >
+              Fig has 4 friends.
+
+              <br>
+
+              yes this is supposed to be 8.
+
+              <br>
+
+              no he will not fill the rest.
+            </p>
+
+
+            <div class="top-eight">
+
+
+              <div class="friend">
+
+                <img
+                  src="images/blog/friends/sera-pfp.jpg"
+                  alt="Sera"
+                >
+
+                <span class="friend-name">
+                  Sera
+                </span>
+
+                my attorney.
+                <br>
+                allegedly.
+
+              </div>
+
+
+              <div class="friend">
+
+                <img
+                  src="images/blog/friends/cash-pfp.jpg"
+                  alt="Cash"
+                >
+
+                <span class="friend-name">
+                  Cash
+                </span>
+
+                attention seeker.
+                <br>
+                unfortunately funny.
+
+              </div>
+
+
+              <div class="friend">
+
+                <img
+                  src="images/blog/friends/mallow-pfp.jpg"
+                  alt="Mallow"
+                >
+
+                <span class="friend-name">
+                  Mallow
+                </span>
+
+                looks innocent.
+                <br>
+                propaganda.
+
+              </div>
+
+
+              <div class="friend">
+
+                <img
+                  src="images/blog/friends/rufus-pfp.jpg"
+                  alt="Rufus"
+                >
+
+                <span class="friend-name">
+                  Rufus
+                </span>
+
+                DO NOT INTERACT.
+                <br>
+                public safety issue.
+
+              </div>
+
+
+              <div class="friend">
+
+                <div class="empty-friend">
+                  BLOCKED
+                </div>
+
+                <span class="friend-name">
+                  #5
+                </span>
+
+                position revoked
+
+              </div>
+
+
+              <div class="friend">
+
+                <div class="empty-friend">
+                  VACANT
+                </div>
+
+                <span class="friend-name">
+                  #6
+                </span>
+
+                applications closed
+
+              </div>
+
+
+              <div class="friend">
+
+                <div class="empty-friend">
+                  ???
+                </div>
+
+                <span class="friend-name">
+                  #7
+                </span>
+
+                none qualified
+
+              </div>
+
+
+              <div class="friend">
+
+                <div class="empty-friend">
+                  NO
+                </div>
+
+                <span class="friend-name">
+                  #8
+                </span>
+
+                stop asking
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =================================================
+             BLINKIES
+        ================================================== -->
+
+        <section class="module">
+
+          <h2 class="module-title black">
+            DIGITAL GRAFFITI
+          </h2>
+
+          <div class="module-body">
+
+            <div class="blinkie blink">
+              ★ THIS USER HAS RECEIPTS ★
+            </div>
+
+            <div class="blinkie">
+              WOMEN'S RIGHTS
+              + WOMEN'S WRONGS
+            </div>
+
+            <div class="blinkie blink">
+              DO NOT PERCEIVE ME
+            </div>
+
+            <div class="blinkie">
+              MOM SAW THIS
+              AND CUSSED
+            </div>
+
+            <div class="blinkie blink">
+              HISS IF YOU HATE AUTHORITY
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =================================================
+             DETAILS
+        ================================================== -->
+
+        <section class="module">
+
+          <h2 class="module-title pink">
+            Fig's Details
+          </h2>
+
+          <div class="module-body">
+
+            <p>
+              <strong>here for:</strong>
+
+              gossip,
+              music,
+              friends,
+              destroying my pawprint
+            </p>
+
+            <p>
+              <strong>education:</strong>
+
+              unfortunately enrolled
+            </p>
+
+            <p>
+              <strong>occupation:</strong>
+
+              unemployed journalist
+            </p>
+
+            <p>
+              <strong>hometown:</strong>
+
+              mind your business
+            </p>
+
+            <p>
+              <strong>heroes:</strong>
+
+              whoever screenshots
+              before deletion
+            </p>
+
+            <p>
+              <strong>enemies:</strong>
+
+              8 AM,
+              forced group work,
+              low battery,
+              authority figures
+              hovering behind me
+            </p>
+
+          </div>
+
+        </section>
+
+      </aside>
+
+
+      <!-- ===================================================
+           MAIN FEED
+      ==================================================== -->
+
+      <main
+        class="feed"
+        id="mainFeed"
+      >
+
+
+        <!-- =================================================
+             NORMAL FEED
+        ================================================== -->
+
+        <section id="feed">
+
+
+          <article class="feed-post">
+
+            <div class="post-head">
+
+              <img
+                class="post-pfp"
+                src="images/blog/friends/fig-pfp.jpg"
+                alt=""
+              >
+
+              <div>
+
+                <div class="post-user">
+                  Fig
+                </div>
+
+                <div class="post-handle">
+                  @figtheproblemchild
+                </div>
+
+              </div>
+
+              <div class="post-time">
+                TODAY · 3:14 AM
+              </div>
+
+            </div>
+
+
+            <div class="post-body big">
+
+              some of yall got
+              way too much confidence
+              for ppl nobody even likes fr
+
+            </div>
+
+
+            <div class="reply-block">
+
+              <strong>Cash:</strong>
+              oh brother here we go
+
+              <br>
+
+              <strong>Fig:</strong>
+              did i @ you
+
+              <br>
+
+              <strong>Cash:</strong>
+              YOU SENT THIS TO ME
+              BEFORE POSTING
+
+              <br>
+
+              <strong>Sera:</strong>
+              LMFAOOOOOO
+
+            </div>
+
+
+            <div class="post-actions">
+
+              <button
+                class="reaction"
+                type="button"
+              >
+                MEOW
+                <span>26</span>
+              </button>
+
+              <button
+                class="reaction"
+                type="button"
+              >
+                HISS
+                <span>4</span>
+              </button>
+
+              <button
+                class="reaction"
+                type="button"
+              >
+                RECEIPT
+                <span>11</span>
+              </button>
+
+            </div>
+
+          </article>
+
+
+          <article class="feed-post">
+
+            <div class="post-head">
+
+              <img
+                class="post-pfp"
+                src="images/blog/friends/rufus-pfp.jpg"
+                alt=""
+              >
+
+              <div>
+
+                <div class="post-user">
+                  Rufus
+                </div>
+
+                <div class="post-handle">
+                  @rufusLOUD
+                </div>
+
+              </div>
+
+              <div class="post-time">
+                8:47 PM
+              </div>
+
+            </div>
+
+
+            <div class="post-body unhinged">
+
+              WHY AM I BANNED
+              FROM FIG'S ROOM
+
+            </div>
+
+
+            <div class="reply-block">
+
+              <strong>Fig:</strong>
+
+              because you came in
+              barking
+              "CHAT IS THIS REAL"
+              while i was asleep
+
+              <br>
+
+              <strong>Rufus:</strong>
+
+              IT WAS REAL
+
+              <br>
+
+              <strong>Fig:</strong>
+
+              muzzle up
+
+            </div>
+
+          </article>
+
+
+          <article class="feed-post">
+
+            <div class="post-head">
+
+              <img
+                class="post-pfp"
+                src="images/blog/friends/fig-pfp.jpg"
+                alt=""
+              >
+
+              <div>
+
+                <div class="post-user">
+                  Fig
+                </div>
+
+              </div>
+
+              <div class="post-time">
+                7:19 PM
+              </div>
+
+            </div>
+
+
+            <div class="post-body big">
+
+              MOM IF YOU FOUND THIS
+              CLOSE THE TAB.
+
+            </div>
+
+
+            <div class="reply-block">
+
+              update:
+              she did not close the tab.
+
+              <br>
+
+              update 2:
+              she cussed.
+
+              <br>
+
+              update 3:
+              she asked why it looks
+              like a ransom note.
+
+              <br>
+
+              update 4:
+              art is subjective.
+
+            </div>
+
+          </article>
+
+
+          <article class="feed-post">
+
+            <div class="post-head">
+
+              <img
+                class="post-pfp"
+                src="images/blog/friends/fig-pfp.jpg"
+                alt=""
+              >
+
+              <div class="post-user">
+                Fig
+              </div>
+
+              <div class="post-time">
+                11:06 AM
+              </div>
+
+            </div>
+
+
+            <div class="post-body">
+              meow school was ASS today
+            </div>
+
+
+            <div class="reply-block">
+
+              <strong>Mallow:</strong>
+
+              didn't you sleep
+              through half of class
+
+              <br>
+
+              <strong>Fig:</strong>
+
+              exactly.
+              exhausting.
+
+            </div>
+
+          </article>
+
+
+          <article class="feed-post">
+
+            <div class="post-head">
+
+              <img
+                class="post-pfp"
+                src="images/blog/friends/sera-pfp.jpg"
+                alt=""
+              >
+
+              <div>
+
+                <div class="post-user">
+                  Sera
+                </div>
+
+                <div class="post-handle">
+                  @seraphine
+                </div>
+
+              </div>
+
+              <div class="post-time">
+                12:44 PM
+              </div>
+
+            </div>
+
+
+            <div class="post-body">
+
+              some of you need
+              to learn that
+              "private story"
+              still contains
+              OTHER PEOPLE.
+
+            </div>
+
+
+            <div class="reply-block">
+
+              <strong>Fig:</strong>
+              shed receipts
+
+              <br>
+
+              <strong>Sera:</strong>
+              no
+
+              <br>
+
+              <strong>Fig:</strong>
+              hiss
+
+            </div>
+
+          </article>
+
+
+          <article class="feed-post">
+
+            <div class="post-head">
+
+              <img
+                class="post-pfp"
+                src="images/blog/friends/cash-pfp.jpg"
+                alt=""
+              >
+
+              <div>
+
+                <div class="post-user">
+                  Cash
+                </div>
+
+                <div class="post-handle">
+                  @cashmoney
+                </div>
+
+              </div>
+
+              <div class="post-time">
+                2:18 PM
+              </div>
+
+            </div>
+
+
+            <div class="post-body">
+
+              some people
+              have no appreciation
+              for fashion
+
+            </div>
+
+
+            <div class="reply-block">
+
+              <strong>Fig:</strong>
+              you wore sunglasses inside
+
+              <br>
+
+              <strong>Cash:</strong>
+              it's called vision
+
+              <br>
+
+              <strong>Fig:</strong>
+              it's called annoying
+
+            </div>
+
+          </article>
+
+        </section>
+
+
+        <!-- =================================================
+             SLANG
+        ================================================== -->
+
+        <div class="punk-banner pink">
+
+          <span>
+            ANIMAL INTERNET 101
+          </span>
+
+        </div>
+
+
+        <section
+          class="slang-wrap"
+          id="slang"
+        >
+
+          <div class="slang-head">
+
+            <h2>
+              ANIMAL INTERNET SLANG
+            </h2>
+
+            <p>
+              translation guide
+              for parents,
+              confused humans,
+              ancient animals,
+              teachers,
+              and anybody
+              who logged off
+              for more than eleven minutes.
+            </p>
+
+          </div>
+
+
+          <div class="slang-grid">
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                meow...
+              </div>
+
+              <div class="slang-meaning">
+                girl... /
+                be serious /
+                disbelief.
+              </div>
+
+              <div class="slang-example">
+                meow be so fucking fr rn
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                HISS / hisssss
+              </div>
+
+              <div class="slang-meaning">
+                boo /
+                absolutely not /
+                disgust.
+              </div>
+
+              <div class="slang-example">
+                HISSSSS delete ts
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                pawse
+              </div>
+
+              <div class="slang-meaning">
+                HOLD ON.
+              </div>
+
+              <div class="slang-example">
+                PAWSE.
+                HER HUSBAND????
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                shed receipts
+              </div>
+
+              <div class="slang-meaning">
+                post screenshots /
+                show evidence.
+              </div>
+
+              <div class="slang-example">
+                shed receipts
+                or stop yowling
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                yowling
+              </div>
+
+              <div class="slang-meaning">
+                ranting publicly
+                for way too long.
+              </div>
+
+              <div class="slang-example">
+                he been yowling
+                for four hours
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                claws out
+              </div>
+
+              <div class="slang-meaning">
+                the argument
+                is officially serious.
+              </div>
+
+              <div class="slang-example">
+                oh claws are OUTTT
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                tail tucked
+              </div>
+
+              <div class="slang-meaning">
+                got embarrassed
+                and disappeared.
+              </div>
+
+              <div class="slang-example">
+                deleted everything
+                by morning.
+                tail tucked.
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                sniffed out
+              </div>
+
+              <div class="slang-meaning">
+                internet detectives
+                found something.
+              </div>
+
+              <div class="slang-example">
+                Burrow sniffed
+                his burner out
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                pawprint
+              </div>
+
+              <div class="slang-meaning">
+                digital footprint.
+              </div>
+
+              <div class="slang-example">
+                having this
+                in ur pawprint
+                forever is insane
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                treat-bait
+              </div>
+
+              <div class="slang-meaning">
+                clickbait.
+              </div>
+
+              <div class="slang-example">
+                don't click ts
+                it's treat-bait
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                fur-flopped
+              </div>
+
+              <div class="slang-meaning">
+                failed horrifically.
+              </div>
+
+              <div class="slang-example">
+                that launch
+                FUR-FLOPPED
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                scratched
+              </div>
+
+              <div class="slang-meaning">
+                shaded somebody
+                without saying
+                their name.
+              </div>
+
+              <div class="slang-example">
+                Nyx scratched her
+                without even tagging
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                den hopping
+              </div>
+
+              <div class="slang-meaning">
+                constantly staying
+                with different
+                romantic partners.
+              </div>
+
+              <div class="slang-example">
+                girl been den hopping
+                since june
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                same litter
+              </div>
+
+              <div class="slang-meaning">
+                two people
+                acting exactly alike.
+              </div>
+
+              <div class="slang-example">
+                same litter.
+                next question.
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                whiskers in the jar
+              </div>
+
+              <div class="slang-meaning">
+                caught completely
+                red-handed.
+              </div>
+
+              <div class="slang-example">
+                they got you
+                whiskers IN THE JAR
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                feral posting
+              </div>
+
+              <div class="slang-meaning">
+                emotional
+                oversharing spree.
+              </div>
+
+              <div class="slang-example">
+                somebody take her phone
+                she's feral posting
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                pack behavior
+              </div>
+
+              <div class="slang-meaning">
+                everybody blindly
+                agreeing.
+              </div>
+
+              <div class="slang-example">
+                comments giving
+                pack behavior
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                muzzle up
+              </div>
+
+              <div class="slang-meaning">
+                shut up.
+              </div>
+
+              <div class="slang-example">
+                rufus muzzle UP
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                carrot sandwich
+              </div>
+
+              <div class="slang-meaning">
+                sold as luxury,
+                arrived cheap as hell.
+              </div>
+
+              <div class="slang-example">
+                VIP section
+                giving carrot sandwich
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                bear paperwork
+              </div>
+
+              <div class="slang-meaning">
+                evidence so bad
+                it makes you
+                look guiltier.
+              </div>
+
+              <div class="slang-example">
+                NOT THE
+                BEAR PAPERWORK
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                foxed
+              </div>
+
+              <div class="slang-meaning">
+                catfished.
+              </div>
+
+              <div class="slang-example">
+                HE GOT FOXED AGAIN????
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                Tess'd
+              </div>
+
+              <div class="slang-meaning">
+                publicly demoted
+                as somebody's friend.
+              </div>
+
+              <div class="slang-example">
+                moved him
+                from #1 to #8.
+                TESS'D.
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                Gia the table
+              </div>
+
+              <div class="slang-meaning">
+                dramatically escalate
+                an argument.
+              </div>
+
+              <div class="slang-example">
+                don't make me
+                Gia this table
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                Bye Kitten level
+              </div>
+
+              <div class="slang-meaning">
+                serious enough
+                for a giant exposé.
+              </div>
+
+              <div class="slang-example">
+                nah this isn't
+                Bye Kitten level yet
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                SHE WAS IN THE DEN
+              </div>
+
+              <div class="slang-meaning">
+                betrayal
+                by somebody
+                extremely close.
+              </div>
+
+              <div class="slang-example">
+                NOT HER BEST FRIEND...
+                SHE WAS IN THE DEN
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                wildlife cam
+              </div>
+
+              <div class="slang-meaning">
+                caught in 4K.
+              </div>
+
+              <div class="slang-example">
+                bro got caught
+                in wildlife cam
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                groomed at the salon
+              </div>
+
+              <div class="slang-meaning">
+                PR successfully
+                cleaned up somebody's image.
+              </div>
+
+              <div class="slang-example">
+                yall let PR
+                groom him at the salon AGAIN
+              </div>
+
+            </div>
+
+
+            <div class="slang">
+
+              <div class="slang-word">
+                go sniff outside
+              </div>
+
+              <div class="slang-meaning">
+                touch grass.
+              </div>
+
+              <div class="slang-example">
+                you've posted 46 times.
+                go sniff outside.
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div
+            style="
+              padding:10px;
+              background:#141113;
+              color:#f3d149;
+              font-family:'Courier New', monospace;
+              font-size:9px;
+              font-weight:bold;
+            "
+          >
+            LANGUAGE CHANGES CONSTANTLY.
+
+            <br>
+
+            if you're reading this
+            six months later,
+            half of these probably
+            mean something else now.
+
+            <br>
+
+            hiss.
+          </div>
+
+        </section>
+
+
+        <!-- =================================================
+             RANDOM FEED
+        ================================================== -->
+
+        <article class="feed-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/mallow-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              Mallow
+            </div>
+
+            <div class="post-time">
+              4:02 PM
+            </div>
+
+          </div>
+
+
+          <div class="post-body">
+            reminder to drink water today :)
+          </div>
+
+
+          <div class="reply-block">
+
+            <strong>Fig:</strong>
+            coffee contains water
+
+            <br>
+
+            <strong>Mallow:</strong>
+            Fig.
+
+            <br>
+
+            <strong>Fig:</strong>
+            meow
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             CURRENT GOSSIP
+        ================================================== -->
+
+        <div
+          class="punk-banner"
+          id="gossip"
+        >
+
+          <span>
+            THINGS I WAS TOLD NOT TO POST
+          </span>
+
+        </div>
+
+
+        <div class="gossip-warning">
+
+          everything here
+          is alleged unless
+          i have screenshots.
+
+          <br>
+
+          and unfortunately
+          i usually have screenshots.
+
+          <br><br>
+
+          if you want something deleted,
+          begging is free.
+
+        </div>
+
+
+        <!-- ARI -->
+
+        <article class="feed-post gossip-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              @figtheproblemchild
+            </div>
+
+            <div class="post-time">
+              12:43 AM
+            </div>
+
+          </div>
+
+
+          <div class="post-body">
+
+            <div class="gossip-title">
+              FOUR BABY DADDIES?????
+            </div>
+
+            yall saying
+            <strong>Ari Monroe</strong>
+            got FOUR baby daddies
+            and she only claiming 2 😭
+
+            <br><br>
+
+            who got the family tree
+            because meow...
+
+            <div class="receipt">
+              STATUS:
+              UNCONFIRMED BUT EXTREMELY LOUD
+            </div>
+
+          </div>
+
+
+          <div class="reply-block">
+
+            <strong>Cash:</strong>
+            FOUR IS CRAZY
+
+            <br>
+
+            <strong>Mallow:</strong>
+            do we even know
+            this is true 😭
+
+            <br>
+
+            <strong>Fig:</strong>
+            no but i'm listening
+
+            <br>
+
+            <strong>Rufus:</strong>
+            WHO IS NUMBER FOUR
+
+            <br>
+
+            <strong>Sera:</strong>
+            this is why nobody
+            tells you anything
+
+          </div>
+
+        </article>
+
+
+        <!-- BRI -->
+
+        <article class="feed-post gossip-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              @figtheproblemchild
+            </div>
+
+            <div class="post-time">
+              1:02 AM
+            </div>
+
+          </div>
+
+
+          <div class="post-body">
+
+            <div class="gossip-title">
+              "JUST MY HB"
+              INVESTIGATION #7
+            </div>
+
+            Bri Vale said
+            "just my hb" AGAIN.
+
+            <br><br>
+
+            everybody tryna figure out
+            if the baby daddy is:
+
+            <br><br>
+
+            1. her ex
+
+            <br>
+
+            2. her ex-bestfriend's brother
+
+            <br>
+
+            3. said "hb"
+
+            <br><br>
+
+            pawse because
+            somebody lying 😭
+
+          </div>
+
+
+          <div class="reply-block">
+
+            <strong>Cash:</strong>
+            nahhhhh 😭
+
+            <br>
+
+            <strong>Fig:</strong>
+            atp "hb"
+            means potential father
+
+            <br>
+
+            <strong>Bri:</strong>
+            FIG SHUT TF UP
+
+            <br>
+
+            <strong>Cash:</strong>
+            OHHHH SO ITS TRUE???
+
+            <br>
+
+            <strong>Fig:</strong>
+            see now why would
+            she react like that
+
+          </div>
+
+        </article>
+
+
+        <!-- DESTINY -->
+
+        <article class="feed-post gossip-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              @figtheproblemchild
+            </div>
+
+            <div class="post-time">
+              4:18 PM
+            </div>
+
+          </div>
+
+
+          <div class="post-body">
+
+            <div class="gossip-title">
+              SHE SAID COUSIN.
+              AGAIN.
+            </div>
+
+            Destiny Cole's
+            "cousin"
+            picked her up again today.
+
+            <br><br>
+
+            that family is
+            VERY affectionate apparently.
+
+            <br><br>
+
+            what movie tho 🤨
+
+          </div>
+
+
+          <div class="reply-block">
+
+            <strong>Destiny:</strong>
+            you are weird
+
+            <br>
+
+            <strong>Fig:</strong>
+            and observant
+
+            <br>
+
+            <strong>Rufus:</strong>
+            COUSIN 😭😭😭
+
+            <br>
+
+            <strong>Mallow:</strong>
+            yall leave her alone
+
+            <br>
+
+            <strong>Fig:</strong>
+            no
+
+          </div>
+
+        </article>
+
+
+        <!-- EVIE -->
+
+        <article class="feed-post gossip-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              @figtheproblemchild
+            </div>
+
+            <div class="post-time">
+              7:21 PM
+            </div>
+
+          </div>
+
+
+          <div class="post-body">
+
+            <div class="gossip-title">
+              THE GC HAS BEEN COMPROMISED
+            </div>
+
+            Evie Parker leaked
+            the gc AGAIN.
+
+            <br><br>
+
+            how tf do you get fired
+            from a friend group TWICE
+
+            <br><br>
+
+            hiss.
+
+          </div>
+
+
+          <div class="reply-block">
+
+            <strong>Evie:</strong>
+            leave me alone
+
+            <br>
+
+            <strong>Sera:</strong>
+            you sent screenshots
+            of us saying
+            you send screenshots.
+
+            <br>
+
+            <strong>Fig:</strong>
+            cinema
+
+            <br>
+
+            <strong>Cash:</strong>
+            GIRL 😭
+
+          </div>
+
+        </article>
+
+
+        <!-- FAYE -->
+
+        <article class="feed-post gossip-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              @figtheproblemchild
+            </div>
+
+            <div class="post-time">
+              9:36 PM
+            </div>
+
+          </div>
+
+
+          <div class="post-body">
+
+            <div class="gossip-title">
+              THE MOMS KNEW?????
+            </div>
+
+            Faye Morgan allegedly
+            had 2 bfs.
+
+            <br><br>
+
+            neither knew
+            about the other.
+
+            <br><br>
+
+            BUT BOTH THEIR MOMS KNEW?????
+
+            <br><br>
+
+            birds found out first
+            as usual.
+
+          </div>
+
+
+          <div class="reply-block">
+
+            <strong>Rufus:</strong>
+            THE MOMS?????
+
+            <br>
+
+            <strong>Cash:</strong>
+            parents got better intel
+            than us
+
+            <br>
+
+            <strong>Faye:</strong>
+            yall need jobs
+
+            <br>
+
+            <strong>Fig:</strong>
+            apparently you need
+            a calendar
+
+            <br>
+
+            <strong>Sera:</strong>
+            CLOCK IT
+
+          </div>
+
+        </article>
+
+
+        <!-- GIA -->
+
+        <article class="feed-post gossip-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              @figtheproblemchild
+            </div>
+
+            <div class="post-time">
+              10:51 PM
+            </div>
+
+          </div>
+
+
+          <div class="post-body">
+
+            <div class="gossip-title">
+              FASTEST HEALING JOURNEY EVER
+            </div>
+
+            Gia Bennett's
+            "healing era"
+            lasted 6 hours.
+
+            <br><br>
+
+            spotted
+            in somebody passenger seat
+            before dinner.
+
+            <br><br>
+
+            girl been den hopping
+            since lunch.
+
+          </div>
+
+
+          <div class="reply-block">
+
+            <strong>Gia:</strong>
+            THATS MY FRIEND
+
+            <br>
+
+            <strong>Fig:</strong>
+            yall got a lot of friends
+            in passenger seats
+
+            <br>
+
+            <strong>Cash:</strong>
+            LMFAOOOO
+
+            <br>
+
+            <strong>Mallow:</strong>
+            FIG 😭
+
+          </div>
+
+        </article>
+
+
+        <!-- JALEN -->
+
+        <article class="feed-post gossip-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              @figtheproblemchild
+            </div>
+
+            <div class="post-time">
+              11:37 PM
+            </div>
+
+          </div>
+
+
+          <div class="post-body">
+
+            <div class="gossip-title">
+              CUSTOMER SERVICE IS OPEN
+            </div>
+
+            Jalen Brooks told
+            3 girls:
+
+            <br><br>
+
+            "goodnight beautiful"
+
+            <br><br>
+
+            within ELEVEN MINUTES.
+
+            <br><br>
+
+            bro running
+            romantic customer service.
+
+          </div>
+
+
+          <div class="reply-block">
+
+            <strong>Rufus:</strong>
+            efficient
+
+            <br>
+
+            <strong>Mallow:</strong>
+            RUFUS???? 😭
+
+            <br>
+
+            <strong>Cash:</strong>
+            office hours open
+
+            <br>
+
+            <strong>Fig:</strong>
+            walk-ins accepted
+
+          </div>
+
+        </article>
+
+
+        <!-- KYLA -->
+
+        <article class="feed-post gossip-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              @figtheproblemchild
+            </div>
+
+            <div class="post-time">
+              12:11 AM
+            </div>
+
+          </div>
+
+
+          <div class="post-body">
+
+            <div class="gossip-title">
+              THE SUBTWEET OLYMPICS
+            </div>
+
+            Kyla James posted:
+
+            <br><br>
+
+            "some females
+            don't know loyalty"
+
+            <br><br>
+
+            seven minutes
+            after unfollowing Nia.
+
+            <br><br>
+
+            Nia posted:
+
+            <br><br>
+
+            "if the shoe fits
+            lace it up."
+
+            <br><br>
+
+            CLAWS OUT.
+
+          </div>
+
+
+          <div class="reply-block">
+
+            <strong>Sera:</strong>
+            childish
+
+            <br>
+
+            <strong>Fig:</strong>
+            keep going though
+
+            <br>
+
+            <strong>Sera:</strong>
+            obviously
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             ANONYMOUS INBOX
+        ================================================== -->
+
+        <section
+          class="anon-inbox"
+          id="anon"
+        >
+
+          <h2>
+            ★ ANONYMOUS INBOX ★
+          </h2>
+
+
+          <div class="anon-message">
+
+            <strong>ANON:</strong>
+
+            heard somebody
+            from northbridge cheer
+            been sneaking around
+            with a married wolf.
+
+            <div class="fig-verdict">
+              FIG:
+              NAME OR HISS.
+              i'm not doing riddles.
+            </div>
+
+          </div>
+
+
+          <div class="anon-message">
+
+            <strong>ANON:</strong>
+
+            jalen's
+            "goodnight beautiful"
+            list is actually five girls.
+
+            <div class="fig-verdict">
+              FIG:
+              shed receipts immediately.
+              public service announcement.
+            </div>
+
+          </div>
+
+
+          <div class="anon-message">
+
+            <strong>ANON:</strong>
+
+            ari doesn't have
+            four baby daddies.
+            she has THREE.
+            one rumor got counted twice.
+
+            <div class="fig-verdict">
+              FIG:
+              meow this is why
+              journalism matters.
+            </div>
+
+          </div>
+
+
+          <div class="anon-message">
+
+            <strong>ANON:</strong>
+
+            somebody in your Top 8
+            talks shit about you.
+
+            <div class="fig-verdict">
+              FIG:
+              be specific
+              or muzzle up.
+            </div>
+
+          </div>
+
+
+          <div class="anon-message">
+
+            <strong>ANON:</strong>
+
+            Cash's sunglasses
+            are fake designer.
+
+            <div class="fig-verdict">
+              FIG:
+              this could start
+              an actual war.
+              investigating.
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =================================================
+             INVESTIGATION
+        ================================================== -->
+
+        <section
+          class="investigation"
+          id="investigates"
+        >
+
+          <h2>
+            FIG INVESTIGATES:
+            ARI'S FAMILY TREE
+          </h2>
+
+
+          <div class="evidence-grid">
+
+
+            <div class="evidence-card">
+
+              <h3>
+                ALLEGED DAD #1
+              </h3>
+
+              <p>
+                confirmed ex.
+
+                <br>
+
+                seen at birthday party.
+
+                <br>
+
+                follows Ari's mother.
+
+                <br>
+
+                suspiciously comfortable.
+              </p>
+
+            </div>
+
+
+            <div class="evidence-card">
+
+              <h3>
+                ALLEGED DAD #2
+              </h3>
+
+              <p>
+                Ari acknowledges this one.
+
+                <br><br>
+
+                therefore boring.
+
+                <br>
+
+                next.
+              </p>
+
+            </div>
+
+
+            <div class="evidence-card">
+
+              <h3>
+                ALLEGED DAD #3
+              </h3>
+
+              <p>
+                anonymous source
+                says yes.
+
+                <br><br>
+
+                source also once claimed
+                cafeteria meat was cloned.
+
+                <br><br>
+
+                reliability:
+                questionable.
+              </p>
+
+            </div>
+
+
+            <div class="evidence-card">
+
+              <h3>
+                ALLEGED DAD #4
+              </h3>
+
+              <p>
+                nobody will give me
+                a name.
+
+                <br><br>
+
+                this is not journalism.
+
+                <br><br>
+
+                this is torture.
+              </p>
+
+            </div>
+
+
+            <div class="evidence-card">
+
+              <h3>
+                CURRENT TOTAL
+              </h3>
+
+              <p>
+                confirmed:
+                2-ish
+
+                <br><br>
+
+                alleged:
+                4
+
+                <br><br>
+
+                verified by Fig:
+                literally none.
+              </p>
+
+            </div>
+
+
+            <div class="evidence-card">
+
+              <h3>
+                EDITOR'S NOTE
+              </h3>
+
+              <p>
+                if Ari sees this:
+
+                <br>
+
+                hello.
+
+                <br><br>
+
+                please send corrections
+                in writing.
+              </p>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =================================================
+             POLL
+        ================================================== -->
+
+        <section class="poll">
+
+          <h2>
+            PUBLIC OPINION:
+            WHAT IS DESTINY'S "COUSIN"?
+          </h2>
+
+
+          <div
+            class="poll-option"
+            tabindex="0"
+          >
+            actual cousin
+          </div>
+
+
+          <div
+            class="poll-option"
+            tabindex="0"
+          >
+            boyfriend
+          </div>
+
+
+          <div
+            class="poll-option"
+            tabindex="0"
+          >
+            situationship
+          </div>
+
+
+          <div
+            class="poll-option"
+            tabindex="0"
+          >
+            none of our business
+            but unfortunately
+            we're here now
+          </div>
+
+        </section>
+
+
+        <!-- =================================================
+             HISTORY
+        ================================================== -->
+
+        <div
+          class="punk-banner pink"
+          id="archive"
+        >
+
+          <span>
+            THE MESS ARCHIVES:
+            INTERNET HISTORY
+          </span>
+
+        </div>
+
+
+        <div class="archive">
+
+
+          <!-- 2004 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2004
+            </span>
+
+            <h2 class="archive-headline">
+              THE FIRST PROFILE SONG WAR
+            </h2>
+
+            <div class="archive-copy">
+
+              Two popular NookSpace users,
+              <strong>Vivi Vixen</strong>
+              and
+              <strong>Kora Kit</strong>,
+              unknowingly used
+              the same profile song.
+
+              <br><br>
+
+              Vivi changed hers.
+
+              <br><br>
+
+              Kora posted:
+
+              <strong>
+                "some animals have no originality."
+              </strong>
+
+              <br><br>
+
+              Vivi responded:
+
+              <strong>
+                "some animals think
+                they own mp3 files."
+              </strong>
+
+              <br><br>
+
+              The argument lasted
+              nine days.
+
+            </div>
+
+            <div class="fig-history-comment">
+              2004 was apparently WAR
+              over autoplay.
+            </div>
+
+          </article>
+
+
+          <!-- 2005 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2005
+            </span>
+
+            <h2 class="archive-headline">
+              THE TOP EIGHT MASSACRE
+            </h2>
+
+            <div class="archive-copy">
+
+              NookSpace socialite
+              <strong>Lola Mink</strong>
+              removed childhood best friend
+              <strong>Tess Ferret</strong>
+              from her Top 8.
+
+              <br><br>
+
+              Tess posted:
+
+              <strong>
+                "interesting."
+              </strong>
+
+              <br><br>
+
+              Lola responded:
+
+              <strong>
+                "if certain animals
+                feel hit
+                that's not my problem."
+              </strong>
+
+              <br><br>
+
+              Tess moved Lola
+              from #1 to #8.
+
+              <br><br>
+
+              Internet society
+              collapsed for the weekend.
+
+              <br><br>
+
+              This is where
+              <strong>Tess'd</strong>
+              comes from.
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              yall destroyed
+              childhood friendships
+              over profile placement.
+
+              <br>
+
+              actually nvm
+              i'd crash out too.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2006 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2006
+            </span>
+
+            <h2 class="archive-headline">
+              WHAT MOVIE THO?
+            </h2>
+
+            <div class="archive-copy">
+
+              Pearl Persian
+              was photographed
+              leaving a hotel
+              at 6 AM
+              wearing actor
+              Leon Mane's jacket.
+
+              <br><br>
+
+              Leon had been dating
+              Daisy Doe
+              for five years.
+
+              <br><br>
+
+              Pearl and Leon said
+              they were:
+
+              <strong>
+                "working on a movie."
+              </strong>
+
+              <br><br>
+
+              There was no movie.
+
+              <br><br>
+
+              Not announced.
+
+              <br>
+
+              Not filming.
+
+              <br>
+
+              Not written.
+
+              <br><br>
+
+              Nothing.
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              there wasn't even
+              a SCRIPT 😭
+
+              <br>
+
+              WHAT MOVIE THO.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2007 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2007
+            </span>
+
+            <h2 class="archive-headline">
+              THE TWELVE-MINUTE MARRIAGE
+            </h2>
+
+            <div class="archive-copy">
+
+              Pop singer
+              <strong>Bibi Bunny</strong>
+              married nightlife heir
+              <strong>Rocco Ram</strong>
+              at a 3 AM chapel ceremony.
+
+              <br><br>
+
+              The marriage was annulled
+              almost immediately.
+
+              <br><br>
+
+              For years,
+              anything brief
+              was described as:
+
+              <strong>
+                "longer than Bibi's marriage."
+              </strong>
+
+            </div>
+
+            <div class="fig-history-comment">
+              relationship speedrun.
+            </div>
+
+          </article>
+
+
+          <!-- 2008 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2008
+            </span>
+
+            <h2 class="archive-headline">
+              THE TOP 8 PREGNANCY REVEAL
+            </h2>
+
+            <div class="archive-copy">
+
+              Reality star
+              <strong>Cassie Calico</strong>
+              changed her Top 8
+              shortly before
+              announcing a pregnancy.
+
+              <br><br>
+
+              Three exes vanished.
+
+              <br><br>
+
+              One random personal trainer
+              became #1.
+
+              <br><br>
+
+              Burrow users figured out
+              the father
+              before television producers did.
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              rule #1:
+
+              <br>
+
+              DO NOT rearrange
+              your Top 8
+              before life-changing announcements.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2009 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2009
+            </span>
+
+            <h2 class="archive-headline">
+              THE TABLE.
+            </h2>
+
+            <div class="archive-copy">
+
+              On
+              <strong>
+                Denwives of Northbridge
+              </strong>,
+              Gia Gazelle
+              was accused
+              of lying about finances.
+
+              <br><br>
+
+              Somebody said:
+
+              <strong>
+                "Maybe listen for once."
+              </strong>
+
+              <br><br>
+
+              Gia flipped
+              the entire dinner table.
+
+              <br><br>
+
+              Wine everywhere.
+
+              <br>
+
+              Chair broken.
+
+              <br>
+
+              Producer audibly screamed.
+
+              <br><br>
+
+              Thus:
+
+              <strong>
+                Gia the table.
+              </strong>
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              claws weren't out.
+
+              <br>
+
+              THE ENTIRE DINING SET
+              WAS OUT.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2010 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2010
+            </span>
+
+            <h2 class="archive-headline">
+              THE GIRLFRIEND
+              WHO DID NOT EXIST
+            </h2>
+
+            <div class="archive-copy">
+
+              Athlete
+              Dante Doberman
+              spent almost a year
+              talking publicly
+              about his girlfriend
+              Celeste Lynx.
+
+              <br><br>
+
+              Beautiful.
+
+              <br>
+
+              Mysterious.
+
+              <br>
+
+              Always unavailable.
+
+              <br>
+
+              Never on camera.
+
+              <br><br>
+
+              Burrow discovered
+              Celeste did not exist.
+
+              <br><br>
+
+              The photos belonged
+              to model
+              Amara Ocelot,
+              who had never met Dante.
+
+              <br><br>
+
+              The internet called
+              the situation:
+
+              <strong>
+                foxing.
+              </strong>
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              foxes catching
+              unnecessary strays
+              since 2010.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2012 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2012
+            </span>
+
+            <h2 class="archive-headline">
+              LEG-ON-THE-TABLE TERRITORY
+            </h2>
+
+            <div class="archive-copy">
+
+              During a reunion,
+              model
+              Vivienne Vixen
+              was repeatedly accused
+              of being fake.
+
+              <br><br>
+
+              She responded:
+
+              <strong>
+                "You want fake?"
+              </strong>
+
+              <br><br>
+
+              removed her prosthetic leg,
+
+              <br>
+
+              placed it on the table,
+
+              <br>
+
+              and threw it.
+
+              <br><br>
+
+              Nobody spoke
+              for several seconds.
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              how do you even
+              respond after that.
+
+              <br>
+
+              argument over.
+
+              <br>
+
+              everybody go home.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2013 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2013
+            </span>
+
+            <h2 class="archive-headline">
+              THE KOALA SPREADSHEET
+            </h2>
+
+            <div class="archive-copy">
+
+              Teen star
+              Kenzie Koala
+              accidentally uploaded
+              a screenshot
+              from her Notes app.
+
+              <br><br>
+
+              Six names.
+
+              <br>
+
+              Color-coded hearts.
+
+              <br>
+
+              Date schedules.
+
+              <br>
+
+              Gift ideas.
+
+              <br><br>
+
+              One column:
+
+              <strong>
+                "KNOWS ABOUT OTHERS?"
+              </strong>
+
+              <br><br>
+
+              Kenzie claimed
+              it was for a script.
+
+              <br><br>
+
+              There was,
+              once again,
+              no script.
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              project management skills:
+              excellent.
+
+              <br>
+
+              morals:
+              under review.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2014 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2014
+            </span>
+
+            <h2 class="archive-headline">
+              #FREEMINA
+            </h2>
+
+            <div class="archive-copy">
+
+              Singer
+              Mina Mouse
+              disappeared publicly
+              for nearly four months.
+
+              <br><br>
+
+              Her management said
+              she was taking
+              a creative break.
+
+              <br><br>
+
+              Fans became convinced
+              her label
+              was holding her hostage.
+
+              <br><br>
+
+              #FreeMina
+              trended globally.
+
+              <br><br>
+
+              Mina returned
+              and said:
+
+              <strong>
+                "I was literally
+                at my grandmother's house."
+              </strong>
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              the internet refused
+              to believe grandma
+              for like two weeks.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2015 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2015
+            </span>
+
+            <h2 class="archive-headline">
+              THE BEAR PAPERWORK
+            </h2>
+
+            <div class="archive-copy">
+
+              Reality personality
+              Brock Bear
+              presented paperwork
+              on television
+              to prove
+              a personal claim.
+
+              <br><br>
+
+              Viewers noticed:
+
+              <br><br>
+
+              the font was wrong.
+
+              <br>
+
+              the logo looked wrong.
+
+              <br>
+
+              dates contradicted
+              each other.
+
+              <br>
+
+              official records
+              did not match.
+
+              <br><br>
+
+              His evidence
+              made the situation
+              significantly worse.
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              receipts that make you
+              look MORE guilty:
+
+              <br>
+
+              bear paperwork.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2016 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2016
+            </span>
+
+            <h2 class="archive-headline">
+              CLAWPOCALYPSE I
+            </h2>
+
+            <div class="archive-copy">
+
+              Beauty creators
+              Lulu Lynx,
+              Vera Vole,
+              Manny Mink
+              and
+              Starling Jay
+              were inseparable.
+
+              <br><br>
+
+              Trips.
+
+              <br>
+
+              Collaborations.
+
+              <br>
+
+              Matching birthday posts.
+
+              <br><br>
+
+              Then Vera uploaded:
+
+              <strong>
+                "why I can no longer
+                support someone I loved."
+              </strong>
+
+              <br><br>
+
+              Forty-two minutes.
+
+              <br>
+
+              Gray hoodie.
+
+              <br>
+
+              No intro music.
+
+              <br><br>
+
+              Lulu responded with:
+
+              <strong>
+                THE ACTUAL TRUTH.
+              </strong>
+
+              <br><br>
+
+              Fifty-eight minutes.
+
+              <br><br>
+
+              Screenshots followed.
+
+              <br>
+
+              Voice messages followed.
+
+              <br>
+
+              An ex joined
+              for no reason.
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              why did old creators
+              title everything
+              like somebody died.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2017 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2017
+            </span>
+
+            <h2 class="archive-headline">
+              PARADISE PAWS
+            </h2>
+
+            <div class="archive-copy">
+
+              Influencers promoted
+              a luxury island festival.
+
+              <br><br>
+
+              Private villas.
+
+              <br>
+
+              Celebrity chefs.
+
+              <br>
+
+              Exclusive performers.
+
+              <br>
+
+              Crystal cabanas.
+
+              <br><br>
+
+              Guests arrived to:
+
+              <br><br>
+
+              emergency tents,
+
+              <br>
+
+              mud,
+
+              <br>
+
+              no performers,
+
+              <br>
+
+              one communal water trough,
+
+              <br>
+
+              and a sandwich
+              containing
+              one carrot slice.
+
+              <br><br>
+
+              The carrot photo
+              became immortal.
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              four thousand dollars
+              and they fed them
+              rabbit cafeteria lunch.
+
+              <br>
+
+              HISSSSSSS.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2018 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2018
+            </span>
+
+            <h2 class="archive-headline">
+              CLAWPOCALYPSE II:
+              THE OLD CHIRPS
+            </h2>
+
+            <div class="archive-copy">
+
+              Somebody searched
+              creator
+              Macey Marmot's
+              old Chirp posts.
+
+              <br><br>
+
+              Then everybody
+              searched her friends.
+
+              <br><br>
+
+              Then their friends.
+
+              <br><br>
+
+              Suddenly half
+              the creator circle
+              was apologizing.
+
+              <br><br>
+
+              Black backgrounds.
+
+              <br>
+
+              Notes-app screenshots.
+
+              <br>
+
+              Comments turned off.
+
+              <br>
+
+              Everybody saying
+              they had "grown."
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              the historical beginning
+              of:
+
+              <br>
+
+              "I was young"
+              being used by animals
+              who were twenty-four.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2019 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2019
+            </span>
+
+            <h2 class="archive-headline">
+              CLAWPOCALYPSE III:
+              BYE, KITTEN
+            </h2>
+
+            <div class="archive-copy">
+
+              Beauty creator
+              Talia Tabby
+              mentored
+              makeup star
+              Jax Jaguar.
+
+              <br><br>
+
+              Then Jax promoted
+              a rival vitamin chew.
+
+              <br><br>
+
+              Talia uploaded
+              a 46-minute video:
+
+              <strong>
+                BYE, KITTEN.
+              </strong>
+
+              <br><br>
+
+              Jax lost
+              millions of followers.
+
+              <br><br>
+
+              Then Jax uploaded:
+
+              <strong>
+                NO MORE HISSING.
+              </strong>
+
+              <br><br>
+
+              screenshots.
+
+              <br>
+
+              timestamps.
+
+              <br>
+
+              messages.
+
+              <br><br>
+
+              public opinion
+              flipped again.
+
+              <br><br>
+
+              nobody logged off
+              for months.
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              "is this Bye Kitten level?"
+              remains the scientific measurement
+              of drama severity.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2020 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2020
+            </span>
+
+            <h2 class="archive-headline">
+              THE QUARANTINE DEN
+            </h2>
+
+            <div class="archive-copy">
+
+              Eight influencers
+              rented one mansion.
+
+              <br><br>
+
+              terrible choice.
+
+              <br><br>
+
+              Dating.
+
+              <br>
+
+              Breakups.
+
+              <br>
+
+              Partner swapping.
+
+              <br>
+
+              Secret parties.
+
+              <br>
+
+              Two leaked pregnancy tests.
+
+              <br>
+
+              Three friendship endings.
+
+              <br><br>
+
+              During one fight,
+              a parrot accidentally
+              livestreamed the argument.
+
+              <br><br>
+
+              The parrot
+              became known as:
+
+              <strong>
+                "the only reliable journalist
+                in the house."
+              </strong>
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              birds found out first.
+
+              <br>
+
+              literally.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2021 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2021
+            </span>
+
+            <h2 class="archive-headline">
+              WHY IS MY GLOSS FURRY
+            </h2>
+
+            <div class="archive-copy">
+
+              Beauty influencer
+              Jacqui Jackal
+              launched luxury lip gloss.
+
+              <br><br>
+
+              customers began
+              posting close-up photos
+              of strange fibers
+              inside the tubes.
+
+              <br><br>
+
+              then more fragments
+              appeared.
+
+              <br><br>
+
+              then more.
+
+              <br><br>
+
+              #WHYISMYGLOSSFURRY
+              trended for days.
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              lipstick should not shed.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2022 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2022
+            </span>
+
+            <h2 class="archive-headline">
+              THE BURNER ACCOUNT MOTHER
+            </h2>
+
+            <div class="archive-copy">
+
+              Belle Bunny
+              denied her mother
+              ran a hate account
+              targeting Belle's rival.
+
+              <br><br>
+
+              detectives noticed:
+
+              <br><br>
+
+              same punctuation,
+
+              <br>
+
+              same vacation locations,
+
+              <br>
+
+              same posting schedule,
+
+              <br>
+
+              and one screenshot
+              showing the mother's
+              own profile icon.
+
+              <br><br>
+
+              she denied it.
+
+              <br><br>
+
+              then accidentally went live
+              while logged into
+              the burner account.
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              whiskers in the jar.
+
+              <br>
+
+              with CCTV.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2023 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2023
+            </span>
+
+            <h2 class="archive-headline">
+              DENCHEAT
+            </h2>
+
+            <div class="archive-copy">
+
+              Reality star
+              Aria Alpaca
+              had been dating
+              musician Tommy Tiger
+              for nine years.
+
+              <br><br>
+
+              Their close friend
+              Raina Rabbit
+              regularly stayed
+              at the couple's house.
+
+              <br><br>
+
+              Then Aria found
+              an intimate video
+              exchanged between
+              Tommy and Raina.
+
+              <br><br>
+
+              Cameras
+              were already filming.
+
+              <br><br>
+
+              Production restarted
+              immediately.
+
+              <br><br>
+
+              The reunion
+              required security.
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              NOT A STRANGER.
+
+              <br>
+
+              NOT A COWORKER.
+
+              <br>
+
+              SHE WAS.
+
+              <br>
+
+              IN.
+
+              <br>
+
+              THE.
+
+              <br>
+
+              DEN.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2024 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2024
+            </span>
+
+            <h2 class="archive-headline">
+              THE APOLOGY BANJO
+            </h2>
+
+            <div class="archive-copy">
+
+              Streamer
+              Poppy Poodle
+              faced allegations
+              from former collaborators.
+
+              <br><br>
+
+              she uploaded:
+
+              <strong>
+                "let's talk :)"
+              </strong>
+
+              <br><br>
+
+              while playing
+              a tiny banjo.
+
+              <br><br>
+
+              the video
+              technically apologized
+              to nobody.
+
+              <br><br>
+
+              disastrous apologies
+              have been called
+              <strong>
+                banjo energy
+              </strong>
+              ever since.
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              if you pull out
+              an instrument
+              during an apology
+              i am assuming guilt.
+
+            </div>
+
+          </article>
+
+
+          <!-- 2025 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2025
+            </span>
+
+            <h2 class="archive-headline">
+              THE SEVEN-TOED BOYFRIEND
+            </h2>
+
+            <div class="archive-copy">
+
+              Influencer
+              Trixie Tern
+              soft-launched
+              a mysterious boyfriend
+              for six months.
+
+              <br><br>
+
+              flowers.
+
+              <br>
+
+              passenger-seat photos.
+
+              <br>
+
+              fancy dinners.
+
+              <br>
+
+              hands.
+
+              <br><br>
+
+              never a face.
+
+              <br><br>
+
+              fans discovered
+              several photos
+              appeared AI-generated.
+
+              <br><br>
+
+              in one picture,
+              the boyfriend
+              had seven toes.
+
+              <br><br>
+
+              Trixie said:
+
+              <strong>
+                "he represented
+                the love I wanted."
+              </strong>
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              MEOW?????????????????
+
+            </div>
+
+          </article>
+
+
+          <!-- 2026 -->
+
+          <article class="archive-story">
+
+            <span class="archive-year">
+              2026
+            </span>
+
+            <h2 class="archive-headline">
+              ARI'S FAMILY TREE
+            </h2>
+
+            <div class="archive-copy">
+
+              number
+              of alleged baby daddies:
+
+              <strong>
+                4.
+              </strong>
+
+              <br><br>
+
+              number Ari acknowledges:
+
+              <strong>
+                2.
+              </strong>
+
+              <br><br>
+
+              number Fig has confirmed:
+
+              <strong>
+                0.
+              </strong>
+
+              <br><br>
+
+              current status:
+
+              <strong>
+                developing.
+              </strong>
+
+            </div>
+
+            <div class="fig-history-comment">
+
+              older generations
+              had Clawpocalypse.
+
+              <br>
+
+              we got Ari's family tree.
+
+              <br>
+
+              hiss.
+
+            </div>
+
+          </article>
+
+        </div>
+
+
+        <!-- =================================================
+             OLD BURROW
+        ================================================== -->
+
+        <div class="punk-banner blue">
+
+          <span>
+            ANCIENT BURROW POSTS
+          </span>
+
+        </div>
+
+
+        <section class="old-forum">
+
+          <div class="forum-top">
+            BURROW.NET
+            › CELEBRITY
+            › TOP 8 DRAMA
+            › THREAD #28819
+          </div>
+
+
+          <div class="forum-post">
+
+            <div class="forum-user">
+
+              <strong>
+                CATGIRL2005
+              </strong>
+
+              <br><br>
+
+              posts:
+              12,881
+
+              <br>
+
+              joined:
+              2004
+
+            </div>
+
+            <div class="forum-copy">
+
+              tess just moved lola
+              to NUMBER EIGHT.
+
+              <br><br>
+
+              everybody log in RIGHT NOW.
+
+            </div>
+
+          </div>
+
+
+          <div class="forum-post">
+
+            <div class="forum-user">
+
+              <strong>
+                ferretfan
+              </strong>
+
+              <br><br>
+
+              posts:
+              4,119
+
+            </div>
+
+            <div class="forum-copy">
+
+              oh that's not
+              a mistake.
+
+              <br><br>
+
+              that is
+              a DECLARATION.
+
+            </div>
+
+          </div>
+
+
+          <div class="forum-post">
+
+            <div class="forum-user">
+
+              <strong>
+                anonymousbird
+              </strong>
+
+              <br><br>
+
+              posts:
+              98
+
+            </div>
+
+            <div class="forum-copy">
+
+              source says
+              lola called tess
+              "obsessed."
+
+              <br><br>
+
+              don't ask source.
+
+            </div>
+
+          </div>
+
+
+          <div class="forum-post">
+
+            <div class="forum-user">
+
+              <strong>
+                FIG
+              </strong>
+
+              <br><br>
+
+              joined:
+              2026???
+
+            </div>
+
+            <div class="forum-copy">
+
+              why am i reading
+              a forum thread
+              older than me.
+
+              <br><br>
+
+              also team tess.
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =================================================
+             ANIMAL NEWS
+        ================================================== -->
+
+        <div
+          class="punk-banner pink"
+          id="news"
+        >
+
+          <span>
+            ANIMAL NEWS I FOUND
+            WHILE PROCRASTINATING
+          </span>
+
+        </div>
+
+
+        <div class="news-grid">
+
+
+          <article class="news-card">
+
+            <div class="news-source">
+              WHISKERWIRE · LOCAL
+            </div>
+
+            <h3>
+              Night Market Closes
+              After Glitter Tuna Recall
+            </h3>
+
+            <div class="news-copy">
+
+              Vendors across Northbridge
+              removed novelty
+              glitter tuna treats
+              after customers reported
+              the shimmer
+              was significantly
+              more permanent
+              than advertised.
+
+            </div>
+
+            <div class="fig-news">
+              glitter litter.
+              hiss.
+            </div>
+
+          </article>
+
+
+          <article class="news-card">
+
+            <div class="news-source">
+              DAILY HOWL · TRANSIT
+            </div>
+
+            <h3>
+              Morning Train Delayed
+              After Goose Refuses
+              To Leave Platform
+            </h3>
+
+            <div class="news-copy">
+
+              Transit workers
+              attempted several methods
+              of negotiation
+              before conceding
+              that the goose
+              "appeared to have seniority."
+
+            </div>
+
+            <div class="fig-news">
+              honestly
+              that's her platform now.
+            </div>
+
+          </article>
+
+
+          <article class="news-card">
+
+            <div class="news-source">
+              FEATHERFEED · FASHION
+            </div>
+
+            <h3>
+              Designer Apologizes
+              For $900
+              "Distressed Cardboard Box"
+            </h3>
+
+            <div class="news-copy">
+
+              The accessory
+              sold out online
+              before shoppers realized
+              the designer box
+              was,
+              according to critics,
+
+              "very literally
+              a box."
+
+            </div>
+
+            <div class="fig-news">
+              carrot sandwich fashion.
+            </div>
+
+          </article>
+
+
+          <article class="news-card">
+
+            <div class="news-source">
+              ALLEYTALK · CELEBRITY
+            </div>
+
+            <h3>
+              Singer Denies Dating Rumor,
+              Accidentally Posts
+              Same Hotel Room
+            </h3>
+
+            <div class="news-copy">
+
+              Fans matched
+              a lamp,
+              carpet pattern,
+              balcony railing
+              and extremely specific
+              room-service cart.
+
+            </div>
+
+            <div class="fig-news">
+              BURROW SNIFFED THE LAMP 😭
+            </div>
+
+          </article>
+
+
+          <article class="news-card">
+
+            <div class="news-source">
+              WHISKERWIRE · CULTURE
+            </div>
+
+            <h3>
+              Foxes Renew Campaign
+              To Retire Term "Foxed"
+            </h3>
+
+            <div class="news-copy">
+
+              The National Fox Association
+              again reminded users
+              that foxes did not
+              invent catfishing
+              and have been
+              "catching unnecessary strays
+              since 2010."
+
+            </div>
+
+            <div class="fig-news">
+              they're right unfortunately.
+            </div>
+
+          </article>
+
+
+          <article class="news-card">
+
+            <div class="news-source">
+              THE SNIFF TEST · INTERNET
+            </div>
+
+            <h3>
+              Viral Apology Contains
+              Four False Timeline Claims
+            </h3>
+
+            <div class="news-copy">
+
+              Investigators compared
+              archived posts,
+              event pictures,
+              tagged locations
+              and deleted comments.
+
+            </div>
+
+            <div class="fig-news">
+              bear paperwork incoming.
+            </div>
+
+          </article>
+
+
+          <article class="news-card">
+
+            <div class="news-source">
+              DAILY HOWL · CRIME
+            </div>
+
+            <h3>
+              Raccoon Arrested
+              After Allegedly
+              Stealing 43 Phone Chargers
+            </h3>
+
+            <div class="news-copy">
+
+              Police say
+              the chargers
+              were discovered
+              inside several
+              labeled plastic bins.
+
+              Defense counsel
+              described the situation
+              as "collecting."
+
+            </div>
+
+            <div class="fig-news">
+              FREE HIM.
+              i understand.
+            </div>
+
+          </article>
+
+
+          <article class="news-card">
+
+            <div class="news-source">
+              FEATHERFEED · TECH
+            </div>
+
+            <h3>
+              Smart Feeder Update
+              Accidentally Dispenses
+              Dinner Every 17 Minutes
+            </h3>
+
+            <div class="news-copy">
+
+              Owners discovered
+              the bug
+              after several pets
+              became unusually supportive
+              of software updates.
+
+            </div>
+
+            <div class="fig-news">
+              technology finally
+              doing something useful.
+            </div>
+
+          </article>
+
+        </div>
+
+
+        <!-- =================================================
+             IDOLS
+        ================================================== -->
+
+        <div
+          class="punk-banner"
+          id="idols"
+        >
+
+          <span>
+            PEOPLE FIG
+            ACTS COMPLETELY NORMAL ABOUT
+          </span>
+
+        </div>
+
+
+        <div class="idol-grid">
+
+
+          <div class="idol-card">
+
+            <img
+              src="images/blog/idols/nyx-vale.jpg"
+              alt="Nyx Vale"
+            >
+
+            <div class="idol-name">
+              NYX VALE
+            </div>
+
+            <div class="idol-copy">
+
+              @nyxafterdark
+
+              <br>
+
+              fashion /
+              lifestyle /
+              professional hater
+
+            </div>
+
+          </div>
+
+
+          <div class="idol-card">
+
+            <img
+              src="images/blog/idols/mimi-laurent.jpg"
+              alt="Mimi Laurent"
+            >
+
+            <div class="idol-name">
+              MIMI LAURENT
+            </div>
+
+            <div class="idol-copy">
+
+              @mimilaurent
+
+              <br>
+
+              pink bows /
+              beauty /
+              psychological warfare
+
+            </div>
+
+          </div>
+
+
+          <div class="idol-card">
+
+            <img
+              src="images/blog/idols/riot.jpg"
+              alt="Riot"
+            >
+
+            <div class="idol-name">
+              RIOT
+            </div>
+
+            <div class="idol-copy">
+
+              @riotrabbit
+
+              <br>
+
+              gaming /
+              commentary /
+              menace
+
+            </div>
+
+          </div>
+
+
+          <div class="idol-card">
+
+            <img
+              src="images/blog/idols/sol.jpg"
+              alt="Sol"
+            >
+
+            <div class="idol-name">
+              SOL
+            </div>
+
+            <div class="idol-copy">
+
+              @solafterhours
+
+              <br>
+
+              edits /
+              music /
+              late-night nonsense
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             IDOL POSTS
+        ================================================== -->
+
+        <article
+          class="feed-post"
+          style="margin-top:18px;"
+        >
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              Fig
+            </div>
+
+            <div class="post-time">
+              2:06 AM
+            </div>
+
+          </div>
+
+
+          <div class="post-body unhinged">
+
+            NYX VALE LIKED
+            MY COMMENT.
+
+            <br><br>
+
+            NOBODY SPEAK TO ME
+            FOR 3-5 BUSINESS DAYS.
+
+          </div>
+
+
+          <div class="reply-block">
+
+            <strong>Cash:</strong>
+            she liked 900 comments
+
+            <br>
+
+            <strong>Fig:</strong>
+            blocked.
+
+            <br>
+
+            <strong>Cash:</strong>
+            WE'RE TOP FRIENDS
+
+            <br>
+
+            <strong>Fig:</strong>
+            temporary arrangement.
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             MEMES
+        ================================================== -->
+
+        <div class="punk-banner pink">
+
+          <span>
+            HISTORICAL DOCUMENTS
+          </span>
+
+        </div>
+
+
+        <div class="meme-grid">
+
+
+          <div class="meme">
+
+            <img
+              src="images/blog/memes/what.jpg"
+              alt="What meme"
+            >
+
+            <div class="meme-caption">
+              me reading
+              Rufus's messages
+            </div>
+
+          </div>
+
+
+          <div class="meme">
+
+            <img
+              src="images/blog/memes/pink-princess.jpg"
+              alt="Pink princess meme"
+            >
+
+            <div class="meme-caption">
+              basic boundaries
+              actually
+            </div>
+
+          </div>
+
+
+          <div class="meme">
+
+            <img
+              src="images/blog/memes/dab-on-haters.jpg"
+              alt="Dab on them haters meme"
+            >
+
+            <div class="meme-caption">
+              historically
+              important image
+            </div>
+
+          </div>
+
+
+          <div class="meme">
+
+            <img
+              src="images/blog/memes/swag.jpg"
+              alt="Swag meme"
+            >
+
+            <div class="meme-caption">
+              you wouldn't understand
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- =================================================
+             BRAIN DUMP
+        ================================================== -->
+
+        <div class="punk-banner blue">
+
+          <span>
+            RECENTLY FROM FIG'S BRAIN
+          </span>
+
+        </div>
+
+
+        <article class="feed-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              Fig
+            </div>
+
+            <div class="post-time">
+              5:31 PM
+            </div>
+
+          </div>
+
+
+          <div class="post-body">
+
+            who took my charger.
+
+            <br><br>
+
+            this is your opportunity
+            to return it
+            before i start
+            accusing people.
+
+          </div>
+
+
+          <div class="reply-block">
+
+            <strong>Mallow:</strong>
+            it's plugged in behind your bed
+
+            <br>
+
+            <strong>Fig:</strong>
+            investigation closed.
+
+          </div>
+
+        </article>
+
+
+        <article class="feed-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              Fig
+            </div>
+
+            <div class="post-time">
+              8:01 PM
+            </div>
+
+          </div>
+
+
+          <div class="post-body big">
+
+            "be the bigger person"
+
+            <br><br>
+
+            no thank you
+            i am literally cat sized
+
+          </div>
+
+        </article>
+
+
+        <article class="feed-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              Fig
+            </div>
+
+            <div class="post-time">
+              10:55 PM
+            </div>
+
+          </div>
+
+
+          <div class="post-body">
+
+            if i say
+            "interesting"
+            during an argument
+
+            <br><br>
+
+            just know
+            i already screenshotted it
+            and sent it to Sera.
+
+          </div>
+
+
+          <div class="reply-block">
+
+            <strong>Sera:</strong>
+            unfortunately true.
+
+          </div>
+
+        </article>
+
+
+        <article class="feed-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              Fig
+            </div>
+
+            <div class="post-time">
+              1:03 AM
+            </div>
+
+          </div>
+
+
+          <div class="post-body big">
+
+            i don't hold grudges.
+
+            <br><br>
+
+            i remember information.
+
+          </div>
+
+        </article>
+
+
+        <article class="feed-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              Fig
+            </div>
+
+            <div class="post-time">
+              2:21 AM
+            </div>
+
+          </div>
+
+
+          <div class="post-body unhinged">
+
+            IF YOU SEND ME
+            "CAN WE TALK"
+
+            <br><br>
+
+            I'M THROWING
+            MY PHONE INTO THE SEA
+
+          </div>
+
+
+          <div class="reply-block">
+
+            <strong>Mallow:</strong>
+            we do not live
+            near the sea
+
+            <br>
+
+            <strong>Fig:</strong>
+            i'll travel.
+
+          </div>
+
+        </article>
+
+
+        <!-- =================================================
+             CRINGE
+        ================================================== -->
+
+        <div
+          class="punk-banner pink"
+          id="cringe"
+        >
+
+          <span>
+            FIG'S OLD POSTS
+            HE REFUSES TO DELETE
+          </span>
+
+        </div>
+
+
+        <div class="cringe-post">
+
+          <span class="cringe-year">
+            OLD POST:
+          </span>
+
+          <br><br>
+
+          `i dont need sleep
+          sleep needs me`
+
+          <br><br>
+
+          Fig's current note:
+
+          <br>
+
+          i was deeply stupid.
+          keeping this
+          for historical accuracy.
+
+        </div>
+
+
+        <div class="cringe-post">
+
+          <span class="cringe-year">
+            OLD POST:
+          </span>
+
+          <br><br>
+
+          `haters make me famous`
+
+          <br><br>
+
+          Fig's current note:
+
+          <br>
+
+          nobody was hating.
+          i had 14 followers.
+
+        </div>
+
+
+        <div class="cringe-post">
+
+          <span class="cringe-year">
+            OLD POST:
+          </span>
+
+          <br><br>
+
+          `dont talk to me
+          unless u understand darkness`
+
+          <br><br>
+
+          Fig's current note:
+
+          <br>
+
+          i was mad
+          because the wifi went out.
+
+        </div>
+
+
+        <div class="cringe-post">
+
+          <span class="cringe-year">
+            OLD POST:
+          </span>
+
+          <br><br>
+
+          `real eyes realize real lies`
+
+          <br><br>
+
+          Fig's current note:
+
+          <br>
+
+          HISSSSSSSSSSSSSS.
+
+        </div>
+
+
+        <!-- =================================================
+             COMMENTS
+        ================================================== -->
+
+        <div
+          class="punk-banner"
+          id="comments"
+        >
+
+          <span>
+            FRIEND COMMENTS
+          </span>
+
+        </div>
+
+
+        <section class="module">
+
+          <h2 class="module-title pink">
+            Displaying 6 of 87 Comments
+          </h2>
+
+          <div class="module-body">
+
+
+            <div class="profile-comment">
+
+              <div class="comment-profile">
+
+                <strong>
+                  Sera
+                </strong>
+
+                <img
+                  src="images/blog/friends/sera-pfp.jpg"
+                  alt="Sera"
+                >
+
+              </div>
+
+              <div class="comment-message">
+
+                <div class="comment-date">
+                  Nov 9 · 1:18 AM
+                </div>
+
+                stop calling me
+                your attorney.
+
+                <br><br>
+
+                i have never represented you
+
+                <br>
+
+                and after reading
+                this page
+                i never will.
+
+                <br><br>
+
+                <strong>Fig:</strong>
+                see you in court
+
+              </div>
+
+            </div>
+
+
+            <div class="profile-comment">
+
+              <div class="comment-profile">
+
+                <strong>
+                  Cash
+                </strong>
+
+                <img
+                  src="images/blog/friends/cash-pfp.jpg"
+                  alt="Cash"
+                >
+
+              </div>
+
+              <div class="comment-message">
+
+                <div class="comment-date">
+                  Nov 8 · 11:47 PM
+                </div>
+
+                why am i described
+                as an attention seeker
+
+                <br><br>
+
+                on YOUR page
+
+                <br><br>
+
+                where your name
+                is huge,
+                everything is blinking,
+                and you have
+                THIRTEEN profile songs
+
+                <br><br>
+
+                <strong>Fig:</strong>
+                we're discussing you rn
+
+              </div>
+
+            </div>
+
+
+            <div class="profile-comment">
+
+              <div class="comment-profile">
+
+                <strong>
+                  Mallow
+                </strong>
+
+                <img
+                  src="images/blog/friends/mallow-pfp.jpg"
+                  alt="Mallow"
+                >
+
+              </div>
+
+              <div class="comment-message">
+
+                <div class="comment-date">
+                  Nov 8 · 8:12 PM
+                </div>
+
+                Fig please
+                take down
+                at least three
+                gossip posts 😭
+
+                <br><br>
+
+                <strong>Fig:</strong>
+                which three
+
+                <br><br>
+
+                <strong>Mallow:</strong>
+                THAT IS NOT THE POINT
+
+              </div>
+
+            </div>
+
+
+            <div class="profile-comment">
+
+              <div class="comment-profile">
+
+                <strong>
+                  Rufus
+                </strong>
+
+                <img
+                  src="images/blog/friends/rufus-pfp.jpg"
+                  alt="Rufus"
+                >
+
+              </div>
+
+              <div class="comment-message">
+
+                <div class="comment-date">
+                  Nov 8 · 6:34 PM
+                </div>
+
+                WHY DOES MY TOP 8 CAPTION
+                SAY DO NOT INTERACT
+
+                <br><br>
+
+                <strong>Fig:</strong>
+                public safety announcement
+
+                <br><br>
+
+                <strong>Rufus:</strong>
+                IM IN YOUR HOUSE
+
+                <br><br>
+
+                <strong>Fig:</strong>
+                unfortunately
+
+              </div>
+
+            </div>
+
+
+            <div class="profile-comment">
+
+              <div class="comment-profile">
+
+                <strong>
+                  Cash
+                </strong>
+
+                <img
+                  src="images/blog/friends/cash-pfp.jpg"
+                  alt="Cash"
+                >
+
+              </div>
+
+              <div class="comment-message">
+
+                <div class="comment-date">
+                  Nov 7 · 7:02 PM
+                </div>
+
+                why is Get Off the Internet
+                ON your internet profile
+
+                <br><br>
+
+                <strong>Fig:</strong>
+                interactive criticism
+
+              </div>
+
+            </div>
+
+
+            <div class="profile-comment">
+
+              <div class="comment-profile">
+
+                <strong>
+                  Rufus
+                </strong>
+
+                <img
+                  src="images/blog/friends/rufus-pfp.jpg"
+                  alt="Rufus"
+                >
+
+              </div>
+
+              <div class="comment-message">
+
+                <div class="comment-date">
+                  Nov 6 · 8:12 PM
+                </div>
+
+                I VOTED
+                "ACTUAL COUSIN"
+                ON YOUR POLL
+                FOR CHAOS
+
+                <br><br>
+
+                <strong>Fig:</strong>
+                election interference
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+        <!-- =================================================
+             FINAL POST
+        ================================================== -->
+
+        <article class="feed-post">
+
+          <div class="post-head">
+
+            <img
+              class="post-pfp"
+              src="images/blog/friends/fig-pfp.jpg"
+              alt=""
+            >
+
+            <div class="post-user">
+              Fig
+            </div>
+
+            <div class="post-time">
+              NOW
+            </div>
+
+          </div>
+
+
+          <div class="post-body unhinged">
+
+            YOU HAVE BEEN
+            SCROLLING
+
+            <br><br>
+
+            FOR AN EMBARRASSING
+            AMOUNT OF TIME.
+
+            <br><br>
+
+            GO SNIFF OUTSIDE.
+
+          </div>
+
+
+          <div class="reply-block">
+
+            <strong>Rufus:</strong>
+            no
+
+            <br>
+
+            <strong>Fig:</strong>
+            hiss
+
+          </div>
+
+        </article>
+
+      </main>
+
+    </div>
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="footer">
+
+      <h2>
+        ★ FIG WAS HERE ★
+      </h2>
+
+      <p>
+        anything you saw here
+        was alleged,
+        archived,
+        a joke,
+        taken out of context,
+        historically significant,
+        or none of your business.
+      </p>
+
+      <p>
+        best viewed
+        on the family computer
+        with music too loud
+        while somebody's mother
+        yells from another room.
+      </p>
+
+      <p>
+        ★ MEOW ★ HISS ★ PAWSE ★ SHED RECEIPTS ★
+      </p>
+
+    </footer>
+
+  </div>
+
+
+  <!-- =======================================================
+       KIWI MENU
+  ======================================================== -->
+
+  <div class="kiwi-wrap">
+
+    <button
+      class="kiwi-button"
+      id="kiwiButton"
+      type="button"
+      aria-label="Open Ninth Room menu"
+      aria-expanded="false"
+    >
+
+      <img
+        src="images/kipple.png"
+        alt=""
+      >
+
+    </button>
+
+
+    <nav
+      class="kiwi-menu"
+      id="kiwiMenu"
+      aria-label="Ninth Room navigation"
+    >
+
+      <a href="index.html">
+        ★ THE NINTH ROOM
+      </a>
+
+      <a href="memory-box.html">
+        ★ MEMORY BOX
+      </a>
+
+      <a href="memory-box.html#pixel-panic">
+        ★ FIG'S PIXEL PANIC
+      </a>
+
+      <a href="photobooth.html">
+        ★ PHOTOBOOTH
+      </a>
+
+      <a href="fig-blog.html">
+        ★ FIG'S BLOG
+      </a>
+
+      <a href="dear-fig.html">★ DEAR FIG ♡</a>
+
+    </nav>
+
+  </div>
+
+
+  <script>
+    /* =========================================================
+       KIWI MENU
+    ========================================================= */
+
+    const kiwiButton =
+      document.getElementById(
+        "kiwiButton"
+      );
+
+    const kiwiMenu =
+      document.getElementById(
+        "kiwiMenu"
+      );
+
+
+    kiwiButton.addEventListener(
+      "click",
+      function () {
+
+        const open =
+          kiwiMenu.classList.toggle(
+            "open"
+          );
+
+        kiwiButton.setAttribute(
+          "aria-expanded",
+          open ? "true" : "false"
+        );
+
+      }
+    );
+
+
+    document.addEventListener(
+      "click",
+      function (event) {
+
+        if (
+          !kiwiMenu.contains(
+            event.target
+          ) &&
+          !kiwiButton.contains(
+            event.target
+          )
+        ) {
+
+          kiwiMenu.classList.remove(
+            "open"
+          );
+
+          kiwiButton.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+
+        }
+
+      }
+    );
+
+
+    document.addEventListener(
+      "keydown",
+      function (event) {
+
+        if (
+          event.key === "Escape"
+        ) {
+
+          kiwiMenu.classList.remove(
+            "open"
+          );
+
+          kiwiButton.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+
+        }
+
+      }
+    );
+
+
+    /* =========================================================
+       FIG'S MUSIC PLAYER
+    ========================================================= */
+
+    const musicPlayer =
+      document.getElementById(
+        "figMusicPlayer"
+      );
+
+    const trackButtons =
+      document.querySelectorAll(
+        ".track-button"
+      );
+
+    const nowSong =
+      document.getElementById(
+        "nowSong"
+      );
+
+    const nowArtist =
+      document.getElementById(
+        "nowArtist"
+      );
+
+    const radioStatus =
+      document.getElementById(
+        "radioStatus"
+      );
+
+    const figTrackNote =
+      document.getElementById(
+        "figTrackNote"
+      );
+
+
+    trackButtons.forEach(
+      function (button) {
+
+        button.addEventListener(
+          "click",
+          function () {
+
+            trackButtons.forEach(
+              function (track) {
+
+                track.classList.remove(
+                  "active"
+                );
+
+              }
+            );
+
+
+            button.classList.add(
+              "active"
+            );
+
+
+            const trackId =
+              button.dataset.id;
+
+            const song =
+              button.dataset.song;
+
+            const artist =
+              button.dataset.artist;
+
+            const note =
+              button.dataset.note;
+
+
+            nowSong.textContent =
+              song;
+
+            nowArtist.textContent =
+              artist;
+
+            radioStatus.textContent =
+              note;
+
+            figTrackNote.textContent =
+              note;
+
+
+            musicPlayer.src =
+              "https://open.spotify.com/embed/track/" +
+              trackId +
+              "?theme=0";
+
+
+            musicPlayer.title =
+              song +
+              " by " +
+              artist;
+
+          }
+        );
+
+      }
+    );
+
+
+    /* =========================================================
+       REACTIONS
+    ========================================================= */
+
+    const reactionButtons =
+      document.querySelectorAll(
+        ".reaction"
+      );
+
+
+    reactionButtons.forEach(
+      function (button) {
+
+        button.addEventListener(
+          "click",
+          function () {
+
+            const number =
+              button.querySelector(
+                "span"
+              );
+
+            let count =
+              Number(
+                number.textContent
+              );
+
+
+            if (
+              button.classList.contains(
+                "active"
+              )
+            ) {
+
+              count -= 1;
+
+              button.classList.remove(
+                "active"
+              );
+
+            } else {
+
+              count += 1;
+
+              button.classList.add(
+                "active"
+              );
+
+            }
+
+
+            number.textContent =
+              count;
+
+          }
+        );
+
+      }
+    );
+
+
+    /* =========================================================
+       POLL
+    ========================================================= */
+
+    const pollOptions =
+      document.querySelectorAll(
+        ".poll-option"
+      );
+
+
+    function selectPoll(
+      selected
+    ) {
+
+      pollOptions.forEach(
+        function (option) {
+
+          option.classList.remove(
+            "selected"
+          );
+
+        }
+      );
+
+
+      selected.classList.add(
+        "selected"
+      );
+
+    }
+
+
+    pollOptions.forEach(
+      function (option) {
+
+        option.addEventListener(
+          "click",
+          function () {
+
+            selectPoll(
+              option
+            );
+
+          }
+        );
+
+
+        option.addEventListener(
+          "keydown",
+          function (event) {
+
+            if (
+              event.key === "Enter" ||
+              event.key === " "
+            ) {
+
+              event.preventDefault();
+
+              selectPoll(
+                option
+              );
+
+            }
+
+          }
+        );
+
+      }
+    );
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,10678 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<meta
+  name="description"
+  content="Fig's interactive creative portfolio — design, code, process, work history, and a desk you should probably stop touching."
+>
+
+<title>
+  FIG // Workroom
+</title>
+
+<link
+  rel="preconnect"
+  href="https://fonts.googleapis.com"
+>
+
+<link
+  rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin
+>
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Mono:wght@400;500&family=Quicksand:wght@500;600;700&display=swap"
+  rel="stylesheet"
+>
+
+
+<style>
+
+/* =========================================================
+   COLORS
+========================================================= */
+
+:root {
+
+  --ink: #151515;
+
+  --paper: #f7efd9;
+
+  --paper2: #fffaf0;
+
+  --green: #355d3a;
+
+  --green-dark: #183421;
+
+  --red: #ad302f;
+
+  --yellow: #efff00;
+
+  --blue: #4778c7;
+
+  --blue-soft: #bed7f0;
+
+  --pink: #f35a9d;
+
+  --brown: #b8966f;
+
+  --desk: #c8a77f;
+
+  --border:
+    4px solid #111;
+
+  --shadow:
+    8px 8px 0 #111;
+
+  --soft-shadow:
+    5px 5px 0 #111;
+
+  --radius:
+    16px;
+
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+
+  box-sizing:
+    border-box;
+
+}
+
+
+html {
+
+  scroll-behavior:
+    smooth;
+
+}
+
+
+body {
+
+  margin: 0;
+
+  min-height:
+    100vh;
+
+  color:
+    var(--ink);
+
+  background:
+    var(--green-dark);
+
+  font-family:
+    "Quicksand",
+    Arial,
+    sans-serif;
+
+  overflow-x:
+    hidden;
+
+}
+
+
+button,
+input {
+
+  font:
+    inherit;
+
+}
+
+
+button {
+
+  color:
+    inherit;
+
+  cursor:
+    pointer;
+
+}
+
+
+a {
+
+  color:
+    inherit;
+
+  text-decoration:
+    none;
+
+}
+
+
+img {
+
+  display:
+    block;
+
+  max-width:
+    100%;
+
+  user-select:
+    none;
+
+  -webkit-user-drag:
+    none;
+
+}
+
+
+:focus-visible {
+
+  outline:
+    4px solid
+    var(--yellow);
+
+  outline-offset:
+    4px;
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+.skip-link {
+
+  position:
+    fixed;
+
+  left:
+    12px;
+
+  top:
+    -100px;
+
+  z-index:
+    10000;
+
+  padding:
+    10px
+    14px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+  font-weight:
+    800;
+
+}
+
+
+.skip-link:focus {
+
+  top:
+    12px;
+
+}
+
+
+/* =========================================================
+   APP
+========================================================= */
+
+.studio-app {
+
+  width:
+    min(
+      1540px,
+      calc(100% - 24px)
+    );
+
+  min-height:
+    calc(100vh - 24px);
+
+  margin:
+    12px auto;
+
+  border:
+    5px solid #111;
+
+  background:
+    var(--paper);
+
+  box-shadow:
+    12px 12px 0 #000;
+
+  overflow:
+    hidden;
+
+  position:
+    relative;
+
+}
+
+
+.studio-app::after {
+
+  content: "";
+
+  position:
+    absolute;
+
+  inset: 0;
+
+  z-index:
+    999;
+
+  pointer-events:
+    none;
+
+  opacity:
+    .045;
+
+  background-image:
+    radial-gradient(
+      #000 1px,
+      transparent 1px
+    );
+
+  background-size:
+    17px 17px;
+
+}
+
+
+/* =========================================================
+   WINDOW BAR
+========================================================= */
+
+.window-bar {
+
+  position:
+    relative;
+
+  z-index:
+    1000;
+
+  min-height:
+    58px;
+
+  padding:
+    8px 14px;
+
+  border-bottom:
+    4px solid #111;
+
+  background:
+    var(--paper2);
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    12px;
+
+}
+
+
+.window-dots {
+
+  display:
+    flex;
+
+  gap:
+    7px;
+
+}
+
+
+.window-dot {
+
+  width:
+    15px;
+
+  height:
+    15px;
+
+  border:
+    2px solid #111;
+
+  border-radius:
+    50%;
+
+}
+
+
+.window-dot:nth-child(1) {
+
+  background:
+    #ed5b57;
+
+}
+
+
+.window-dot:nth-child(2) {
+
+  background:
+    #f0c94b;
+
+}
+
+
+.window-dot:nth-child(3) {
+
+  background:
+    #5cc768;
+
+}
+
+
+.studio-brand {
+
+  border: 0;
+
+  background:
+    transparent;
+
+  padding: 0;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    17px;
+
+  letter-spacing:
+    -.04em;
+
+  white-space:
+    nowrap;
+
+}
+
+
+.studio-brand span {
+
+  color:
+    var(--red);
+
+}
+
+
+.breadcrumb {
+
+  min-width: 0;
+
+  padding:
+    6px 9px;
+
+  border:
+    2px solid #111;
+
+  background:
+    #fff;
+
+  color:
+    #111;
+
+  font:
+    500 9px
+    "DM Mono",
+    monospace;
+
+  overflow:
+    hidden;
+
+  text-overflow:
+    ellipsis;
+
+  white-space:
+    nowrap;
+
+}
+
+
+.header-actions {
+
+  margin-left:
+    auto;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    7px;
+
+}
+
+
+.header-pill {
+
+  padding:
+    6px 9px;
+
+  border:
+    2px solid #111;
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+  font:
+    500 8px
+    "DM Mono",
+    monospace;
+
+  white-space:
+    nowrap;
+
+}
+
+
+/* =========================================================
+   LAYOUT
+========================================================= */
+
+.app-grid {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    245px
+    minmax(0, 1fr);
+
+  min-height:
+    860px;
+
+  position:
+    relative;
+
+  z-index:
+    2;
+
+}
+
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+
+  padding:
+    14px;
+
+  border-right:
+    4px solid #111;
+
+  background:
+    var(--green);
+
+  color:
+    #fff;
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  gap:
+    12px;
+
+}
+
+
+.fig-id {
+
+  padding:
+    8px;
+
+  border:
+    4px solid #111;
+
+  background:
+    #fff;
+
+  color:
+    #111;
+
+  box-shadow:
+    var(--soft-shadow);
+
+}
+
+
+.fig-id img {
+
+  width:
+    100%;
+
+  aspect-ratio:
+    1 / .78;
+
+  object-fit:
+    cover;
+
+  border:
+    3px solid #111;
+
+}
+
+
+.fig-id-row {
+
+  display:
+    flex;
+
+  justify-content:
+    space-between;
+
+  align-items:
+    end;
+
+  gap:
+    8px;
+
+  padding:
+    9px 2px 2px;
+
+}
+
+
+.fig-id strong {
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    30px;
+
+  line-height:
+    .88;
+
+}
+
+
+.fig-id small {
+
+  display:
+    block;
+
+  margin-top:
+    3px;
+
+  font:
+    400 8px/1.45
+    "DM Mono",
+    monospace;
+
+}
+
+
+.fig-mood {
+
+  padding:
+    5px 6px;
+
+  border:
+    2px solid #111;
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+  font:
+    500 7px
+    "DM Mono",
+    monospace;
+
+  text-align:
+    center;
+
+}
+
+
+.side-label {
+
+  margin-top:
+    2px;
+
+  font:
+    500 8px
+    "DM Mono",
+    monospace;
+
+  opacity:
+    .78;
+
+}
+
+
+.studio-nav {
+
+  display:
+    grid;
+
+  gap:
+    7px;
+
+}
+
+
+.studio-tab {
+
+  width:
+    100%;
+
+  padding:
+    9px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--paper2);
+
+  color:
+    #111;
+
+  box-shadow:
+    3px 3px 0 #111;
+
+  display:
+    grid;
+
+  grid-template-columns:
+    36px
+    1fr;
+
+  gap:
+    9px;
+
+  align-items:
+    center;
+
+  text-align:
+    left;
+
+}
+
+
+.studio-tab:hover,
+.studio-tab[aria-selected="true"] {
+
+  background:
+    var(--yellow);
+
+  transform:
+    translate(
+      2px,
+      2px
+    );
+
+  box-shadow:
+    1px 1px 0 #111;
+
+}
+
+
+.tab-icon {
+
+  width:
+    36px;
+
+  height:
+    32px;
+
+  display:
+    grid;
+
+  place-items:
+    center;
+
+  border:
+    2px solid #111;
+
+  background:
+    var(--blue-soft);
+
+  font-size:
+    16px;
+
+}
+
+
+.studio-tab strong {
+
+  display:
+    block;
+
+  font-size:
+    11px;
+
+}
+
+
+.studio-tab small {
+
+  display:
+    block;
+
+  margin-top:
+    2px;
+
+  font:
+    400 7.5px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.secret-tab[hidden] {
+
+  display:
+    none;
+
+}
+
+
+.fig-chat {
+
+  margin-top:
+    auto;
+
+  padding:
+    11px;
+
+  min-height:
+    82px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--paper2);
+
+  color:
+    #111;
+
+  font:
+    500 9px/1.55
+    "DM Mono",
+    monospace;
+
+}
+
+
+.explore-meter {
+
+  padding:
+    9px;
+
+  border:
+    3px solid #111;
+
+  background:
+    #fff;
+
+  color:
+    #111;
+
+}
+
+
+.explore-top {
+
+  display:
+    flex;
+
+  justify-content:
+    space-between;
+
+  gap:
+    8px;
+
+  margin-bottom:
+    6px;
+
+  font:
+    500 7px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.explore-track {
+
+  height:
+    10px;
+
+  border:
+    2px solid #111;
+
+  background:
+    #eee;
+
+}
+
+
+.explore-fill {
+
+  height:
+    100%;
+
+  width:
+    0;
+
+  background:
+    var(--pink);
+
+  transition:
+    width .2s ease;
+
+}
+
+
+/* =========================================================
+   WORKSPACE
+========================================================= */
+
+.workspace {
+
+  min-width: 0;
+
+  position:
+    relative;
+
+  background:
+
+    linear-gradient(
+      rgba(0,0,0,.05)
+      1px,
+      transparent
+      1px
+    ),
+
+    linear-gradient(
+      90deg,
+      rgba(0,0,0,.05)
+      1px,
+      transparent
+      1px
+    ),
+
+    var(--paper);
+
+  background-size:
+    48px
+    48px;
+
+}
+
+
+.view {
+
+  display:
+    none;
+
+  padding:
+    28px;
+
+  min-height:
+    860px;
+
+}
+
+
+.view.active {
+
+  display:
+    block;
+
+}
+
+
+.eyebrow {
+
+  display:
+    inline-block;
+
+  margin-bottom:
+    13px;
+
+  padding:
+    6px 9px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+  box-shadow:
+    4px 4px 0 #111;
+
+  font:
+    500 9px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.massive {
+
+  margin:
+    0 0 14px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    clamp(
+      54px,
+      7vw,
+      108px
+    );
+
+  line-height:
+    .82;
+
+  letter-spacing:
+    -.055em;
+
+}
+
+
+.lede {
+
+  max-width:
+    790px;
+
+  margin:
+    0 0 22px;
+
+  font-size:
+    18px;
+
+  line-height:
+    1.55;
+
+  font-weight:
+    700;
+
+}
+
+
+.btn,
+.btn-alt {
+
+  min-height:
+    46px;
+
+  padding:
+    10px 14px;
+
+  border:
+    3px solid #111;
+
+  box-shadow:
+    5px 5px 0 #111;
+
+  font:
+    500 10px
+    "DM Mono",
+    monospace;
+
+  display:
+    inline-flex;
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+}
+
+
+.btn {
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+}
+
+
+.btn-alt {
+
+  background:
+    var(--paper2);
+
+}
+
+
+.btn:hover,
+.btn-alt:hover {
+
+  transform:
+    translate(
+      2px,
+      2px
+    );
+
+  box-shadow:
+    3px 3px 0 #111;
+
+}
+
+
+.button-row {
+
+  display:
+    flex;
+
+  gap:
+    9px;
+
+  flex-wrap:
+    wrap;
+
+}
+
+
+.panel {
+
+  border:
+    4px solid #111;
+
+  background:
+    var(--paper2);
+
+  box-shadow:
+    var(--shadow);
+
+}
+
+
+/* =========================================================
+   HOME / DESK
+========================================================= */
+
+.home-layout {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    minmax(0, 1.25fr)
+    minmax(330px, .75fr);
+
+  gap:
+    18px;
+
+  align-items:
+    start;
+
+}
+
+
+.desk-scene {
+
+  position:
+    relative;
+
+  min-height:
+    690px;
+
+  border:
+    4px solid #111;
+
+  background:
+    var(--desk);
+
+  box-shadow:
+    var(--shadow);
+
+  overflow:
+    hidden;
+
+}
+
+
+.desk-scene::before {
+
+  content:
+    "FIG'S WORK DESK // everything with a label does something";
+
+  position:
+    absolute;
+
+  top:
+    14px;
+
+  left:
+    14px;
+
+  z-index:
+    20;
+
+  padding:
+    6px 8px;
+
+  border:
+    2px solid #111;
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+  font:
+    500 8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.monitor {
+
+  position:
+    absolute;
+
+  left:
+    50%;
+
+  top:
+    50%;
+
+  width:
+    min(
+      58%,
+      560px
+    );
+
+  transform:
+    translate(
+      -50%,
+      -48%
+    );
+
+  z-index:
+    3;
+
+  border:
+    5px solid #111;
+
+  background:
+    #202521;
+
+  box-shadow:
+    10px 12px 0
+    rgba(0,0,0,.28);
+
+  padding:
+    12px;
+
+}
+
+
+.monitor-screen {
+
+  min-height:
+    330px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--paper2);
+
+  padding:
+    22px;
+
+  display:
+    flex;
+
+  flex-direction:
+    column;
+
+  justify-content:
+    center;
+
+  position:
+    relative;
+
+  overflow:
+    hidden;
+
+}
+
+
+.monitor-screen::after {
+
+  content:
+    "";
+
+  position:
+    absolute;
+
+  inset: 0;
+
+  pointer-events:
+    none;
+
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3px,
+      rgba(0,0,0,.035) 4px
+    );
+
+}
+
+
+.monitor-label {
+
+  margin-bottom:
+    9px;
+
+  color:
+    var(--red);
+
+  font:
+    500 8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.monitor-screen h1 {
+
+  margin: 0;
+
+  color:
+    #111;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    clamp(
+      56px,
+      6vw,
+      92px
+    );
+
+  line-height:
+    .76;
+
+  letter-spacing:
+    -.06em;
+
+}
+
+
+.monitor-screen h1 b {
+
+  color:
+    var(--red);
+
+}
+
+
+.monitor-screen p {
+
+  max-width:
+    470px;
+
+  margin:
+    16px 0;
+
+  color:
+    #111;
+
+  font-size:
+    15px;
+
+  line-height:
+    1.5;
+
+  font-weight:
+    700;
+
+}
+
+
+.monitor-actions {
+
+  display:
+    flex;
+
+  gap:
+    8px;
+
+  flex-wrap:
+    wrap;
+
+  position:
+    relative;
+
+  z-index:
+    2;
+
+}
+
+
+.monitor-stand {
+
+  width:
+    130px;
+
+  height:
+    38px;
+
+  margin:
+    auto;
+
+  border:
+    4px solid #111;
+
+  border-top: 0;
+
+  background:
+    #202521;
+
+}
+
+
+.monitor-foot {
+
+  width:
+    210px;
+
+  height:
+    24px;
+
+  margin:
+    -2px auto 0;
+
+  border:
+    4px solid #111;
+
+  background:
+    #202521;
+
+}
+
+
+/* =========================================================
+   DESK OBJECTS
+========================================================= */
+
+.object-btn {
+
+  position:
+    absolute;
+
+  z-index:
+    7;
+
+  border: 0;
+
+  background:
+    transparent;
+
+  padding: 0;
+
+  filter:
+    drop-shadow(
+      5px
+      6px
+      0
+      rgba(0,0,0,.22)
+    );
+
+  transition:
+    transform .13s ease;
+
+}
+
+
+.object-btn:hover {
+
+  transform:
+    scale(1.06)
+    rotate(-2deg);
+
+}
+
+
+.object-btn img {
+
+  width:
+    100%;
+
+  height:
+    100%;
+
+  object-fit:
+    contain;
+
+}
+
+
+.object-tag {
+
+  position:
+    absolute;
+
+  left:
+    50%;
+
+  bottom:
+    -11px;
+
+  transform:
+    translateX(-50%);
+
+  white-space:
+    nowrap;
+
+  padding:
+    4px 6px;
+
+  border:
+    2px solid #111;
+
+  background:
+    #fff;
+
+  color:
+    #111;
+
+  box-shadow:
+    2px 2px 0 #111;
+
+  pointer-events:
+    none;
+
+  font:
+    500 7px
+    "DM Mono",
+    monospace;
+
+}
+
+
+#objStuff {
+
+  width:
+    160px;
+
+  height:
+    155px;
+
+  left:
+    3%;
+
+  top:
+    14%;
+
+  transform:
+    rotate(-5deg);
+
+}
+
+
+#objSmiski {
+
+  width:
+    98px;
+
+  height:
+    98px;
+
+  right:
+    5%;
+
+  top:
+    12%;
+
+}
+
+
+#objJournals {
+
+  width:
+    150px;
+
+  height:
+    135px;
+
+  left:
+    5%;
+
+  bottom:
+    9%;
+
+  transform:
+    rotate(5deg);
+
+}
+
+
+#objKeys {
+
+  width:
+    122px;
+
+  height:
+    130px;
+
+  right:
+    7%;
+
+  bottom:
+    8%;
+
+  transform:
+    rotate(8deg);
+
+}
+
+
+#objCoffee {
+
+  width:
+    105px;
+
+  height:
+    125px;
+
+  right:
+    3%;
+
+  top:
+    43%;
+
+  transform:
+    rotate(-5deg);
+
+}
+
+
+#objFood {
+
+  width:
+    126px;
+
+  height:
+    120px;
+
+  left:
+    4%;
+
+  top:
+    47%;
+
+  transform:
+    rotate(3deg);
+
+}
+
+
+#dragSticker {
+
+  position:
+    absolute;
+
+  z-index:
+    12;
+
+  width:
+    105px;
+
+  height:
+    105px;
+
+  left:
+    70%;
+
+  top:
+    71%;
+
+  object-fit:
+    contain;
+
+  cursor:
+    grab;
+
+  touch-action:
+    none;
+
+  filter:
+    drop-shadow(
+      4px
+      4px
+      0
+      rgba(0,0,0,.2)
+    );
+
+}
+
+
+#dragSticker:active {
+
+  cursor:
+    grabbing;
+
+}
+
+
+.desk-help {
+
+  position:
+    absolute;
+
+  left:
+    50%;
+
+  bottom:
+    16px;
+
+  transform:
+    translateX(-50%);
+
+  z-index:
+    6;
+
+  padding:
+    6px 8px;
+
+  border:
+    2px dashed #111;
+
+  background:
+    rgba(255,255,255,.8);
+
+  color:
+    #111;
+
+  font:
+    500 7px
+    "DM Mono",
+    monospace;
+
+}
+
+
+/* =========================================================
+   HOME SIDE PANEL
+========================================================= */
+
+.home-side {
+
+  display:
+    grid;
+
+  gap:
+    14px;
+
+}
+
+
+.profile-card {
+
+  padding:
+    14px;
+
+}
+
+
+.profile-card img {
+
+  width:
+    100%;
+
+  aspect-ratio:
+    1 / .78;
+
+  object-fit:
+    cover;
+
+  border:
+    3px solid #111;
+
+}
+
+
+.profile-head {
+
+  display:
+    flex;
+
+  justify-content:
+    space-between;
+
+  align-items:
+    end;
+
+  gap:
+    10px;
+
+  margin-top:
+    10px;
+
+}
+
+
+.profile-head strong {
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    38px;
+
+  line-height:
+    .88;
+
+}
+
+
+.profile-head small {
+
+  font:
+    400 8px/1.4
+    "DM Mono",
+    monospace;
+
+}
+
+
+.level {
+
+  padding:
+    5px 7px;
+
+  border:
+    2px solid #111;
+
+  background:
+    var(--blue-soft);
+
+  color:
+    #111;
+
+  font:
+    500 8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.status-grid {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:
+    7px;
+
+  margin-top:
+    11px;
+
+}
+
+
+.status-chip {
+
+  padding:
+    8px;
+
+  border:
+    2px solid #111;
+
+  background:
+    var(--paper);
+
+  font:
+    500 8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.status-chip b {
+
+  display:
+    block;
+
+  margin-top:
+    3px;
+
+  font-size:
+    10px;
+
+}
+
+
+/* =========================================================
+   CAFFEINE
+========================================================= */
+
+.caffeine {
+
+  padding:
+    14px;
+
+}
+
+
+.caffeine-head {
+
+  display:
+    flex;
+
+  justify-content:
+    space-between;
+
+  gap:
+    10px;
+
+  margin-bottom:
+    9px;
+
+  font:
+    500 9px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.caf-track {
+
+  height:
+    18px;
+
+  border:
+    3px solid #111;
+
+  background:
+    #fff;
+
+}
+
+
+.caf-fill {
+
+  height:
+    100%;
+
+  width:
+    0;
+
+  background:
+    var(--red);
+
+  transition:
+    width .2s ease;
+
+}
+
+
+.caf-note {
+
+  margin-top:
+    8px;
+
+  font:
+    500 8px/1.5
+    "DM Mono",
+    monospace;
+
+}
+
+
+/* =========================================================
+   QUICK FIG BUTTONS
+========================================================= */
+
+.quick-card {
+
+  padding:
+    14px;
+
+}
+
+
+.quick-card h2 {
+
+  margin:
+    0 0 9px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    27px;
+
+}
+
+
+.quick-grid {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:
+    8px;
+
+}
+
+
+.quick-grid button {
+
+  padding:
+    9px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--paper);
+
+  font:
+    500 8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.quick-grid button:hover {
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+}
+
+
+/* =========================================================
+   WORK VIEW
+========================================================= */
+
+.work-shell {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    300px
+    minmax(0,1fr);
+
+  border:
+    4px solid #111;
+
+  background:
+    var(--paper2);
+
+  box-shadow:
+    var(--shadow);
+
+  overflow:
+    hidden;
+
+}
+
+
+.project-list {
+
+  border-right:
+    4px solid #111;
+
+  background:
+    var(--paper);
+
+}
+
+
+.list-head {
+
+  padding:
+    11px;
+
+  border-bottom:
+    3px solid #111;
+
+  background:
+    var(--green);
+
+  color:
+    #fff;
+
+  font:
+    500 9px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.project-pick {
+
+  width:
+    100%;
+
+  display:
+    grid;
+
+  grid-template-columns:
+    40px 1fr;
+
+  gap:
+    9px;
+
+  align-items:
+    center;
+
+  padding:
+    11px;
+
+  border: 0;
+
+  border-bottom:
+    2px dashed #999;
+
+  background:
+    transparent;
+
+  text-align:
+    left;
+
+}
+
+
+.project-pick:hover,
+.project-pick[aria-pressed="true"] {
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+}
+
+
+.project-icon {
+
+  width:
+    40px;
+
+  height:
+    36px;
+
+  display:
+    grid;
+
+  place-items:
+    center;
+
+  border:
+    2px solid #111;
+
+  background:
+    #fff;
+
+  color:
+    #111;
+
+}
+
+
+.project-pick strong {
+
+  display:
+    block;
+
+  font-size:
+    12px;
+
+}
+
+
+.project-pick small {
+
+  font:
+    400 8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.project-stage {
+
+  padding:
+    20px;
+
+}
+
+
+.project-stage h2 {
+
+  margin:
+    0 0 8px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    clamp(
+      40px,
+      5vw,
+      66px
+    );
+
+  line-height:
+    .86;
+
+}
+
+
+.role-tag {
+
+  display:
+    inline-block;
+
+  padding:
+    5px 7px;
+
+  border:
+    2px solid #111;
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+  font:
+    500 8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.project-stage p {
+
+  max-width:
+    760px;
+
+  font-weight:
+    700;
+
+  line-height:
+    1.55;
+
+}
+
+
+.tag-row {
+
+  display:
+    flex;
+
+  flex-wrap:
+    wrap;
+
+  gap:
+    7px;
+
+  margin:
+    14px 0;
+
+}
+
+
+.tag {
+
+  padding:
+    6px 8px;
+
+  border:
+    2px solid #111;
+
+  background:
+    var(--blue-soft);
+
+  color:
+    #111;
+
+  font:
+    500 8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.case-grid {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:
+    10px;
+
+  margin:
+    16px 0;
+
+}
+
+
+.case-box {
+
+  padding:
+    12px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--paper);
+
+}
+
+
+.case-box strong {
+
+  display:
+    block;
+
+  margin-bottom:
+    5px;
+
+  color:
+    var(--red);
+
+  font:
+    500 8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.case-box span {
+
+  font-size:
+    12px;
+
+  font-weight:
+    700;
+
+  line-height:
+    1.45;
+
+}
+
+
+/* =========================================================
+   PROJECT PREVIEW
+========================================================= */
+
+.preview {
+
+  display:
+    none;
+
+  margin-top:
+    15px;
+
+  border:
+    4px solid #111;
+
+  background:
+    #fff;
+
+  aspect-ratio:
+    16 / 9;
+
+  min-height:
+    350px;
+
+}
+
+
+.preview.open {
+
+  display:
+    block;
+
+}
+
+
+.preview iframe {
+
+  width:
+    100%;
+
+  height:
+    100%;
+
+  border: 0;
+
+}
+
+
+/* =========================================================
+   CAREER
+========================================================= */
+
+.career-layout {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    310px
+    minmax(0,1fr);
+
+  gap:
+    16px;
+
+}
+
+
+.career-map,
+.career-detail,
+.freelance-card {
+
+  border:
+    4px solid #111;
+
+  background:
+    var(--paper2);
+
+  box-shadow:
+    var(--shadow);
+
+}
+
+
+.career-map {
+
+  padding:
+    14px;
+
+}
+
+
+.career-map h2,
+.process-card h2,
+.play-card h2,
+.secret-card h2 {
+
+  margin:
+    0 0 11px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    28px;
+
+  line-height:
+    .9;
+
+}
+
+
+.job-pick {
+
+  width:
+    100%;
+
+  display:
+    grid;
+
+  grid-template-columns:
+    43px 1fr;
+
+  gap:
+    9px;
+
+  align-items:
+    center;
+
+  padding:
+    10px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--paper2);
+
+  text-align:
+    left;
+
+  margin-bottom:
+    8px;
+
+}
+
+
+.job-pick:hover,
+.job-pick[aria-pressed="true"] {
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+}
+
+
+.job-num {
+
+  width:
+    43px;
+
+  height:
+    43px;
+
+  display:
+    grid;
+
+  place-items:
+    center;
+
+  border:
+    2px solid #111;
+
+  background:
+    var(--blue-soft);
+
+  font:
+    500 9px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.job-pick strong {
+
+  display:
+    block;
+
+  font-size:
+    12px;
+
+}
+
+
+.job-pick small {
+
+  font:
+    400 8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+/* =========================================================
+   CAREER DETAIL
+========================================================= */
+
+.career-detail {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    minmax(220px,.78fr)
+    1.22fr;
+
+  gap:
+    18px;
+
+  padding:
+    16px;
+
+}
+
+
+.career-photo {
+
+  margin: 0;
+
+  padding:
+    8px;
+
+  border:
+    3px solid #111;
+
+  background:
+    #fff;
+
+}
+
+
+.career-photo img {
+
+  width:
+    100%;
+
+  aspect-ratio:
+    1 / 1;
+
+  object-fit:
+    cover;
+
+  border:
+    2px solid #111;
+
+}
+
+
+.career-copy h2 {
+
+  margin:
+    0 0 8px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    clamp(
+      38px,
+      4.5vw,
+      62px
+    );
+
+  line-height:
+    .86;
+
+}
+
+
+.career-copy p {
+
+  font-weight:
+    700;
+
+  line-height:
+    1.55;
+
+}
+
+
+.fig-note {
+
+  margin-top:
+    13px;
+
+  padding:
+    11px;
+
+  border-left:
+    6px solid
+    var(--red);
+
+  background:
+    var(--paper);
+
+  font:
+    500 9px/1.55
+    "DM Mono",
+    monospace;
+
+}
+
+
+/* =========================================================
+   FREELANCE
+========================================================= */
+
+.freelance-card {
+
+  margin-top:
+    16px;
+
+  padding:
+    14px;
+
+  display:
+    grid;
+
+  grid-template-columns:
+    230px 1fr;
+
+  gap:
+    16px;
+
+}
+
+
+.freelance-card img {
+
+  width:
+    100%;
+
+  height:
+    100%;
+
+  min-height:
+    220px;
+
+  object-fit:
+    cover;
+
+  border:
+    3px solid #111;
+
+}
+
+
+.freelance-card h2 {
+
+  margin:
+    0 0 8px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    40px;
+
+  line-height:
+    .88;
+
+}
+
+
+.freelance-card p {
+
+  font-weight:
+    700;
+
+  line-height:
+    1.55;
+
+}
+
+
+/* =========================================================
+   PROCESS
+========================================================= */
+
+.process-grid {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    1.05fr .95fr;
+
+  gap:
+    16px;
+
+}
+
+
+.process-card {
+
+  padding:
+    16px;
+
+  border:
+    4px solid #111;
+
+  background:
+    var(--paper2);
+
+  box-shadow:
+    var(--shadow);
+
+}
+
+
+.notebook-tabs {
+
+  display:
+    flex;
+
+  flex-wrap:
+    wrap;
+
+  gap:
+    7px;
+
+  margin-bottom:
+    12px;
+
+}
+
+
+.notebook-tab {
+
+  padding:
+    8px 9px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--paper);
+
+  font:
+    500 8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.notebook-tab:hover,
+.notebook-tab[aria-pressed="true"] {
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+}
+
+
+.notebook-page {
+
+  min-height:
+    330px;
+
+  padding:
+    18px;
+
+  border:
+    3px solid #111;
+
+  background:
+    #f8efcf;
+
+  color:
+    #111;
+
+  background-image:
+    linear-gradient(
+      rgba(0,0,0,.08)
+      1px,
+      transparent
+      1px
+    );
+
+  background-size:
+    100% 28px;
+
+}
+
+
+.notebook-page h3 {
+
+  margin:
+    0 0 10px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    31px;
+
+}
+
+
+.notebook-page p,
+.notebook-page li {
+
+  font-size:
+    13px;
+
+  font-weight:
+    700;
+
+  line-height:
+    1.65;
+
+}
+
+
+.notebook-page ul {
+
+  padding-left:
+    20px;
+
+}
+
+
+.skills-cloud {
+
+  display:
+    flex;
+
+  flex-wrap:
+    wrap;
+
+  gap:
+    8px;
+
+}
+
+
+.skill-button {
+
+  padding:
+    8px 10px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--paper);
+
+  font:
+    500 8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.skill-button:hover,
+.skill-button.active {
+
+  background:
+    var(--pink);
+
+  color:
+    #111;
+
+}
+
+
+.combo-box {
+
+  min-height:
+    85px;
+
+  margin-top:
+    14px;
+
+  padding:
+    13px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--blue-soft);
+
+  color:
+    #111;
+
+  font:
+    500 9px/1.6
+    "DM Mono",
+    monospace;
+
+}
+
+
+.journal-art {
+
+  margin-top:
+    14px;
+
+  padding:
+    9px;
+
+  border:
+    3px solid #111;
+
+  background:
+    #fff;
+
+}
+
+
+.journal-art img {
+
+  width:
+    100%;
+
+  max-height:
+    260px;
+
+  object-fit:
+    contain;
+
+}
+
+
+/* =========================================================
+   PLAY
+========================================================= */
+
+.play-grid {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    1.05fr .95fr;
+
+  gap:
+    16px;
+
+}
+
+
+.play-card {
+
+  padding:
+    16px;
+
+  border:
+    4px solid #111;
+
+  background:
+    var(--paper2);
+
+  box-shadow:
+    var(--shadow);
+
+}
+
+
+.brief-box {
+
+  min-height:
+    150px;
+
+  padding:
+    14px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--blue-soft);
+
+  color:
+    #111;
+
+}
+
+
+.brief-box strong {
+
+  display:
+    block;
+
+  margin-bottom:
+    8px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    26px;
+
+}
+
+
+.brief-box p {
+
+  margin: 0;
+
+  font:
+    500 10px/1.6
+    "DM Mono",
+    monospace;
+
+}
+
+
+/* =========================================================
+   SMISKI
+========================================================= */
+
+.smiski-stage {
+
+  position:
+    relative;
+
+  min-height:
+    330px;
+
+  border:
+    3px solid #111;
+
+  background:
+    #243022;
+
+  overflow:
+    hidden;
+
+}
+
+
+.smiski-stage::after {
+
+  content:
+    "FIND SMISKI 3 TIMES";
+
+  position:
+    absolute;
+
+  left:
+    10px;
+
+  top:
+    10px;
+
+  padding:
+    5px 7px;
+
+  border:
+    2px solid #111;
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+  font:
+    500 7px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.smiski-run {
+
+  position:
+    absolute;
+
+  width:
+    100px;
+
+  height:
+    100px;
+
+  left:
+    45%;
+
+  top:
+    42%;
+
+  object-fit:
+    contain;
+
+  cursor:
+    pointer;
+
+  transition:
+
+    left .18s ease,
+
+    top .18s ease,
+
+    transform .18s ease;
+
+  filter:
+    drop-shadow(
+      4px
+      4px
+      0
+      rgba(0,0,0,.25)
+    );
+
+}
+
+
+.smiski-run:hover {
+
+  transform:
+    scale(1.08);
+
+}
+
+
+.find-count {
+
+  margin-top:
+    9px;
+
+  font:
+    500 9px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.lunch-card {
+
+  margin-top:
+    12px;
+
+  padding:
+    12px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--paper);
+
+}
+
+
+/* =========================================================
+   SECRET ROOM
+========================================================= */
+
+.secret-grid {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    1fr 1fr;
+
+  gap:
+    16px;
+
+}
+
+
+.terminal,
+.secret-card {
+
+  border:
+    4px solid #111;
+
+  background:
+    var(--paper2);
+
+  box-shadow:
+    var(--shadow);
+
+  overflow:
+    hidden;
+
+}
+
+
+.terminal-bar {
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    6px;
+
+  padding:
+    9px 11px;
+
+  border-bottom:
+    3px solid #111;
+
+  background:
+    #d8d2c3;
+
+  color:
+    #111;
+
+}
+
+
+.terminal-title {
+
+  margin-left:
+    5px;
+
+  font:
+    500 8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.terminal-screen {
+
+  min-height:
+    350px;
+
+  max-height:
+    440px;
+
+  overflow:
+    auto;
+
+  padding:
+    16px;
+
+  background:
+    #08100b;
+
+  color:
+    #90ff9e;
+
+  font:
+    400 11px/1.65
+    "DM Mono",
+    monospace;
+
+}
+
+
+.term {
+
+  margin:
+    0 0 7px;
+
+  white-space:
+    pre-wrap;
+
+}
+
+
+.term.dim {
+
+  color:
+    #829c86;
+
+}
+
+
+.term.gold {
+
+  color:
+    #f2d95d;
+
+}
+
+
+.term.error {
+
+  color:
+    #ff818d;
+
+}
+
+
+.terminal-input-row {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    auto 1fr;
+
+  gap:
+    8px;
+
+  padding:
+    11px 15px;
+
+  background:
+    #08100b;
+
+  color:
+    #90ff9e;
+
+  border-top:
+    1px solid #26402b;
+
+  font:
+    400 11px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.terminal-input {
+
+  border: 0;
+
+  outline: 0;
+
+  background:
+    transparent;
+
+  color:
+    #90ff9e;
+
+  font:
+    inherit;
+
+}
+
+
+.secret-card {
+
+  padding:
+    16px;
+
+}
+
+
+.file-list {
+
+  display:
+    grid;
+
+  gap:
+    9px;
+
+}
+
+
+.secret-file {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    42px 1fr;
+
+  gap:
+    9px;
+
+  align-items:
+    center;
+
+  padding:
+    10px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--paper2);
+
+  text-align:
+    left;
+
+}
+
+
+.secret-file:hover {
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+}
+
+
+.file-icon {
+
+  width:
+    42px;
+
+  height:
+    38px;
+
+  display:
+    grid;
+
+  place-items:
+    center;
+
+  border:
+    2px solid #111;
+
+  background:
+    var(--blue-soft);
+
+  color:
+    #111;
+
+}
+
+
+.secret-file strong {
+
+  display:
+    block;
+
+  font:
+    500 9px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.secret-file span {
+
+  font-size:
+    10px;
+
+  font-weight:
+    700;
+
+}
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+.contact-card {
+
+  padding:
+    28px;
+
+  border:
+    4px solid #111;
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+  box-shadow:
+    var(--shadow);
+
+}
+
+
+.contact-card h2 {
+
+  margin:
+    0 0 12px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    clamp(
+      52px,
+      7vw,
+      94px
+    );
+
+  line-height:
+    .82;
+
+}
+
+
+.contact-card p {
+
+  max-width:
+    800px;
+
+  font-size:
+    18px;
+
+  line-height:
+    1.55;
+
+  font-weight:
+    700;
+
+}
+
+
+/* =========================================================
+   DIALOGS
+========================================================= */
+
+dialog {
+
+  width:
+    min(
+      760px,
+      calc(100vw - 30px)
+    );
+
+  max-height:
+    calc(100vh - 30px);
+
+  padding: 0;
+
+  border:
+    4px solid #111;
+
+  background:
+    var(--paper2);
+
+  color:
+    var(--ink);
+
+  box-shadow:
+    12px 12px 0
+    var(--red);
+
+  overflow:
+    auto;
+
+}
+
+
+dialog::backdrop {
+
+  background:
+    rgba(0,0,0,.65);
+
+  backdrop-filter:
+    blur(4px);
+
+}
+
+
+.dialog-head {
+
+  position:
+    sticky;
+
+  top: 0;
+
+  z-index:
+    3;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    7px;
+
+  padding:
+    9px 11px;
+
+  border-bottom:
+    3px solid #111;
+
+  background:
+    var(--paper);
+
+  color:
+    var(--ink);
+
+}
+
+
+.dialog-title {
+
+  margin-left:
+    4px;
+
+  flex:
+    1;
+
+  font:
+    500 8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.dialog-close {
+
+  width:
+    34px;
+
+  height:
+    32px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--red);
+
+  color:
+    #fff;
+
+  font-weight:
+    900;
+
+}
+
+
+.dialog-body {
+
+  padding:
+    22px;
+
+}
+
+
+.dialog-body h2 {
+
+  margin:
+    0 0 10px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    46px;
+
+  line-height:
+    .9;
+
+}
+
+
+.dialog-body p,
+.dialog-body li {
+
+  font-weight:
+    700;
+
+  line-height:
+    1.6;
+
+}
+
+
+/* =========================================================
+   WORK PLAYLIST
+========================================================= */
+
+.playlist {
+
+  display:
+    grid;
+
+  gap:
+    8px;
+
+  margin-top:
+    14px;
+
+}
+
+
+.song {
+
+  width:
+    100%;
+
+  padding:
+    10px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--paper2);
+
+  text-align:
+    left;
+
+  font:
+    500 9px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.song:hover,
+.song.active {
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+}
+
+
+.now-playing {
+
+  padding:
+    12px;
+
+  border:
+    3px solid #111;
+
+  background:
+    var(--blue-soft);
+
+  color:
+    #111;
+
+  font:
+    500 9px/1.5
+    "DM Mono",
+    monospace;
+
+}
+
+
+/* =========================================================
+   LUNCH OVERLAY
+========================================================= */
+
+.break-banner {
+
+  display:
+    none;
+
+  position:
+    absolute;
+
+  inset:
+    58px 0 0;
+
+  z-index:
+    900;
+
+  background:
+    rgba(247,239,217,.93);
+
+  backdrop-filter:
+    blur(4px);
+
+  align-items:
+    center;
+
+  justify-content:
+    center;
+
+  padding:
+    24px;
+
+}
+
+
+.break-banner.open {
+
+  display:
+    flex;
+
+}
+
+
+.break-card {
+
+  max-width:
+    520px;
+
+  padding:
+    24px;
+
+  border:
+    5px solid #111;
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+  box-shadow:
+    12px 12px 0 #111;
+
+  text-align:
+    center;
+
+}
+
+
+.break-card img {
+
+  width:
+    220px;
+
+  margin:
+    0 auto 12px;
+
+}
+
+
+.break-card h2 {
+
+  margin:
+    0 0 10px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    45px;
+
+  line-height:
+    .86;
+
+}
+
+
+.break-card p {
+
+  font-weight:
+    700;
+
+  line-height:
+    1.55;
+
+}
+
+
+/* =========================================================
+   KIWI NAV
+========================================================= */
+
+.kiwi-wrap {
+
+  position:
+    fixed;
+
+  left:
+    18px;
+
+  bottom:
+    18px;
+
+  z-index:
+    5000;
+
+}
+
+
+.kiwi-button {
+
+  width:
+    76px;
+
+  height:
+    76px;
+
+  border: 0;
+
+  background:
+    transparent;
+
+  padding: 0;
+
+  filter:
+    drop-shadow(
+      5px 5px 0
+      rgba(0,0,0,.3)
+    );
+
+}
+
+
+.kiwi-button img {
+
+  width:
+    100%;
+
+  height:
+    100%;
+
+  object-fit:
+    contain;
+
+}
+
+
+.kiwi-menu {
+
+  position:
+    absolute;
+
+  left:
+    8px;
+
+  bottom:
+    84px;
+
+  width:
+    265px;
+
+  display:
+    none;
+
+  border:
+    4px solid #111;
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+  box-shadow:
+    8px 8px 0 #111;
+
+}
+
+
+.kiwi-menu.open {
+
+  display:
+    block;
+
+}
+
+
+.kiwi-menu a {
+
+  display:
+    block;
+
+  padding:
+    9px 11px;
+
+  border-bottom:
+    2px dashed #111;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    12px;
+
+}
+
+
+.kiwi-menu a:last-child {
+
+  border-bottom:
+    0;
+
+}
+
+
+.kiwi-menu a:hover {
+
+  background:
+    var(--red);
+
+  color:
+    #fff;
+
+}
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+.toast {
+
+  position:
+    fixed;
+
+  right:
+    20px;
+
+  bottom:
+    20px;
+
+  z-index:
+    6000;
+
+  width:
+    min(
+      350px,
+      calc(100vw - 40px)
+    );
+
+  padding:
+    12px 14px;
+
+  border:
+    4px solid #111;
+
+  background:
+    var(--yellow);
+
+  color:
+    #111;
+
+  box-shadow:
+    7px 7px 0 #111;
+
+  font:
+    500 10px/1.5
+    "DM Mono",
+    monospace;
+
+  transform:
+    translateY(150px);
+
+  opacity: 0;
+
+  transition:
+    .2s;
+
+}
+
+
+.toast.show {
+
+  transform:
+    translateY(0);
+
+  opacity: 1;
+
+}
+
+
+/* =========================================================
+   CAFFEINE CHAOS
+========================================================= */
+
+body.caffeinated
+.studio-app {
+
+  animation:
+    caffeineJitter
+    .22s
+    linear
+    infinite
+    alternate;
+
+}
+
+
+@keyframes caffeineJitter {
+
+  from {
+
+    transform:
+      translate(
+        0,
+        0
+      );
+
+  }
+
+  to {
+
+    transform:
+      translate(
+        .7px,
+        -.5px
+      );
+
+  }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media
+(max-width: 1100px) {
+
+  .app-grid {
+
+    grid-template-columns:
+      210px
+      minmax(0,1fr);
+
+  }
+
+
+  .home-layout,
+  .work-shell,
+  .career-layout,
+  .process-grid,
+  .play-grid,
+  .secret-grid {
+
+    grid-template-columns:
+      1fr;
+
+  }
+
+
+  .project-list {
+
+    border-right:
+      0;
+
+    border-bottom:
+      4px solid #111;
+
+    display:
+      grid;
+
+    grid-template-columns:
+      1fr 1fr;
+
+  }
+
+
+  .list-head {
+
+    grid-column:
+      1 / -1;
+
+  }
+
+
+  .career-detail {
+
+    grid-template-columns:
+      230px 1fr;
+
+  }
+
+
+  .desk-scene {
+
+    min-height:
+      650px;
+
+  }
+
+
+  .monitor {
+
+    width:
+      min(
+        62%,
+        560px
+      );
+
+  }
+
+}
+
+
+@media
+(max-width: 780px) {
+
+  .studio-app {
+
+    width:
+      100%;
+
+    min-height:
+      100vh;
+
+    margin: 0;
+
+    border-left: 0;
+
+    border-right: 0;
+
+    box-shadow:
+      none;
+
+  }
+
+
+  .app-grid {
+
+    grid-template-columns:
+      1fr;
+
+  }
+
+
+  .sidebar {
+
+    border-right:
+      0;
+
+    border-bottom:
+      4px solid #111;
+
+    display:
+      grid;
+
+    grid-template-columns:
+      120px 1fr;
+
+    align-items:
+      start;
+
+  }
+
+
+  .fig-id {
+
+    grid-row:
+      1 / 3;
+
+  }
+
+
+  .studio-nav {
+
+    grid-template-columns:
+      1fr 1fr;
+
+  }
+
+
+  .fig-chat {
+
+    grid-column:
+      1 / -1;
+
+    margin-top:
+      0;
+
+  }
+
+
+  .explore-meter {
+
+    grid-column:
+      1 / -1;
+
+  }
+
+
+  .view {
+
+    min-height:
+      auto;
+
+    padding:
+      18px;
+
+  }
+
+
+  .desk-scene {
+
+    min-height:
+      620px;
+
+  }
+
+
+  .monitor {
+
+    width:
+      67%;
+
+  }
+
+
+  .object-tag {
+
+    display:
+      none;
+
+  }
+
+
+  .career-detail,
+  .freelance-card {
+
+    grid-template-columns:
+      1fr;
+
+  }
+
+
+  .project-list {
+
+    grid-template-columns:
+      1fr;
+
+  }
+
+
+  .case-grid {
+
+    grid-template-columns:
+      1fr;
+
+  }
+
+
+  .preview {
+
+    min-height:
+      260px;
+
+  }
+
+
+  .window-bar
+  .breadcrumb {
+
+    display:
+      none;
+
+  }
+
+}
+
+
+@media
+(max-width: 540px) {
+
+  .sidebar {
+
+    grid-template-columns:
+      1fr;
+
+  }
+
+
+  .fig-id {
+
+    display:
+      none;
+
+  }
+
+
+  .studio-nav {
+
+    grid-template-columns:
+      1fr 1fr;
+
+  }
+
+
+  .view {
+
+    padding:
+      14px;
+
+  }
+
+
+  .button-row,
+  .monitor-actions {
+
+    display:
+      grid;
+
+  }
+
+
+  .btn,
+  .btn-alt {
+
+    width:
+      100%;
+
+  }
+
+
+  .desk-scene {
+
+    min-height:
+      580px;
+
+  }
+
+
+  .monitor {
+
+    width:
+      76%;
+
+    top:
+      48%;
+
+  }
+
+
+  .monitor-screen {
+
+    min-height:
+      290px;
+
+    padding:
+      15px;
+
+  }
+
+
+  .monitor-screen h1 {
+
+    font-size:
+      56px;
+
+  }
+
+
+  .object-btn {
+
+    transform:
+      scale(.82);
+
+  }
+
+
+  #objStuff {
+
+    left:
+      -4%;
+
+  }
+
+
+  #objJournals {
+
+    left:
+      -4%;
+
+  }
+
+
+  #objSmiski {
+
+    right:
+      -3%;
+
+  }
+
+
+  #objKeys {
+
+    right:
+      -2%;
+
+  }
+
+
+  #objCoffee {
+
+    right:
+      -4%;
+
+  }
+
+
+  #objFood {
+
+    left:
+      -3%;
+
+  }
+
+
+  .career-detail {
+
+    padding:
+      12px;
+
+  }
+
+
+  .project-stage {
+
+    padding:
+      14px;
+
+  }
+
+
+  .contact-card {
+
+    padding:
+      20px;
+
+  }
+
+
+  .header-pill {
+
+    display:
+      none;
+
+  }
+
+}
+
+
+@media
+(prefers-reduced-motion: reduce) {
+
+  html {
+
+    scroll-behavior:
+      auto;
+
+  }
+
+
+  * {
+
+    animation:
+      none !important;
+
+    transition:
+      none !important;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<a
+  class="skip-link"
+  href="#workspace"
+>
+  Skip to portfolio workspace
+</a>
+
+
+<div
+  class="studio-app"
+  id="studioApp"
+>
+
+
+<!-- =====================================================
+     WINDOW BAR
+====================================================== -->
+
+<header class="window-bar">
+
+
+  <div
+    class="window-dots"
+    aria-hidden="true"
+  >
+
+    <span class="window-dot"></span>
+
+    <span class="window-dot"></span>
+
+    <span class="window-dot"></span>
+
+  </div>
+
+
+  <button
+    class="studio-brand"
+    type="button"
+    data-view-link="home"
+  >
+    FIG<span>//</span>WORKROOM
+  </button>
+
+
+  <div
+    class="breadcrumb"
+    id="breadcrumb"
+  >
+    STUDIO / HOME / please stop touching things
+  </div>
+
+
+  <div class="header-actions">
+
+
+    <span
+      class="header-pill"
+      id="secretCount"
+    >
+      SECRETS 0 / 7
+    </span>
+
+
+    <span
+      class="header-pill"
+      id="clockLabel"
+    >
+      FIG IS WORKING
+    </span>
+
+  </div>
+
+</header>
+
+
+<div class="app-grid">
+
+
+<!-- =====================================================
+     SIDEBAR
+====================================================== -->
+
+<aside class="sidebar">
+
+
+  <div class="fig-id">
+
+
+    <img
+      id="sidebarFig"
+      src="images/jobs/office-intern.jpg"
+      alt="White cat at a computer"
+    >
+
+
+    <div class="fig-id-row">
+
+
+      <div>
+
+        <strong>
+          FIG
+        </strong>
+
+        <small>
+
+          designer / coder
+
+          <br>
+
+          problem child
+
+        </small>
+
+      </div>
+
+
+      <span
+        class="fig-mood"
+        id="figMood"
+      >
+        BUSY
+      </span>
+
+    </div>
+
+  </div>
+
+
+  <div>
+
+
+    <div class="side-label">
+
+      OPEN A DRAWER
+
+    </div>
+
+
+    <nav
+      class="studio-nav"
+      aria-label="Portfolio workspace"
+    >
+
+
+      <button
+        class="studio-tab"
+        type="button"
+        data-view="home"
+        aria-selected="true"
+      >
+
+        <span class="tab-icon">
+          ⌂
+        </span>
+
+        <span>
+
+          <strong>
+            DESK
+          </strong>
+
+          <small>
+            START HERE
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <button
+        class="studio-tab"
+        type="button"
+        data-view="work"
+        aria-selected="false"
+      >
+
+        <span class="tab-icon">
+          ★
+        </span>
+
+        <span>
+
+          <strong>
+            WORK
+          </strong>
+
+          <small>
+            PROJECTS
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <button
+        class="studio-tab"
+        type="button"
+        data-view="career"
+        aria-selected="false"
+      >
+
+        <span class="tab-icon">
+          💼
+        </span>
+
+        <span>
+
+          <strong>
+            JOBS
+          </strong>
+
+          <small>
+            CAREER FILE
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <button
+        class="studio-tab"
+        type="button"
+        data-view="process"
+        aria-selected="false"
+      >
+
+        <span class="tab-icon">
+          ✎
+        </span>
+
+        <span>
+
+          <strong>
+            PROCESS
+          </strong>
+
+          <small>
+            NOTEBOOKS
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <button
+        class="studio-tab"
+        type="button"
+        data-view="play"
+        aria-selected="false"
+      >
+
+        <span class="tab-icon">
+          ☻
+        </span>
+
+        <span>
+
+          <strong>
+            PLAY
+          </strong>
+
+          <small>
+            BREAK THINGS
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <button
+        class="studio-tab"
+        type="button"
+        data-view="contact"
+        aria-selected="false"
+      >
+
+        <span class="tab-icon">
+          ✉
+        </span>
+
+        <span>
+
+          <strong>
+            CONTACT
+          </strong>
+
+          <small>
+            VERY SERIOUS
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <button
+        class="studio-tab secret-tab"
+        id="secretTab"
+        type="button"
+        data-view="secret"
+        aria-selected="false"
+        hidden
+      >
+
+        <span class="tab-icon">
+          🔑
+        </span>
+
+        <span>
+
+          <strong>
+            BACK ROOM
+          </strong>
+
+          <small>
+            UNLOCKED
+          </small>
+
+        </span>
+
+      </button>
+
+    </nav>
+
+  </div>
+
+
+  <div class="explore-meter">
+
+
+    <div class="explore-top">
+
+      <span>
+        STUDIO EXPLORED
+      </span>
+
+      <span id="exploreText">
+        0%
+      </span>
+
+    </div>
+
+
+    <div class="explore-track">
+
+      <div
+        class="explore-fill"
+        id="exploreFill"
+      ></div>
+
+    </div>
+
+  </div>
+
+
+  <div
+    class="fig-chat"
+    id="figChat"
+    aria-live="polite"
+  >
+    FIG:
+    welcome to my desk.
+    you can look.
+    touching is another matter.
+  </div>
+
+</aside>
+
+
+<!-- =====================================================
+     WORKSPACE
+====================================================== -->
+
+<main
+  class="workspace"
+  id="workspace"
+>
+
+
+<!-- =====================================================
+     HOME
+====================================================== -->
+
+<section
+  class="view active"
+  id="view-home"
+  aria-labelledby="homeTitle"
+>
+
+
+  <div class="home-layout">
+
+
+    <!-- =================================================
+         DESK
+    ================================================== -->
+
+    <div
+      class="desk-scene"
+      id="deskScene"
+    >
+
+
+      <div class="monitor">
+
+
+        <div class="monitor-screen">
+
+
+          <span class="monitor-label">
+
+            FIG_STUDIO.EXE / ONLINE
+
+          </span>
+
+
+          <h1 id="homeTitle">
+
+            FIG<b>.</b>
+
+          </h1>
+
+
+          <p>
+
+            Designer,
+            coder,
+            art-direction menace.
+
+            This is the desk.
+
+            The work is in the computer.
+
+            The evidence is everywhere else.
+
+          </p>
+
+
+          <div class="monitor-actions">
+
+
+            <button
+              class="btn"
+              type="button"
+              data-view-link="work"
+            >
+              OPEN PROJECTS →
+            </button>
+
+
+            <button
+              class="btn-alt"
+              type="button"
+              data-view-link="career"
+            >
+              VIEW JOB FILE
+            </button>
+
+
+            <button
+              class="btn-alt"
+              id="resumeOpen"
+              type="button"
+            >
+              OPEN RÉSUMÉ
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="monitor-stand"></div>
+
+        <div class="monitor-foot"></div>
+
+      </div>
+
+
+      <!-- =================================================
+           WORK KIT
+      ================================================== -->
+
+      <button
+        class="object-btn"
+        id="objStuff"
+        type="button"
+        data-object="stuff"
+        aria-label="Open Fig's work headphones and notebook"
+      >
+
+        <img
+          src="images/jobs/stuff.png"
+          alt="Earbuds wrapped around notebooks"
+        >
+
+        <span class="object-tag">
+          WORK KIT
+        </span>
+
+      </button>
+
+
+      <!-- =================================================
+           SMISKI
+      ================================================== -->
+
+      <button
+        class="object-btn"
+        id="objSmiski"
+        type="button"
+        data-object="smiski"
+        aria-label="Interact with Smiski"
+      >
+
+        <img
+          src="images/jobs/smiski.png"
+          alt="Small green desk figure"
+        >
+
+        <span class="object-tag">
+          ???
+        </span>
+
+      </button>
+
+
+      <!-- =================================================
+           JOURNALS
+      ================================================== -->
+
+      <button
+        class="object-btn"
+        id="objJournals"
+        type="button"
+        data-object="journals"
+        aria-label="Open Fig's process journals"
+      >
+
+        <img
+          src="images/jobs/journals.png"
+          alt="Open annotated journal"
+        >
+
+        <span class="object-tag">
+          PROCESS
+        </span>
+
+      </button>
+
+
+      <!-- =================================================
+           KEYS
+      ================================================== -->
+
+      <button
+        class="object-btn"
+        id="objKeys"
+        type="button"
+        data-object="keys"
+        aria-label="Use Fig's keys"
+      >
+
+        <img
+          src="images/jobs/keychain.png"
+          alt="Set of keys on a carabiner"
+        >
+
+        <span class="object-tag">
+          KEYS
+        </span>
+
+      </button>
+
+
+      <!-- =================================================
+           COFFEE
+      ================================================== -->
+
+      <button
+        class="object-btn"
+        id="objCoffee"
+        type="button"
+        data-object="coffee"
+        aria-label="Give Fig coffee"
+      >
+
+        <img
+          src="images/jobs/coffee.png"
+          alt="Iced coffee"
+        >
+
+        <span class="object-tag">
+          COFFEE
+        </span>
+
+      </button>
+
+
+      <!-- =================================================
+           FOOD
+      ================================================== -->
+
+      <button
+        class="object-btn"
+        id="objFood"
+        type="button"
+        data-object="food"
+        aria-label="Start Fig's lunch break"
+      >
+
+        <img
+          src="images/jobs/food.png"
+          alt="Bento lunch"
+        >
+
+        <span class="object-tag">
+          LUNCH
+        </span>
+
+      </button>
+
+
+      <!-- =================================================
+           DRAGGABLE STICKER
+      ================================================== -->
+
+      <img
+        id="dragSticker"
+        src="images/jobs/cat-sticker.png"
+        alt="Draggable cat sticker"
+        tabindex="0"
+      >
+
+
+      <div class="desk-help">
+
+        TIP:
+        the cat sticker drags.
+        the objects open things.
+
+      </div>
+
+    </div>
+
+
+    <!-- =================================================
+         SIDE INFO
+    ================================================== -->
+
+    <aside class="home-side">
+
+
+      <section class="profile-card panel">
+
+
+        <img
+          id="profileFig"
+          src="images/jobs/office-intern.jpg"
+          alt="White cat at an office computer"
+        >
+
+
+        <div class="profile-head">
+
+
+          <div>
+
+            <strong>
+              FIG
+            </strong>
+
+            <small>
+
+              multidisciplinary designer
+
+              <br>
+
+              creative director*
+
+              <br>
+
+              *self appointed
+
+            </small>
+
+          </div>
+
+
+          <span class="level">
+
+            LVL 9
+
+            <br>
+
+            MENACE
+
+          </span>
+
+        </div>
+
+
+        <div class="status-grid">
+
+
+          <div class="status-chip">
+
+            CURRENTLY
+
+            <b id="currentlyText">
+              working
+            </b>
+
+          </div>
+
+
+          <div class="status-chip">
+
+            MOOD
+
+            <b id="moodText">
+              suspicious
+            </b>
+
+          </div>
+
+
+          <div class="status-chip">
+
+            OPEN TABS
+
+            <b>
+              47
+            </b>
+
+          </div>
+
+
+          <div class="status-chip">
+
+            PATIENCE
+
+            <b>
+              14%
+            </b>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- =================================================
+           CAFFEINE METER
+      ================================================== -->
+
+      <section class="caffeine panel">
+
+
+        <div class="caffeine-head">
+
+          <span>
+            CAFFEINE
+          </span>
+
+          <span id="caffeineNumber">
+            0 / 4
+          </span>
+
+        </div>
+
+
+        <div class="caf-track">
+
+          <div
+            class="caf-fill"
+            id="caffeineFill"
+          ></div>
+
+        </div>
+
+
+        <div
+          class="caf-note"
+          id="caffeineNote"
+        >
+          Give Fig coffee if you want
+          to make the situation worse.
+        </div>
+
+      </section>
+
+
+      <!-- =================================================
+           POKE FIG
+      ================================================== -->
+
+      <section class="quick-card panel">
+
+
+        <h2>
+          POKE FIG.
+        </h2>
+
+
+        <div class="quick-grid">
+
+
+          <button
+            type="button"
+            data-fig-action="compliment"
+          >
+            COMPLIMENT
+          </button>
+
+
+          <button
+            type="button"
+            data-fig-action="computer"
+          >
+            TOUCH COMPUTER
+          </button>
+
+
+          <button
+            type="button"
+            data-fig-action="money"
+          >
+            MENTION MONEY
+          </button>
+
+
+          <button
+            type="button"
+            data-fig-action="deadline"
+          >
+            SAY “DEADLINE”
+          </button>
+
+        </div>
+
+      </section>
+
+    </aside>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     WORK
+====================================================== -->
+
+<section
+  class="view"
+  id="view-work"
+  aria-labelledby="workTitle"
+>
+
+
+  <span class="eyebrow">
+
+    PROJECT ARCHIVE //
+    actual work first
+
+  </span>
+
+
+  <h2
+    class="massive"
+    id="workTitle"
+  >
+    THE WORK.
+  </h2>
+
+
+  <p class="lede">
+
+    Pick a project.
+
+    You get the idea,
+    what Fig built,
+    what made it interesting,
+    and a direct door into the live page.
+
+    The preview is optional because
+    nobody should have to wrestle
+    an iframe just to understand
+    a portfolio.
+
+  </p>
+
+
+  <div class="work-shell">
+
+
+    <!-- =================================================
+         PROJECT LIST
+    ================================================== -->
+
+    <aside class="project-list">
+
+
+      <div class="list-head">
+
+        FIG://SELECT_A_PROJECT
+
+      </div>
+
+
+      <button
+        class="project-pick"
+        data-project="ninth"
+        aria-pressed="true"
+      >
+
+        <span class="project-icon">
+          ★
+        </span>
+
+        <span>
+
+          <strong>
+            The Ninth Room
+          </strong>
+
+          <small>
+            WEB / WORLD BUILDING
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <button
+        class="project-pick"
+        data-project="memory"
+        aria-pressed="false"
+      >
+
+        <span class="project-icon">
+          ▣
+        </span>
+
+        <span>
+
+          <strong>
+            Memory Box
+          </strong>
+
+          <small>
+            INTERACTION / STORY
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <button
+        class="project-pick"
+        data-project="panic"
+        aria-pressed="false"
+      >
+
+        <span class="project-icon">
+          ⚡
+        </span>
+
+        <span>
+
+          <strong>
+            Pixel Panic
+          </strong>
+
+          <small>
+            GAME / JAVASCRIPT
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <button
+        class="project-pick"
+        data-project="photo"
+        aria-pressed="false"
+      >
+
+        <span class="project-icon">
+          📷
+        </span>
+
+        <span>
+
+          <strong>
+            Photobooth
+          </strong>
+
+          <small>
+            CAMERA / UI
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <button
+        class="project-pick"
+        data-project="blog"
+        aria-pressed="false"
+      >
+
+        <span class="project-icon">
+          ✎
+        </span>
+
+        <span>
+
+          <strong>
+            Fig's Blog
+          </strong>
+
+          <small>
+            SOCIAL / LORE
+          </small>
+
+        </span>
+
+      </button>
+
+    </aside>
+
+
+    <!-- =================================================
+         PROJECT DETAIL
+    ================================================== -->
+
+    <article class="project-stage">
+
+
+      <h2 id="projectTitle">
+        The Ninth Room
+      </h2>
+
+
+      <span
+        class="role-tag"
+        id="projectType"
+      >
+        WEB / WORLD BUILDING
+      </span>
+
+
+      <p id="projectDesc"></p>
+
+
+      <div
+        class="tag-row"
+        id="projectTags"
+      ></div>
+
+
+      <div class="case-grid">
+
+
+        <div class="case-box">
+
+          <strong>
+            THE IDEA
+          </strong>
+
+          <span id="projectIdea"></span>
+
+        </div>
+
+
+        <div class="case-box">
+
+          <strong>
+            THE HARD PART
+          </strong>
+
+          <span id="projectHard"></span>
+
+        </div>
+
+
+        <div class="case-box">
+
+          <strong>
+            FIG'S FAVORITE BIT
+          </strong>
+
+          <span id="projectFavorite"></span>
+
+        </div>
+
+
+        <div class="case-box">
+
+          <strong>
+            WHAT IT PROVES
+          </strong>
+
+          <span id="projectProof"></span>
+
+        </div>
+
+      </div>
+
+
+      <div class="button-row">
+
+
+        <button
+          class="btn-alt"
+          id="previewToggle"
+          type="button"
+        >
+          SHOW LIVE PREVIEW
+        </button>
+
+
+        <a
+          class="btn"
+          id="projectOpen"
+          href="index.html"
+        >
+          OPEN FULL PAGE ↗
+        </a>
+
+      </div>
+
+
+      <div
+        class="preview"
+        id="previewBox"
+      >
+
+        <iframe
+          id="previewFrame"
+          title="Project preview"
+          loading="lazy"
+        ></iframe>
+
+      </div>
+
+    </article>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     CAREER
+====================================================== -->
+
+<section
+  class="view"
+  id="view-career"
+  aria-labelledby="careerTitle"
+>
+
+
+  <span class="eyebrow">
+
+    CAREER FILE //
+    somehow employable
+
+  </span>
+
+
+  <h2
+    class="massive"
+    id="careerTitle"
+  >
+    WHERE FIG WORKED.
+  </h2>
+
+
+  <p class="lede">
+
+    Four studios,
+    four different creative eras.
+
+    Click a job like a career level
+    and the case file changes.
+
+  </p>
+
+
+  <div class="career-layout">
+
+
+    <!-- =================================================
+         CAREER MAP
+    ================================================== -->
+
+    <aside class="career-map">
+
+
+      <h2>
+        CAREER LEVELS
+      </h2>
+
+
+      <button
+        class="job-pick"
+        data-job="little"
+        aria-pressed="true"
+      >
+
+        <span class="job-num">
+          01
+        </span>
+
+        <span>
+
+          <strong>
+            Little Okie Studio
+          </strong>
+
+          <small>
+            FIRST JOB / SURVIVED
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <button
+        class="job-pick"
+        data-job="archer"
+        aria-pressed="false"
+      >
+
+        <span class="job-num">
+          02
+        </span>
+
+        <span>
+
+          <strong>
+            The Archer
+          </strong>
+
+          <small>
+            GOOD SNACKS ERA
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <button
+        class="job-pick"
+        data-job="moon"
+        aria-pressed="false"
+      >
+
+        <span class="job-num">
+          03
+        </span>
+
+        <span>
+
+          <strong>
+            Moon Design
+          </strong>
+
+          <small>
+            LEARNED CODE
+          </small>
+
+        </span>
+
+      </button>
+
+
+      <button
+        class="job-pick"
+        data-job="redpool"
+        aria-pressed="false"
+      >
+
+        <span class="job-num">
+          04
+        </span>
+
+        <span>
+
+          <strong>
+            Redpool
+          </strong>
+
+          <small>
+            EGO EXPANSION
+          </small>
+
+        </span>
+
+      </button>
+
+    </aside>
+
+
+    <!-- =================================================
+         CAREER DETAIL
+    ================================================== -->
+
+    <article class="career-detail">
+
+
+      <figure class="career-photo">
+
+        <img
+          id="careerImage"
+          src="images/jobs/work-from-home.jpg"
+          alt="White cat working beside a laptop"
+        >
+
+      </figure>
+
+
+      <div class="career-copy">
+
+
+        <h2 id="careerName">
+          Little Okie Studio
+        </h2>
+
+
+        <span
+          class="role-tag"
+          id="careerRole"
+        >
+          JUNIOR DESIGNER /
+          STUDIO ASSISTANT
+        </span>
+
+
+        <p id="careerDesc"></p>
+
+
+        <div
+          class="tag-row"
+          id="careerTags"
+        ></div>
+
+
+        <div
+          class="fig-note"
+          id="careerNote"
+        ></div>
+
+      </div>
+
+    </article>
+
+  </div>
+
+
+  <!-- =================================================
+       FREELANCE
+  ================================================== -->
+
+  <article class="freelance-card">
+
+
+    <img
+      src="images/jobs/money-talks.jpg"
+      alt="White cat lying among money"
+    >
+
+
+    <div>
+
+
+      <span class="eyebrow">
+
+        SIDE QUEST //
+        freelance
+
+      </span>
+
+
+      <h2>
+        INDEPENDENT MENACE.
+      </h2>
+
+
+      <p>
+
+        Websites,
+        identities,
+        graphics,
+        photography,
+        and “small quick things”
+        that somehow become
+        twelve revisions.
+
+      </p>
+
+
+      <button
+        class="btn"
+        id="businessButton"
+        type="button"
+      >
+        CHECK BUSINESS STATUS
+      </button>
+
+    </div>
+
+  </article>
+
+</section>
+
+
+<!-- =====================================================
+     PROCESS
+====================================================== -->
+
+<section
+  class="view"
+  id="view-process"
+  aria-labelledby="processTitle"
+>
+
+
+  <span class="eyebrow">
+
+    PROCESS DRAWER //
+    notebooks allowed
+
+  </span>
+
+
+  <h2
+    class="massive"
+    id="processTitle"
+  >
+    HOW FIG THINKS.
+  </h2>
+
+
+  <p class="lede">
+
+    This is where the journals
+    finally matter.
+
+    Click between project notes,
+    then build a skill combo
+    on the right.
+
+    It feels like snooping through
+    a working notebook instead of
+    reading a school essay.
+
+  </p>
+
+
+  <div class="process-grid">
+
+
+    <!-- =================================================
+         NOTEBOOK
+    ================================================== -->
+
+    <section class="process-card">
+
+
+      <h2>
+        PROJECT NOTEBOOK
+      </h2>
+
+
+      <div class="notebook-tabs">
+
+
+        <button
+          class="notebook-tab"
+          data-note="ninth"
+          aria-pressed="true"
+        >
+          NINTH ROOM
+        </button>
+
+
+        <button
+          class="notebook-tab"
+          data-note="memory"
+          aria-pressed="false"
+        >
+          MEMORY BOX
+        </button>
+
+
+        <button
+          class="notebook-tab"
+          data-note="photo"
+          aria-pressed="false"
+        >
+          PHOTOBOOTH
+        </button>
+
+
+        <button
+          class="notebook-tab"
+          data-note="blog"
+          aria-pressed="false"
+        >
+          BLOG
+        </button>
+
+      </div>
+
+
+      <div
+        class="notebook-page"
+        id="notebookPage"
+      ></div>
+
+
+      <div class="journal-art">
+
+        <img
+          src="images/jobs/journals.png"
+          alt="Open annotated journal used as process inspiration"
+        >
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================================
+         BUILD A FIG
+    ================================================== -->
+
+    <section class="process-card">
+
+
+      <h2>
+        BUILD A FIG.
+      </h2>
+
+
+      <p
+        style="
+          font-weight:700;
+          line-height:1.5;
+        "
+      >
+        Pick up to three skills.
+
+        Fig will tell you what kind
+        of creative creature
+        you just assembled.
+      </p>
+
+
+      <div class="skills-cloud">
+
+
+        <button
+          class="skill-button"
+          data-skill="UI"
+        >
+          UI DESIGN
+        </button>
+
+
+        <button
+          class="skill-button"
+          data-skill="UX"
+        >
+          UX THINKING
+        </button>
+
+
+        <button
+          class="skill-button"
+          data-skill="CODE"
+        >
+          CODE
+        </button>
+
+
+        <button
+          class="skill-button"
+          data-skill="BRAND"
+        >
+          BRANDING
+        </button>
+
+
+        <button
+          class="skill-button"
+          data-skill="TYPE"
+        >
+          TYPOGRAPHY
+        </button>
+
+
+        <button
+          class="skill-button"
+          data-skill="PHOTO"
+        >
+          PHOTOGRAPHY
+        </button>
+
+
+        <button
+          class="skill-button"
+          data-skill="ART"
+        >
+          ART DIRECTION
+        </button>
+
+
+        <button
+          class="skill-button"
+          data-skill="CHAOS"
+        >
+          CHAOS
+        </button>
+
+      </div>
+
+
+      <div
+        class="combo-box"
+        id="comboBox"
+      >
+        SELECT SOME SKILLS.
+        FIG IS WATCHING.
+      </div>
+
+
+      <div class="journal-art">
+
+        <img
+          src="images/jobs/notebook.png"
+          alt="Sketchbook and pens"
+        >
+
+      </div>
+
+    </section>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     PLAY
+====================================================== -->
+
+<section
+  class="view"
+  id="view-play"
+  aria-labelledby="playTitle"
+>
+
+
+  <span class="eyebrow">
+
+    PLAYGROUND //
+    no résumé language allowed
+
+  </span>
+
+
+  <h2
+    class="massive"
+    id="playTitle"
+  >
+    MESS AROUND.
+  </h2>
+
+
+  <p class="lede">
+
+    The portfolio already proved
+    Fig can work.
+
+    This room proves the site
+    has personality.
+
+    Generate ridiculous briefs
+    and hunt down Smiski.
+
+  </p>
+
+
+  <div class="play-grid">
+
+
+    <!-- =================================================
+         RANDOM BRIEF
+    ================================================== -->
+
+    <section class="play-card">
+
+
+      <h2>
+        RANDOM BRIEF MACHINE
+      </h2>
+
+
+      <div class="brief-box">
+
+
+        <strong id="briefTitle">
+          NO BRIEF YET.
+        </strong>
+
+
+        <p id="briefText">
+
+          Press the button.
+
+          Fig will invent a client
+          who needs help immediately.
+
+        </p>
+
+      </div>
+
+
+      <div
+        class="button-row"
+        style="margin-top:10px"
+      >
+
+
+        <button
+          class="btn"
+          id="briefButton"
+          type="button"
+        >
+          GENERATE BRIEF
+        </button>
+
+
+        <button
+          class="btn-alt"
+          id="briefJudge"
+          type="button"
+        >
+          FIG, JUDGE IT
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- =================================================
+         SMISKI HUNT
+    ================================================== -->
+
+    <section class="play-card">
+
+
+      <h2>
+        SMISKI SIGHTING.
+      </h2>
+
+
+      <div
+        class="smiski-stage"
+        id="smiskiStage"
+      >
+
+        <img
+          class="smiski-run"
+          id="smiskiRun"
+          src="images/jobs/smiski.png"
+          alt="Clickable green desk figure"
+        >
+
+      </div>
+
+
+      <div
+        class="find-count"
+        id="smiskiCount"
+      >
+        FOUND 0 / 3
+      </div>
+
+
+      <div class="lunch-card">
+
+
+        <strong
+          style="
+            font-family:
+              Bungee,
+              Impact,
+              sans-serif;
+          "
+        >
+          LUNCH BUTTON.
+        </strong>
+
+
+        <p style="font-weight:700">
+
+          Fig also believes
+          in legally mandated breaks.
+
+        </p>
+
+
+        <button
+          class="btn-alt"
+          id="lunchButton"
+          type="button"
+        >
+          FORCE FIG TO TAKE LUNCH
+        </button>
+
+      </div>
+
+    </section>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     SECRET BACK ROOM
+====================================================== -->
+
+<section
+  class="view"
+  id="view-secret"
+  aria-labelledby="secretTitleView"
+>
+
+
+  <span class="eyebrow">
+
+    BACK ROOM //
+    keys required
+
+  </span>
+
+
+  <h2
+    class="massive"
+    id="secretTitleView"
+  >
+    YOU FOUND THE KEY.
+  </h2>
+
+
+  <p class="lede">
+
+    This room did not exist
+    until you clicked the keys.
+
+    Good.
+
+    Now you get the terminal
+    and the files Fig specifically
+    did not put in the official portfolio.
+
+  </p>
+
+
+  <div class="secret-grid">
+
+
+    <!-- =================================================
+         TERMINAL
+    ================================================== -->
+
+    <section class="terminal">
+
+
+      <div class="terminal-bar">
+
+
+        <span class="window-dot"></span>
+
+        <span class="window-dot"></span>
+
+        <span class="window-dot"></span>
+
+
+        <span class="terminal-title">
+
+          fig_terminal —
+          bash —
+          80x24
+
+        </span>
+
+      </div>
+
+
+      <div
+        class="terminal-screen"
+        id="terminalScreen"
+      >
+
+
+        <p class="term gold">
+          FIG_OS 9.0.??
+        </p>
+
+
+        <p class="term">
+          back room unlocked.
+        </p>
+
+
+        <p class="term dim">
+          type “help”.
+          apparently.
+        </p>
+
+      </div>
+
+
+      <label class="terminal-input-row">
+
+
+        <span>
+          fig@ninthroom:~$
+        </span>
+
+
+        <input
+          class="terminal-input"
+          id="terminalInput"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Terminal command"
+        >
+
+      </label>
+
+    </section>
+
+
+    <!-- =================================================
+         FILES
+    ================================================== -->
+
+    <aside class="secret-card">
+
+
+      <h2>
+        NOT FOR REVIEWERS.
+      </h2>
+
+
+      <div class="file-list">
+
+
+        <button
+          class="secret-file"
+          data-secret-file="rejected"
+        >
+
+          <span class="file-icon">
+            🗑
+          </span>
+
+          <span>
+
+            <strong>
+              REJECTED_IDEAS.zip
+            </strong>
+
+            “bad” is subjective.
+
+          </span>
+
+        </button>
+
+
+        <button
+          class="secret-file"
+          data-secret-file="client"
+        >
+
+          <span class="file-icon">
+            📄
+          </span>
+
+          <span>
+
+            <strong>
+              client_feedback_FINAL.txt
+            </strong>
+
+            do not read near Fig.
+
+          </span>
+
+        </button>
+
+
+        <button
+          class="secret-file"
+          data-secret-file="rufus"
+        >
+
+          <span class="file-icon">
+            🐕
+          </span>
+
+          <span>
+
+            <strong>
+              RUFUS_DO_NOT_TOUCH.folder
+            </strong>
+
+            he touched it.
+
+          </span>
+
+        </button>
+
+
+        <button
+          class="secret-file"
+          data-secret-file="legal"
+        >
+
+          <span class="file-icon">
+            ⚖
+          </span>
+
+          <span>
+
+            <strong>
+              sera_is_not_my_lawyer.txt
+            </strong>
+
+            she asked for this filename.
+
+          </span>
+
+        </button>
+
+      </div>
+
+    </aside>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+====================================================== -->
+
+<section
+  class="view"
+  id="view-contact"
+  aria-labelledby="contactTitle"
+>
+
+
+  <article class="contact-card">
+
+
+    <span class="eyebrow">
+
+      CONTACT //
+      try acting normal
+
+    </span>
+
+
+    <h2 id="contactTitle">
+      HIRE FIG.
+    </h2>
+
+
+    <p>
+
+      Good fit:
+
+      weird websites,
+      identity systems,
+      digital experiences,
+      illustration,
+      photography,
+      art direction,
+      and projects where
+      “make it memorable”
+      actually means something.
+
+    </p>
+
+
+    <div class="tag-row">
+
+
+      <span class="tag">
+        WEB DESIGN
+      </span>
+
+      <span class="tag">
+        UI/UX
+      </span>
+
+      <span class="tag">
+        BRANDING
+      </span>
+
+      <span class="tag">
+        INTERACTIVE
+      </span>
+
+      <span class="tag">
+        PHOTOGRAPHY
+      </span>
+
+      <span class="tag">
+        ART DIRECTION
+      </span>
+
+    </div>
+
+
+    <button
+      class="btn"
+      id="contactButton"
+      type="button"
+    >
+      OPEN DEAR FIG*
+    </button>
+
+
+    <p
+      style="
+        font:
+          400 9px
+          'DM Mono',
+          monospace;
+      "
+    >
+      *That is the final form page,
+      so this becomes the real doorway
+      once we build it.
+    </p>
+
+  </article>
+
+</section>
+
+
+</main>
+
+</div>
+
+
+<!-- =====================================================
+     LUNCH BREAK OVERLAY
+====================================================== -->
+
+<div
+  class="break-banner"
+  id="breakBanner"
+  aria-hidden="true"
+>
+
+
+  <div class="break-card">
+
+
+    <img
+      src="images/jobs/food.png"
+      alt="Bento lunch"
+    >
+
+
+    <h2>
+      FIG IS ON BREAK.
+    </h2>
+
+
+    <p>
+
+      You clicked lunch.
+
+      Congratulations.
+
+      The employee has rights now.
+
+    </p>
+
+
+    <button
+      class="btn-alt"
+      id="endBreak"
+      type="button"
+    >
+      OKAY GET BACK TO WORK
+    </button>
+
+  </div>
+
+</div>
+
+
+</div>
+
+
+<!-- =====================================================
+     WORK KIT DIALOG
+====================================================== -->
+
+<dialog id="workKitDialog">
+
+
+  <div class="dialog-head">
+
+
+    <span class="window-dot"></span>
+
+    <span class="window-dot"></span>
+
+    <span class="window-dot"></span>
+
+
+    <span class="dialog-title">
+
+      work_kit /
+      headphones /
+      do_not_touch
+
+    </span>
+
+
+    <button
+      class="dialog-close"
+      data-close-dialog="workKitDialog"
+      aria-label="Close work kit"
+    >
+      ×
+    </button>
+
+  </div>
+
+
+  <div class="dialog-body">
+
+
+    <h2>
+      WORK KIT.
+    </h2>
+
+
+    <p>
+
+      Notebook,
+      headphones,
+      charger,
+      and the false belief
+      that “one more song”
+      means one more song.
+
+    </p>
+
+
+    <div
+      class="now-playing"
+      id="nowPlaying"
+    >
+      NOW PLAYING:
+      nothing.
+
+      Fig is pretending
+      silence helps.
+    </div>
+
+
+    <div class="playlist">
+
+
+      <button
+        class="song"
+        data-song="deadline"
+      >
+        01 —
+        DEADLINE PANIC MIX
+      </button>
+
+
+      <button
+        class="song"
+        data-song="focus"
+      >
+        02 —
+        DO NOT SPEAK TO ME
+      </button>
+
+
+      <button
+        class="song"
+        data-song="victory"
+      >
+        03 —
+        CLIENT APPROVED IT FIRST TRY
+      </button>
+
+
+      <button
+        class="song"
+        data-song="night"
+      >
+        04 —
+        2:14 AM /
+        STILL EDITING
+      </button>
+
+    </div>
+
+  </div>
+
+</dialog>
+
+
+<!-- =====================================================
+     JOURNAL DIALOG
+====================================================== -->
+
+<dialog id="journalDialog">
+
+
+  <div class="dialog-head">
+
+
+    <span class="window-dot"></span>
+
+    <span class="window-dot"></span>
+
+    <span class="window-dot"></span>
+
+
+    <span class="dialog-title">
+
+      process_archive /
+      field_notes
+
+    </span>
+
+
+    <button
+      class="dialog-close"
+      data-close-dialog="journalDialog"
+      aria-label="Close process archive"
+    >
+      ×
+    </button>
+
+  </div>
+
+
+  <div class="dialog-body">
+
+
+    <h2>
+      PROCESS ARCHIVE.
+    </h2>
+
+
+    <p>
+
+      Fig's rule:
+
+      the polished screen
+      is not the whole project.
+
+      The weird notes,
+      discarded versions,
+      accessibility fixes,
+      and “why is this 4px off?”
+      moments count too.
+
+    </p>
+
+
+    <ul>
+
+      <li>
+        Start with the feeling
+        or problem,
+        not the decoration.
+      </li>
+
+      <li>
+        Make the interaction
+        explain itself
+        through feedback.
+      </li>
+
+      <li>
+        Keep a direct path
+        to the actual work.
+      </li>
+
+      <li>
+        If the joke makes
+        the interface harder to use,
+        the joke loses.
+      </li>
+
+      <li>
+        Test it.
+        Then complain.
+        Then fix it.
+      </li>
+
+    </ul>
+
+
+    <div class="journal-art">
+
+
+      <img
+        src="images/jobs/journals.png"
+        alt="Annotated journal"
+      >
+
+    </div>
+
+  </div>
+
+</dialog>
+
+
+<!-- =====================================================
+     SECRET FILE DIALOG
+====================================================== -->
+
+<dialog id="secretFileDialog">
+
+
+  <div class="dialog-head">
+
+
+    <span class="window-dot"></span>
+
+    <span class="window-dot"></span>
+
+    <span class="window-dot"></span>
+
+
+    <span class="dialog-title">
+
+      classified_or_whatever.txt
+
+    </span>
+
+
+    <button
+      class="dialog-close"
+      data-close-dialog="secretFileDialog"
+      aria-label="Close secret file"
+    >
+      ×
+    </button>
+
+  </div>
+
+
+  <div class="dialog-body">
+
+
+    <h2 id="secretFileTitle">
+      YOU OPENED IT.
+    </h2>
+
+
+    <div id="secretFileContent"></div>
+
+  </div>
+
+</dialog>
+
+
+<!-- =====================================================
+     RESUME DIALOG
+====================================================== -->
+
+<dialog id="resumeDialog">
+
+
+  <div class="dialog-head">
+
+
+    <span class="window-dot"></span>
+
+    <span class="window-dot"></span>
+
+    <span class="window-dot"></span>
+
+
+    <span class="dialog-title">
+
+      resume_FINAL_final_USETHIS.pdf
+
+    </span>
+
+
+    <button
+      class="dialog-close"
+      data-close-dialog="resumeDialog"
+      aria-label="Close resume"
+    >
+      ×
+    </button>
+
+  </div>
+
+
+  <div class="dialog-body">
+
+
+    <h2>
+      FIG.
+    </h2>
+
+
+    <p>
+
+      <strong>
+        PROFILE
+      </strong>
+
+      <br>
+
+      Designer,
+      coder,
+      illustrator,
+      photographer,
+      art-direction enthusiast,
+      and owner of an unreasonable
+      number of opinions.
+
+    </p>
+
+
+    <p>
+
+      <strong>
+        EXPERIENCE
+      </strong>
+
+      <br>
+
+      Little Okie Studio —
+      Junior Designer /
+      Studio Assistant
+
+      <br>
+
+      The Archer —
+      Graphic Designer /
+      Illustrator
+
+      <br>
+
+      Moon Design —
+      Digital Designer /
+      Web Designer
+
+      <br>
+
+      Redpool —
+      Visual Designer /
+      Art Direction Intern
+
+      <br>
+
+      Freelance —
+      Independent Creative /
+      booked and paid
+
+    </p>
+
+
+    <div class="tag-row">
+
+
+      <span class="tag">
+        HTML
+      </span>
+
+      <span class="tag">
+        CSS
+      </span>
+
+      <span class="tag">
+        JAVASCRIPT
+      </span>
+
+      <span class="tag">
+        UI/UX
+      </span>
+
+      <span class="tag">
+        BRANDING
+      </span>
+
+      <span class="tag">
+        PHOTOGRAPHY
+      </span>
+
+      <span class="tag">
+        ILLUSTRATION
+      </span>
+
+      <span class="tag">
+        ART DIRECTION
+      </span>
+
+    </div>
+
+
+    <div class="fig-note">
+
+      REFERENCES:
+
+      available upon request.
+
+      One former supervisor
+      would like Fig
+      to stop editing
+      approved files at 2 AM.
+
+    </div>
+
+  </div>
+
+</dialog>
+
+
+<!-- =====================================================
+     KIWI NAV
+====================================================== -->
+
+<div class="kiwi-wrap">
+
+
+  <button
+    class="kiwi-button"
+    id="kiwiButton"
+    type="button"
+    aria-expanded="false"
+    aria-controls="kiwiMenu"
+    aria-label="Open Ninth Room navigation"
+  >
+
+    <img
+      src="images/kipple.png"
+      alt=""
+    >
+
+  </button>
+
+
+  <nav
+    class="kiwi-menu"
+    id="kiwiMenu"
+    aria-label="Ninth Room navigation"
+  >
+
+
+    <a href="index.html">
+      ★ THE NINTH ROOM
+    </a>
+
+
+    <a href="memory-box.html">
+      ★ MEMORY BOX
+    </a>
+
+
+    <a href="memory-box.html#pixel-panic">
+      ★ FIG'S PIXEL PANIC
+    </a>
+
+
+    <a href="photobooth.html">
+      ★ PHOTOBOOTH
+    </a>
+
+
+    <a href="fig-blog.html">
+      ★ FIG'S BLOG
+    </a>
+
+
+    <a href="fig-portfolio.html">
+      ★ FIG'S PORTFOLIO
+    </a>
+
+    <a href="dear-fig.html">★ DEAR FIG ♡</a>
+    
+  </nav>
+
+</div>
+
+
+<div
+  class="toast"
+  id="toast"
+  role="status"
+  aria-live="polite"
+>
+  Fig has done something.
+</div>
+
+
+<script>
+
+"use strict";
+
+
+/* =========================================================
+   JOB DATA
+========================================================= */
+
+const jobData = {
+
+
+  little: {
+
+    title:
+      "Little Okie Studio",
+
+    role:
+      "JUNIOR DESIGNER / STUDIO ASSISTANT",
+
+    image:
+      "images/jobs/work-from-home.jpg",
+
+    alt:
+      "White cat working beside a laptop",
+
+    description:
+      "Fig's first proper creative job. Small clients, handmade visual systems, illustration, packaging, and the discovery that ‘make it pop’ is not actionable feedback.",
+
+    tags: [
+      "branding",
+      "illustration",
+      "packaging",
+      "layout"
+    ],
+
+    note:
+      "FIG'S NOTE: first job. survived. learned to nod professionally while thinking absolutely not."
+
+  },
+
+
+  archer: {
+
+    title:
+      "The Archer",
+
+    role:
+      "GRAPHIC DESIGNER / ILLUSTRATOR",
+
+    image:
+      "images/jobs/teacher-cat.jpg",
+
+    alt:
+      "White cat wearing a beret and sunglasses",
+
+    description:
+      "Editorial graphics, boutique identities, illustration, and weird briefs that actually let Fig make something interesting instead of sanding every idea smooth.",
+
+    tags: [
+      "graphic design",
+      "editorial",
+      "identity",
+      "illustration"
+    ],
+
+    note:
+      "FIG'S NOTE: favorite job. good snacks. nobody panicked when i added stars."
+
+  },
+
+
+  moon: {
+
+    title:
+      "Moon Design",
+
+    role:
+      "DIGITAL DESIGNER / WEB DESIGNER",
+
+    image:
+      "images/jobs/office-intern.jpg",
+
+    alt:
+      "White cat beside a computer displaying code",
+
+    description:
+      "The digital era: websites, UI systems, responsive layouts, front-end code, and the point where Fig became significantly harder to supervise.",
+
+    tags: [
+      "web design",
+      "UI",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
+
+    note:
+      "FIG'S NOTE: learned inspect element. civilization has not recovered."
+
+  },
+
+
+  redpool: {
+
+    title:
+      "Redpool",
+
+    role:
+      "VISUAL DESIGNER / ART DIRECTION INTERN",
+
+    image:
+      "images/jobs/modeling.jpg",
+
+    alt:
+      "White cat wearing oversized sunglasses and a black scarf",
+
+    description:
+      "Fashion, culture, photography direction, campaigns, experimental typography, and exactly enough art direction to permanently alter Fig's bio.",
+
+    tags: [
+      "visual design",
+      "art direction",
+      "campaigns",
+      "photography",
+      "typography"
+    ],
+
+    note:
+      "FIG'S NOTE: worked here for five minutes. updated bio immediately."
+
+  }
+
+};
+
+
+/* =========================================================
+   PROJECT DATA
+========================================================= */
+
+const projectData = {
+
+
+  ninth: {
+
+    title:
+      "The Ninth Room",
+
+    type:
+      "WEB / WORLD BUILDING",
+
+    url:
+      "index.html",
+
+    desc:
+      "The main world: giant type, draggable objects, Fig reactions, hidden routes, and a site that behaves like a place instead of a brochure.",
+
+    tags: [
+      "HTML/CSS",
+      "drag interactions",
+      "character UI",
+      "art direction"
+    ],
+
+    idea:
+      "Build a fictional room visitors can physically poke through instead of giving Fig a normal homepage.",
+
+    hard:
+      "Keeping a fixed art-directed composition while still making the interactions usable on different screens.",
+
+    favorite:
+      "The objects react, move, and become doors into the rest of the site.",
+
+    proof:
+      "Visual design, interaction design, front-end logic, and world building can live in one system."
+
+  },
+
+
+  memory: {
+
+    title:
+      "Memory Box",
+
+    type:
+      "INTERACTION / STORY",
+
+    url:
+      "memory-box.html",
+
+    desc:
+      "A tactile keepsake archive. Visitors unpack Fig's memories, read commentary, drag objects around, and accidentally discover a game.",
+
+    tags: [
+      "JavaScript",
+      "storytelling",
+      "drag UI",
+      "accessibility"
+    ],
+
+    idea:
+      "Turn personal history into a box of physical-feeling objects rather than a text timeline.",
+
+    hard:
+      "Making free-form dragging feel playful without making the content impossible to understand.",
+
+    favorite:
+      "Every keepsake gets a tiny Fig reaction and piece of context.",
+
+    proof:
+      "Narrative, UX feedback, accessible controls, and layered interaction."
+
+  },
+
+
+  panic: {
+
+    title:
+      "Pixel Panic",
+
+    type:
+      "GAME / JAVASCRIPT",
+
+    url:
+      "memory-box.html#pixel-panic",
+
+    desc:
+      "A tiny trivia runner tucked inside Memory Box. Correct answers jump. Wrong answers crash. Three lives. Zero dignity.",
+
+    tags: [
+      "game loop",
+      "timers",
+      "trivia",
+      "keyboard UI"
+    ],
+
+    idea:
+      "Hide a real little game inside a portfolio page because apparently a normal quiz was not enough.",
+
+    hard:
+      "Synchronizing countdowns, lives, jumps, questions, crashes, and readable feedback.",
+
+    favorite:
+      "The answer itself controls the runner instead of sitting beside the game.",
+
+    proof:
+      "State management, timing, feedback loops, and playful UX."
+
+  },
+
+
+  photo: {
+
+    title:
+      "Photobooth",
+
+    type:
+      "CAMERA / UI",
+
+    url:
+      "photobooth.html",
+
+    desc:
+      "A webcam/upload experience with stickers, movable overlays, Fig emotions, countdowns, flash, photo strips, and downloads.",
+
+    tags: [
+      "camera UI",
+      "canvas",
+      "drag/resize",
+      "creative tooling"
+    ],
+
+    idea:
+      "Make a page feel like an actual photo booth instead of a static gallery.",
+
+    hard:
+      "Keeping multiple movable layers understandable while capturing the final composition correctly.",
+
+    favorite:
+      "Users can build the stupidest photo imaginable and actually save it.",
+
+    proof:
+      "Creative-tool UI, media handling, canvas work, and interaction design."
+
+  },
+
+
+  blog: {
+
+    title:
+      "Fig's Blog",
+
+    type:
+      "SOCIAL / DIGITAL CULTURE",
+
+    url:
+      "fig-blog.html",
+
+    desc:
+      "A punk-zine social profile with music, gossip, animal-internet slang, archives, friends, idols, comments, and an unreasonable amount of lore.",
+
+    tags: [
+      "editorial UI",
+      "long-form design",
+      "Spotify embed",
+      "fictional systems"
+    ],
+
+    idea:
+      "Invent an entire animal internet history instead of making one lonely fake social feed.",
+
+    hard:
+      "Keeping a huge amount of chaotic content scannable without killing the messy old-web feeling.",
+
+    favorite:
+      "The slang, gossip archive, fake platforms, and comments make the world feel older than the page.",
+
+    proof:
+      "Information architecture, editorial design, tone, accessibility, and world building."
+
+  }
+
+};
+
+
+/* =========================================================
+   NOTEBOOK DATA
+========================================================= */
+
+const notebookData = {
+
+
+  ninth: {
+
+    title:
+      "THE NINTH ROOM / NOTES",
+
+    body:
+      "<p><strong>Goal:</strong> make the site feel like entering Fig's space, not opening his résumé.</p>" +
+
+      "<ul>" +
+
+      "<li>Giant typography establishes attitude before explanation.</li>" +
+
+      "<li>Objects are navigation, not decoration.</li>" +
+
+      "<li>Fig reacts so every action gets feedback.</li>" +
+
+      "<li>The weirdness has to remain learnable.</li>" +
+
+      "</ul>"
+
+  },
+
+
+  memory: {
+
+    title:
+      "MEMORY BOX / NOTES",
+
+    body:
+      "<p><strong>Goal:</strong> turn memory into something physical-feeling.</p>" +
+
+      "<ul>" +
+
+      "<li>Keep the box visually dense.</li>" +
+
+      "<li>Let users drag, but never require dragging to understand content.</li>" +
+
+      "<li>Use Fig's reactions as micro-feedback.</li>" +
+
+      "<li>Hide one surprising extra: Pixel Panic.</li>" +
+
+      "</ul>"
+
+  },
+
+
+  photo: {
+
+    title:
+      "PHOTOBOOTH / NOTES",
+
+    body:
+      "<p><strong>Goal:</strong> give the visitor a toy they can actually make something with.</p>" +
+
+      "<ul>" +
+
+      "<li>Camera/upload must be obvious.</li>" +
+
+      "<li>Stickers need drag, resize, rotate, and delete controls.</li>" +
+
+      "<li>Countdown and flash sell the booth illusion.</li>" +
+
+      "<li>The final result must be downloadable.</li>" +
+
+      "</ul>"
+
+  },
+
+
+  blog: {
+
+    title:
+      "FIG'S BLOG / NOTES",
+
+    body:
+      "<p><strong>Goal:</strong> build enough fake history that the page feels discovered, not newly created.</p>" +
+
+      "<ul>" +
+
+      "<li>Mix 2000s social UI with punk zine energy.</li>" +
+
+      "<li>Write messy on purpose, but keep navigation strong.</li>" +
+
+      "<li>Make animal slang understandable through context and glossary.</li>" +
+
+      "<li>Use music and comments to make the page feel inhabited.</li>" +
+
+      "</ul>"
+
+  }
+
+};
+
+
+/* =========================================================
+   SECRET FILES
+========================================================= */
+
+const secretFiles = {
+
+
+  rejected: {
+
+    title:
+      "REJECTED IDEAS",
+
+    html:
+      "<p><strong>Concept 01:</strong> minimal beige website. rejected because Fig said it looked like a dentist.</p>" +
+
+      "<p><strong>Concept 02:</strong> normal project grid. rejected for emotional reasons.</p>" +
+
+      "<p><strong>Concept 03:</strong> ‘professional but fun.’ Fig asked what that means and nobody answered.</p>"
+
+  },
+
+
+  client: {
+
+    title:
+      "CLIENT FEEDBACK",
+
+    html:
+      "<p>‘Can you make the logo bigger?’</p>" +
+
+      "<p>‘Can it feel more premium but also more playful and also less designed?’</p>" +
+
+      "<p>‘I liked version two better.’</p>" +
+
+      "<div class='fig-note'>FIG'S NOTE: version two was identical.</div>"
+
+  },
+
+
+  rufus: {
+
+    title:
+      "RUFUS TOUCHED SOMETHING",
+
+    html:
+      "<p>Incident report:</p>" +
+
+      "<p>Rufus said he was ‘just checking something.’ The build failed four minutes later.</p>" +
+
+      "<p>No further questions.</p>"
+
+  },
+
+
+  legal: {
+
+    title:
+      "SERA IS NOT MY LAWYER",
+
+    html:
+      "<p>Sera requested this statement appear in writing:</p>" +
+
+      "<p><strong>‘I do not represent Fig. I have never represented Fig. Telling him to stop posting is not legal counsel.’</strong></p>" +
+
+      "<div class='fig-note'>FIG'S NOTE: see you in court.</div>"
+
+  }
+
+};
+
+
+/* =========================================================
+   TOAST
+========================================================= */
+
+const toast =
+  document.getElementById(
+    "toast"
+  );
+
+
+let toastTimer;
+
+
+function showToast(
+  message
+) {
+
+  clearTimeout(
+    toastTimer
+  );
+
+
+  toast.textContent =
+    message;
+
+
+  toast.classList.add(
+    "show"
+  );
+
+
+  toastTimer =
+    setTimeout(
+      () => {
+
+        toast.classList.remove(
+          "show"
+        );
+
+      },
+      2600
+    );
+
+}
+
+
+/* =========================================================
+   EXPLORATION
+========================================================= */
+
+const discoveries =
+  new Set();
+
+
+function discover(
+  key
+) {
+
+  if (
+    discoveries.has(
+      key
+    )
+  ) {
+
+    return;
+
+  }
+
+
+  discoveries.add(
+    key
+  );
+
+
+  const max =
+    7;
+
+
+  const count =
+    Math.min(
+      discoveries.size,
+      max
+    );
+
+
+  document
+    .getElementById(
+      "secretCount"
+    )
+    .textContent =
+    `SECRETS ${count} / ${max}`;
+
+
+  const percent =
+    Math.round(
+      (
+        count /
+        max
+      ) *
+      100
+    );
+
+
+  document
+    .getElementById(
+      "exploreText"
+    )
+    .textContent =
+    `${percent}%`;
+
+
+  document
+    .getElementById(
+      "exploreFill"
+    )
+    .style
+    .width =
+    `${percent}%`;
+
+
+  if (
+    count ===
+    max
+  ) {
+
+    showToast(
+      "STUDIO FULLY EXPLORED. Fig is concerned."
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   VIEW SWITCHER
+========================================================= */
+
+const breadcrumbNames = {
+
+  home:
+    "DESK",
+
+  work:
+    "WORK / PROJECT ARCHIVE",
+
+  career:
+    "JOBS / CAREER FILE",
+
+  process:
+    "PROCESS / NOTEBOOKS",
+
+  play:
+    "PLAYGROUND",
+
+  secret:
+    "BACK ROOM / UNAUTHORIZED",
+
+  contact:
+    "CONTACT"
+
+};
+
+
+function openView(
+  name
+) {
+
+
+  document
+    .querySelectorAll(
+      ".view"
+    )
+    .forEach(
+      view => {
+
+        view.classList.toggle(
+
+          "active",
+
+          view.id ===
+          `view-${name}`
+
+        );
+
+      }
+    );
+
+
+  document
+    .querySelectorAll(
+      ".studio-tab"
+    )
+    .forEach(
+      button => {
+
+        button.setAttribute(
+
+          "aria-selected",
+
+          String(
+            button.dataset.view ===
+            name
+          )
+
+        );
+
+      }
+    );
+
+
+  document
+    .getElementById(
+      "breadcrumb"
+    )
+    .textContent =
+    `STUDIO / ${breadcrumbNames[name] || name.toUpperCase()}`;
+
+
+  document
+    .getElementById(
+      "workspace"
+    )
+    .scrollIntoView({
+
+      behavior:
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+
+          ? "auto"
+
+          : "smooth",
+
+      block:
+        "start"
+
+    });
+
+
+  document
+    .getElementById(
+      "figChat"
+    )
+    .textContent =
+    `FIG: ${breadcrumbNames[name] || name}. try not to make it worse.`;
+
+
+  if (
+    name !==
+    "home"
+  ) {
+
+    discover(
+      `view-${name}`
+    );
+
+  }
+
+}
+
+
+document
+  .querySelectorAll(
+    "[data-view]"
+  )
+  .forEach(
+    button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          openView(
+            button.dataset.view
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+document
+  .querySelectorAll(
+    "[data-view-link]"
+  )
+  .forEach(
+    button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          openView(
+            button.dataset.viewLink
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   FIG REACTIONS
+========================================================= */
+
+const figActions = {
+
+
+  compliment: {
+
+    image:
+      "images/jobs/teacher-cat.jpg",
+
+    mood:
+      "SMUG",
+
+    current:
+      "accepting praise",
+
+    message:
+      "FIG: correct. continue."
+
+  },
+
+
+  computer: {
+
+    image:
+      "images/jobs/work-from-home.jpg",
+
+    mood:
+      "OFFENDED",
+
+    current:
+      "protecting files",
+
+    message:
+      "FIG: take your paw OFF the keyboard."
+
+  },
+
+
+  money: {
+
+    image:
+      "images/jobs/money-talks.jpg",
+
+    mood:
+      "RICH",
+
+    current:
+      "listening carefully",
+
+    message:
+      "FIG: finally. someone understands me."
+
+  },
+
+
+  deadline: {
+
+    image:
+      "images/jobs/office-intern.jpg",
+
+    mood:
+      "HOSTILE",
+
+    current:
+      "opening 19 tabs",
+
+    message:
+      "FIG: don't say that word in my studio."
+
+  }
+
+};
+
+
+function applyFigReaction(
+  action
+) {
+
+
+  const reaction =
+    figActions[
+      action
+    ];
+
+
+  [
+    "sidebarFig",
+    "profileFig"
+  ]
+  .forEach(
+    id => {
+
+      document
+        .getElementById(
+          id
+        )
+        .src =
+        reaction.image;
+
+    }
+  );
+
+
+  document
+    .getElementById(
+      "figMood"
+    )
+    .textContent =
+    reaction.mood;
+
+
+  document
+    .getElementById(
+      "moodText"
+    )
+    .textContent =
+    reaction.mood
+      .toLowerCase();
+
+
+  document
+    .getElementById(
+      "currentlyText"
+    )
+    .textContent =
+    reaction.current;
+
+
+  document
+    .getElementById(
+      "figChat"
+    )
+    .textContent =
+    reaction.message;
+
+
+  discover(
+    "fig-poke"
+  );
+
+}
+
+
+document
+  .querySelectorAll(
+    "[data-fig-action]"
+  )
+  .forEach(
+    button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          applyFigReaction(
+            button.dataset.figAction
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   HOME OBJECTS
+========================================================= */
+
+const workKitDialog =
+  document.getElementById(
+    "workKitDialog"
+  );
+
+
+const journalDialog =
+  document.getElementById(
+    "journalDialog"
+  );
+
+
+let smiskiDeskClicks =
+  0;
+
+
+let caffeine =
+  0;
+
+
+function setCaffeine(
+  level
+) {
+
+
+  caffeine =
+    Math.max(
+      0,
+      Math.min(
+        4,
+        level
+      )
+    );
+
+
+  document
+    .getElementById(
+      "caffeineNumber"
+    )
+    .textContent =
+    `${caffeine} / 4`;
+
+
+  document
+    .getElementById(
+      "caffeineFill"
+    )
+    .style
+    .width =
+    `${caffeine * 25}%`;
+
+
+  const notes = [
+
+    "Give Fig coffee if you want to make the situation worse.",
+
+    "FIG: okay. useful.",
+
+    "FIG: now we're working.",
+
+    "FIG: i can hear the pixels.",
+
+    "FIG: I HAVE SEEN GOD AND HE USES CSS GRID."
+
+  ];
+
+
+  document
+    .getElementById(
+      "caffeineNote"
+    )
+    .textContent =
+    notes[
+      caffeine
+    ];
+
+
+  document
+    .body
+    .classList
+    .toggle(
+
+      "caffeinated",
+
+      caffeine ===
+      4
+
+    );
+
+
+  document
+    .getElementById(
+      "figMood"
+    )
+    .textContent =
+
+    caffeine ===
+    4
+
+      ? "ASCENDED"
+
+      : caffeine >=
+        2
+
+        ? "WIRED"
+
+        : "BUSY";
+
+
+  if (
+    caffeine ===
+    4
+  ) {
+
+    discover(
+      "max-caffeine"
+    );
+
+  }
+
+}
+
+
+document
+  .querySelectorAll(
+    "[data-object]"
+  )
+  .forEach(
+    button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+
+          const type =
+            button.dataset.object;
+
+
+          if (
+            type ===
+            "stuff"
+          ) {
+
+            workKitDialog.showModal();
+
+            discover(
+              "work-kit"
+            );
+
+          }
+
+
+          if (
+            type ===
+            "journals"
+          ) {
+
+            journalDialog.showModal();
+
+            discover(
+              "journals"
+            );
+
+          }
+
+
+          if (
+            type ===
+            "keys"
+          ) {
+
+            document
+              .getElementById(
+                "secretTab"
+              )
+              .hidden =
+              false;
+
+
+            showToast(
+              "CLICK. Something unlocked in the sidebar."
+            );
+
+
+            document
+              .getElementById(
+                "figChat"
+              )
+              .textContent =
+              "FIG: where did you get those keys.";
+
+
+            discover(
+              "keys"
+            );
+
+          }
+
+
+          if (
+            type ===
+            "coffee"
+          ) {
+
+            setCaffeine(
+              caffeine +
+              1
+            );
+
+
+            showToast(
+
+              caffeine <
+              4
+
+                ? "Caffeine increased."
+
+                : "MAXIMUM CAFFEINE. This was irresponsible."
+
+            );
+
+          }
+
+
+          if (
+            type ===
+            "food"
+          ) {
+
+            document
+              .getElementById(
+                "breakBanner"
+              )
+              .classList
+              .add(
+                "open"
+              );
+
+
+            document
+              .getElementById(
+                "breakBanner"
+              )
+              .setAttribute(
+                "aria-hidden",
+                "false"
+              );
+
+
+            document
+              .getElementById(
+                "clockLabel"
+              )
+              .textContent =
+              "FIG IS ON BREAK";
+
+
+            discover(
+              "lunch"
+            );
+
+          }
+
+
+          if (
+            type ===
+            "smiski"
+          ) {
+
+            smiskiDeskClicks++;
+
+
+            button.style.left =
+              `${5 + Math.random() * 76}%`;
+
+
+            button.style.top =
+              `${8 + Math.random() * 68}%`;
+
+
+            document
+              .getElementById(
+                "figChat"
+              )
+              .textContent =
+
+              smiskiDeskClicks <
+              3
+
+                ? "FIG: why does that thing keep moving."
+
+                : "FIG: okay. i'm not discussing the green creature.";
+
+
+            if (
+              smiskiDeskClicks >=
+              3
+            ) {
+
+              showToast(
+                "SMISKI IS SENTIENT. probably."
+              );
+
+
+              discover(
+                "smiski-desk"
+              );
+
+            }
+
+          }
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   LUNCH BREAK
+========================================================= */
+
+document
+  .getElementById(
+    "endBreak"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+
+      document
+        .getElementById(
+          "breakBanner"
+        )
+        .classList
+        .remove(
+          "open"
+        );
+
+
+      document
+        .getElementById(
+          "breakBanner"
+        )
+        .setAttribute(
+          "aria-hidden",
+          "true"
+        );
+
+
+      document
+        .getElementById(
+          "clockLabel"
+        )
+        .textContent =
+        "FIG IS WORKING";
+
+
+      document
+        .getElementById(
+          "figChat"
+        )
+        .textContent =
+        "FIG: lunch was too short. hostile workplace.";
+
+    }
+  );
+
+
+/* =========================================================
+   DRAGGABLE STICKER
+========================================================= */
+
+const sticker =
+  document.getElementById(
+    "dragSticker"
+  );
+
+
+const deskScene =
+  document.getElementById(
+    "deskScene"
+  );
+
+
+let stickerDrag =
+  null;
+
+
+sticker.addEventListener(
+  "pointerdown",
+  event => {
+
+
+    if (
+      event.pointerType ===
+      "mouse"
+
+      &&
+
+      event.button !==
+      0
+    ) {
+
+      return;
+
+    }
+
+
+    const rect =
+      sticker
+        .getBoundingClientRect();
+
+
+    stickerDrag = {
+
+      id:
+        event.pointerId,
+
+      dx:
+        event.clientX -
+        rect.left,
+
+      dy:
+        event.clientY -
+        rect.top
+
+    };
+
+
+    sticker
+      .setPointerCapture?.(
+        event.pointerId
+      );
+
+  }
+);
+
+
+sticker.addEventListener(
+  "pointermove",
+  event => {
+
+
+    if (
+      !stickerDrag
+
+      ||
+
+      stickerDrag.id !==
+      event.pointerId
+    ) {
+
+      return;
+
+    }
+
+
+    const rect =
+      deskScene
+        .getBoundingClientRect();
+
+
+    let x =
+      event.clientX -
+      rect.left -
+      stickerDrag.dx;
+
+
+    let y =
+      event.clientY -
+      rect.top -
+      stickerDrag.dy;
+
+
+    x =
+      Math.max(
+
+        0,
+
+        Math.min(
+
+          rect.width -
+          sticker.offsetWidth,
+
+          x
+
+        )
+
+      );
+
+
+    y =
+      Math.max(
+
+        55,
+
+        Math.min(
+
+          rect.height -
+          sticker.offsetHeight,
+
+          y
+
+        )
+
+      );
+
+
+    sticker.style.left =
+      `${x}px`;
+
+
+    sticker.style.top =
+      `${y}px`;
+
+
+    event.preventDefault();
+
+  }
+);
+
+
+sticker.addEventListener(
+  "pointerup",
+  event => {
+
+
+    if (
+      stickerDrag
+
+      &&
+
+      stickerDrag.id ===
+      event.pointerId
+    ) {
+
+      stickerDrag =
+        null;
+
+
+      discover(
+        "sticker"
+      );
+
+
+      document
+        .getElementById(
+          "figChat"
+        )
+        .textContent =
+        "FIG: you moved the sticker. life-changing.";
+
+    }
+
+  }
+);
+
+
+sticker.addEventListener(
+  "keydown",
+  event => {
+
+
+    if (
+      [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown"
+      ]
+      .includes(
+        event.key
+      )
+    ) {
+
+
+      event.preventDefault();
+
+
+      const step =
+        10;
+
+
+      const left =
+        parseFloat(
+          getComputedStyle(
+            sticker
+          ).left
+        ) ||
+        0;
+
+
+      const top =
+        parseFloat(
+          getComputedStyle(
+            sticker
+          ).top
+        ) ||
+        0;
+
+
+      sticker.style.left =
+        `${left + (
+          event.key ===
+          "ArrowRight"
+
+            ? step
+
+            : event.key ===
+              "ArrowLeft"
+
+              ? -step
+
+              : 0
+        )}px`;
+
+
+      sticker.style.top =
+        `${top + (
+          event.key ===
+          "ArrowDown"
+
+            ? step
+
+            : event.key ===
+              "ArrowUp"
+
+              ? -step
+
+              : 0
+        )}px`;
+
+
+      discover(
+        "sticker"
+      );
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   WORK PLAYLIST
+========================================================= */
+
+const songText = {
+
+
+  deadline:
+    "NOW PLAYING: DEADLINE PANIC MIX // BPM: legally concerning",
+
+
+  focus:
+    "NOW PLAYING: DO NOT SPEAK TO ME // focus mode engaged",
+
+
+  victory:
+    "NOW PLAYING: CLIENT APPROVED IT FIRST TRY // rare historical recording",
+
+
+  night:
+    "NOW PLAYING: 2:14 AM / STILL EDITING // tomorrow's problem"
+
+};
+
+
+document
+  .querySelectorAll(
+    ".song"
+  )
+  .forEach(
+    button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+
+          document
+            .querySelectorAll(
+              ".song"
+            )
+            .forEach(
+              item => {
+
+                item.classList.toggle(
+
+                  "active",
+
+                  item ===
+                  button
+
+                );
+
+              }
+            );
+
+
+          document
+            .getElementById(
+              "nowPlaying"
+            )
+            .textContent =
+            songText[
+              button.dataset.song
+            ];
+
+
+          document
+            .getElementById(
+              "figChat"
+            )
+            .textContent =
+            "FIG: headphones on means don't talk.";
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   PROJECTS
+========================================================= */
+
+let currentProject =
+  "ninth";
+
+
+function loadProject(
+  key
+) {
+
+
+  currentProject =
+    key;
+
+
+  const project =
+    projectData[
+      key
+    ];
+
+
+  document
+    .getElementById(
+      "projectTitle"
+    )
+    .textContent =
+    project.title;
+
+
+  document
+    .getElementById(
+      "projectType"
+    )
+    .textContent =
+    project.type;
+
+
+  document
+    .getElementById(
+      "projectDesc"
+    )
+    .textContent =
+    project.desc;
+
+
+  document
+    .getElementById(
+      "projectTags"
+    )
+    .innerHTML =
+    project.tags
+      .map(
+        tag =>
+          `<span class="tag">${tag}</span>`
+      )
+      .join("");
+
+
+  document
+    .getElementById(
+      "projectIdea"
+    )
+    .textContent =
+    project.idea;
+
+
+  document
+    .getElementById(
+      "projectHard"
+    )
+    .textContent =
+    project.hard;
+
+
+  document
+    .getElementById(
+      "projectFavorite"
+    )
+    .textContent =
+    project.favorite;
+
+
+  document
+    .getElementById(
+      "projectProof"
+    )
+    .textContent =
+    project.proof;
+
+
+  document
+    .getElementById(
+      "projectOpen"
+    )
+    .href =
+    project.url;
+
+
+  document
+    .querySelectorAll(
+      ".project-pick"
+    )
+    .forEach(
+      button => {
+
+        button.setAttribute(
+
+          "aria-pressed",
+
+          String(
+            button.dataset.project ===
+            key
+          )
+
+        );
+
+      }
+    );
+
+
+  if (
+    document
+      .getElementById(
+        "previewBox"
+      )
+      .classList
+      .contains(
+        "open"
+      )
+  ) {
+
+    document
+      .getElementById(
+        "previewFrame"
+      )
+      .src =
+      project.url;
+
+  }
+
+}
+
+
+document
+  .querySelectorAll(
+    ".project-pick"
+  )
+  .forEach(
+    button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          loadProject(
+            button.dataset.project
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+loadProject(
+  "ninth"
+);
+
+
+/* =========================================================
+   PROJECT PREVIEW
+========================================================= */
+
+document
+  .getElementById(
+    "previewToggle"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+
+      const box =
+        document
+          .getElementById(
+            "previewBox"
+          );
+
+
+      const open =
+        box
+          .classList
+          .toggle(
+            "open"
+          );
+
+
+      document
+        .getElementById(
+          "previewToggle"
+        )
+        .textContent =
+
+        open
+
+          ? "HIDE LIVE PREVIEW"
+
+          : "SHOW LIVE PREVIEW";
+
+
+      document
+        .getElementById(
+          "previewFrame"
+        )
+        .src =
+
+        open
+
+          ? projectData[
+              currentProject
+            ].url
+
+          : "";
+
+
+      if (
+        open
+      ) {
+
+        discover(
+          "preview"
+        );
+
+      }
+
+    }
+  );
+
+
+/* =========================================================
+   CAREER
+========================================================= */
+
+function loadJob(
+  key
+) {
+
+
+  const job =
+    jobData[
+      key
+    ];
+
+
+  document
+    .getElementById(
+      "careerImage"
+    )
+    .src =
+    job.image;
+
+
+  document
+    .getElementById(
+      "careerImage"
+    )
+    .alt =
+    job.alt;
+
+
+  document
+    .getElementById(
+      "careerName"
+    )
+    .textContent =
+    job.title;
+
+
+  document
+    .getElementById(
+      "careerRole"
+    )
+    .textContent =
+    job.role;
+
+
+  document
+    .getElementById(
+      "careerDesc"
+    )
+    .textContent =
+    job.description;
+
+
+  document
+    .getElementById(
+      "careerTags"
+    )
+    .innerHTML =
+    job.tags
+      .map(
+        tag =>
+          `<span class="tag">${tag}</span>`
+      )
+      .join("");
+
+
+  document
+    .getElementById(
+      "careerNote"
+    )
+    .textContent =
+    job.note;
+
+
+  document
+    .querySelectorAll(
+      ".job-pick"
+    )
+    .forEach(
+      button => {
+
+        button.setAttribute(
+
+          "aria-pressed",
+
+          String(
+            button.dataset.job ===
+            key
+          )
+
+        );
+
+      }
+    );
+
+}
+
+
+document
+  .querySelectorAll(
+    ".job-pick"
+  )
+  .forEach(
+    button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          loadJob(
+            button.dataset.job
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+loadJob(
+  "little"
+);
+
+
+/* =========================================================
+   BUSINESS STATUS
+========================================================= */
+
+const businessMessages = [
+
+  "BUSINESS STATUS: booked, paid, and pretending invoices are fun.",
+
+  "CURRENT RATE: ask professionally. Fig can smell ‘quick favor’ from here.",
+
+  "PAYMENT TERMS: money first. vibes second.",
+
+  "FREELANCE STATUS: available for projects with budgets and common sense."
+
+];
+
+
+let businessIndex =
+  0;
+
+
+document
+  .getElementById(
+    "businessButton"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+
+      showToast(
+        businessMessages[
+          businessIndex
+        ]
+      );
+
+
+      businessIndex =
+        (
+          businessIndex +
+          1
+        )
+        %
+        businessMessages.length;
+
+    }
+  );
+
+
+/* =========================================================
+   NOTEBOOK
+========================================================= */
+
+function loadNotebook(
+  key
+) {
+
+
+  const note =
+    notebookData[
+      key
+    ];
+
+
+  document
+    .getElementById(
+      "notebookPage"
+    )
+    .innerHTML =
+    `<h3>${note.title}</h3>${note.body}`;
+
+
+  document
+    .querySelectorAll(
+      ".notebook-tab"
+    )
+    .forEach(
+      button => {
+
+        button.setAttribute(
+
+          "aria-pressed",
+
+          String(
+            button.dataset.note ===
+            key
+          )
+
+        );
+
+      }
+    );
+
+}
+
+
+document
+  .querySelectorAll(
+    ".notebook-tab"
+  )
+  .forEach(
+    button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          loadNotebook(
+            button.dataset.note
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+loadNotebook(
+  "ninth"
+);
+
+
+/* =========================================================
+   SKILL COMBO
+========================================================= */
+
+const chosenSkills = [];
+
+
+function updateCombo() {
+
+
+  const box =
+    document
+      .getElementById(
+        "comboBox"
+      );
+
+
+  if (
+    !chosenSkills.length
+  ) {
+
+    box.textContent =
+      "SELECT SOME SKILLS. FIG IS WATCHING.";
+
+    return;
+
+  }
+
+
+  const key =
+    chosenSkills.join(
+      "+"
+    );
+
+
+  const special = {
+
+
+    "UI+UX":
+      "UI + UX: capable of making something pretty AND understandable. rare.",
+
+
+    "UI+CODE":
+      "UI + CODE: Fig designed it and then refused to wait for a developer.",
+
+
+    "CODE+CHAOS":
+      "CODE + CHAOS: production should be afraid.",
+
+
+    "BRAND+TYPE":
+      "BRAND + TYPE: somebody is about to make the logo smaller on purpose.",
+
+
+    "PHOTO+ART":
+      "PHOTO + ART DIRECTION: everyone stand over there. no, two inches left.",
+
+
+    "UI+CODE+CHAOS":
+      "UI + CODE + CHAOS: congratulations. you built the Ninth Room."
+
+  };
+
+
+  box.textContent =
+
+    special[
+      key
+    ]
+
+    ||
+
+    `BUILD: ${chosenSkills.join(" + ")} // Fig says this combination is ${chosenSkills.includes("CHAOS") ? "dangerous but interesting" : "annoyingly useful"}.`;
+
+}
+
+
+document
+  .querySelectorAll(
+    ".skill-button"
+  )
+  .forEach(
+    button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+
+          const skill =
+            button.dataset.skill;
+
+
+          const index =
+            chosenSkills.indexOf(
+              skill
+            );
+
+
+          if (
+            index >=
+            0
+          ) {
+
+            chosenSkills.splice(
+              index,
+              1
+            );
+
+
+            button
+              .classList
+              .remove(
+                "active"
+              );
+
+          }
+
+
+          else if (
+            chosenSkills.length <
+            3
+          ) {
+
+            chosenSkills.push(
+              skill
+            );
+
+
+            button
+              .classList
+              .add(
+                "active"
+              );
+
+          }
+
+
+          else {
+
+            showToast(
+              "Three skills max. Fig refuses to be overqualified again."
+            );
+
+          }
+
+
+          updateCombo();
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   RANDOM BRIEF MACHINE
+========================================================= */
+
+const briefClients = [
+
+  "a haunted coffee shop",
+
+  "a luxury tuna brand",
+
+  "an underground rabbit magazine",
+
+  "a dramatic cat fashion label",
+
+  "a tiny alien daycare",
+
+  "a cursed thrift store",
+
+  "a punk florist run by mice"
+
+];
+
+
+const briefNeeds = [
+
+  "needs a website that feels expensive but slightly threatening",
+
+  "needs an identity that looks handmade and futuristic at the same time",
+
+  "needs a campaign that looks like 2007 internet met high fashion",
+
+  "needs a landing page that behaves like a game",
+
+  "needs a redesign because the owner hates beige",
+
+  "needs a portfolio that does not look like LinkedIn"
+
+];
+
+
+const briefRules = [
+
+  "No gradients.",
+
+  "Use one ridiculous interaction.",
+
+  "Must work on mobile.",
+
+  "Include one thing the client did not ask for.",
+
+  "Make the typography huge.",
+
+  "Fig refuses to use corporate blue."
+
+];
+
+
+let currentBrief =
+  "";
+
+
+const pick =
+  array =>
+    array[
+      Math.floor(
+        Math.random() *
+        array.length
+      )
+    ];
+
+
+document
+  .getElementById(
+    "briefButton"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+
+      currentBrief =
+        `CLIENT: ${pick(briefClients)}. PROBLEM: ${pick(briefNeeds)}. RULE: ${pick(briefRules)}`;
+
+
+      document
+        .getElementById(
+          "briefTitle"
+        )
+        .textContent =
+        "NEW CLIENT DROPPED.";
+
+
+      document
+        .getElementById(
+          "briefText"
+        )
+        .textContent =
+        currentBrief;
+
+
+      discover(
+        "brief"
+      );
+
+    }
+  );
+
+
+document
+  .getElementById(
+    "briefJudge"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+
+      showToast(
+
+        currentBrief
+
+          ? pick([
+              "FIG: workable. needs louder type.",
+              "FIG: delete the beige and call me.",
+              "FIG: this client is going to ask for 14 revisions.",
+              "FIG: disgusting. i love it."
+            ])
+
+          : "Generate a brief first, genius."
+
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   SMISKI HUNT
+========================================================= */
+
+let smiskiFinds =
+  0;
+
+
+document
+  .getElementById(
+    "smiskiRun"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+
+      smiskiFinds++;
+
+
+      document
+        .getElementById(
+          "smiskiCount"
+        )
+        .textContent =
+        `FOUND ${Math.min(smiskiFinds,3)} / 3`;
+
+
+      const smiski =
+        document
+          .getElementById(
+            "smiskiRun"
+          );
+
+
+      smiski.style.left =
+        `${5 + Math.random() * 78}%`;
+
+
+      smiski.style.top =
+        `${10 + Math.random() * 68}%`;
+
+
+      if (
+        smiskiFinds ===
+        3
+      ) {
+
+        showToast(
+          "SMISKI HUNT COMPLETE. it knows too much."
+        );
+
+
+        discover(
+          "smiski-play"
+        );
+
+      }
+
+
+      else {
+
+        showToast(
+          "Smiski moved. obviously."
+        );
+
+      }
+
+    }
+  );
+
+
+/* =========================================================
+   LUNCH BUTTON
+========================================================= */
+
+document
+  .getElementById(
+    "lunchButton"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+      document
+        .getElementById(
+          "objFood"
+        )
+        .click();
+
+    }
+  );
+
+
+/* =========================================================
+   SECRET FILES
+========================================================= */
+
+const secretFileDialog =
+  document.getElementById(
+    "secretFileDialog"
+  );
+
+
+function openSecretFile(
+  key
+) {
+
+
+  const file =
+    secretFiles[
+      key
+    ];
+
+
+  document
+    .getElementById(
+      "secretFileTitle"
+    )
+    .textContent =
+    file.title;
+
+
+  document
+    .getElementById(
+      "secretFileContent"
+    )
+    .innerHTML =
+    file.html;
+
+
+  secretFileDialog.showModal();
+
+}
+
+
+document
+  .querySelectorAll(
+    "[data-secret-file]"
+  )
+  .forEach(
+    button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          openSecretFile(
+            button.dataset.secretFile
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   TERMINAL
+========================================================= */
+
+const terminalScreen =
+  document.getElementById(
+    "terminalScreen"
+  );
+
+
+const terminalInput =
+  document.getElementById(
+    "terminalInput"
+  );
+
+
+function termPrint(
+  text,
+  className = ""
+) {
+
+
+  const paragraph =
+    document.createElement(
+      "p"
+    );
+
+
+  paragraph.className =
+    `term ${className}`
+      .trim();
+
+
+  paragraph.textContent =
+    text;
+
+
+  terminalScreen.appendChild(
+    paragraph
+  );
+
+
+  terminalScreen.scrollTop =
+    terminalScreen.scrollHeight;
+
+}
+
+
+function runCommand(
+  raw
+) {
+
+
+  const command =
+    raw
+      .trim()
+      .toLowerCase();
+
+
+  termPrint(
+
+    `fig@ninthroom:~$ ${raw}`,
+
+    "dim"
+
+  );
+
+
+  if (
+    !command
+  ) {
+
+    return;
+
+  }
+
+
+  if (
+    command ===
+    "help"
+  ) {
+
+    termPrint(
+
+      "commands: help, about, work, jobs, process, coffee, brief, money, clear",
+
+      "gold"
+
+    );
+
+    return;
+
+  }
+
+
+  if (
+    command ===
+    "about"
+  ) {
+
+    termPrint(
+
+      "Fig: designer / coder / art-direction enthusiast / professional problem."
+
+    );
+
+    return;
+
+  }
+
+
+  if (
+    command ===
+    "work"
+  ) {
+
+    openView(
+      "work"
+    );
+
+
+    termPrint(
+      "project archive opened."
+    );
+
+
+    return;
+
+  }
+
+
+  if (
+    command ===
+    "jobs"
+  ) {
+
+    openView(
+      "career"
+    );
+
+
+    termPrint(
+      "career file opened."
+    );
+
+
+    return;
+
+  }
+
+
+  if (
+    command ===
+    "process"
+  ) {
+
+    openView(
+      "process"
+    );
+
+
+    termPrint(
+      "notebook drawer opened."
+    );
+
+
+    return;
+
+  }
+
+
+  if (
+    command ===
+    "coffee"
+  ) {
+
+    setCaffeine(
+      caffeine +
+      1
+    );
+
+
+    termPrint(
+
+      "caffeine administered.",
+
+      "gold"
+
+    );
+
+
+    return;
+
+  }
+
+
+  if (
+    command ===
+    "brief"
+  ) {
+
+    openView(
+      "play"
+    );
+
+
+    document
+      .getElementById(
+        "briefButton"
+      )
+      .click();
+
+
+    termPrint(
+
+      "new questionable client generated.",
+
+      "gold"
+
+    );
+
+
+    return;
+
+  }
+
+
+  if (
+    command ===
+    "money"
+  ) {
+
+    termPrint(
+
+      "money talks. Fig listens.",
+
+      "gold"
+
+    );
+
+
+    return;
+
+  }
+
+
+  if (
+    command ===
+    "clear"
+  ) {
+
+    terminalScreen.innerHTML =
+      "";
+
+    return;
+
+  }
+
+
+  termPrint(
+
+    `command not found: ${command}. Fig is judging you.`,
+
+    "error"
+
+  );
+
+}
+
+
+terminalInput.addEventListener(
+  "keydown",
+  event => {
+
+
+    if (
+      event.key !==
+      "Enter"
+    ) {
+
+      return;
+
+    }
+
+
+    const value =
+      terminalInput.value;
+
+
+    terminalInput.value =
+      "";
+
+
+    runCommand(
+      value
+    );
+
+  }
+);
+
+
+/* =========================================================
+   DIALOG CLOSE
+========================================================= */
+
+const resumeDialog =
+  document.getElementById(
+    "resumeDialog"
+  );
+
+
+document
+  .getElementById(
+    "resumeOpen"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+      resumeDialog.showModal();
+
+    }
+  );
+
+
+[
+  resumeDialog,
+  workKitDialog,
+  journalDialog,
+  secretFileDialog
+]
+.forEach(
+  dialog => {
+
+    dialog.addEventListener(
+      "click",
+      event => {
+
+
+        const rect =
+          dialog
+            .getBoundingClientRect();
+
+
+        if (
+
+          event.clientX <
+          rect.left
+
+          ||
+
+          event.clientX >
+          rect.right
+
+          ||
+
+          event.clientY <
+          rect.top
+
+          ||
+
+          event.clientY >
+          rect.bottom
+
+        ) {
+
+          dialog.close();
+
+        }
+
+      }
+    );
+
+  }
+);
+
+
+document
+  .querySelectorAll(
+    "[data-close-dialog]"
+  )
+  .forEach(
+    button => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          document
+            .getElementById(
+              button.dataset.closeDialog
+            )
+            .close();
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   CONTACT
+========================================================= */
+
+document
+  .getElementById(
+    "contactButton"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+      showToast(
+
+        "Dear Fig is the next page. That's where the real form lives."
+
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   KIWI NAV
+========================================================= */
+
+const kiwiButton =
+  document.getElementById(
+    "kiwiButton"
+  );
+
+
+const kiwiMenu =
+  document.getElementById(
+    "kiwiMenu"
+  );
+
+
+kiwiButton.addEventListener(
+  "click",
+  event => {
+
+
+    event.stopPropagation();
+
+
+    const open =
+      kiwiMenu
+        .classList
+        .toggle(
+          "open"
+        );
+
+
+    kiwiButton.setAttribute(
+
+      "aria-expanded",
+
+      String(
+        open
+      )
+
+    );
+
+  }
+);
+
+
+document.addEventListener(
+  "click",
+  event => {
+
+
+    if (
+
+      !kiwiMenu.contains(
+        event.target
+      )
+
+      &&
+
+      !kiwiButton.contains(
+        event.target
+      )
+
+    ) {
+
+      kiwiMenu
+        .classList
+        .remove(
+          "open"
+        );
+
+
+      kiwiButton.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   KEYBOARD SHORTCUTS
+========================================================= */
+
+const viewKeys = {
+
+  "1":
+    "home",
+
+  "2":
+    "work",
+
+  "3":
+    "career",
+
+  "4":
+    "process",
+
+  "5":
+    "play",
+
+  "6":
+    "contact"
+
+};
+
+
+document.addEventListener(
+  "keydown",
+  event => {
+
+
+    if (
+      [
+        "INPUT",
+        "TEXTAREA"
+      ]
+      .includes(
+        document
+          .activeElement
+          ?.tagName
+      )
+    ) {
+
+      return;
+
+    }
+
+
+    if (
+      viewKeys[
+        event.key
+      ]
+    ) {
+
+      openView(
+        viewKeys[
+          event.key
+        ]
+      );
+
+    }
+
+
+    if (
+      event.key
+        .toLowerCase() ===
+      "r"
+    ) {
+
+      resumeDialog.showModal();
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   SECRET RÉSUMÉ SHORTCUT
+========================================================= */
+
+document
+  .querySelector(
+    ".studio-brand"
+  )
+  .addEventListener(
+    "dblclick",
+    () => {
+
+      resumeDialog.showModal();
+
+    }
+  );
+
+</script>
+
+</body>
+
+</html>

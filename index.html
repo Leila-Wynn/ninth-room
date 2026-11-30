@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Ninth Room</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -65,11 +64,17 @@ img {
   z-index: 2;
 }
 
-/* SECTION 1 — THE NINTH ROOM */
+/* =========================================================
+   SECTION 1 — THE NINTH ROOM
+========================================================= */
 
-#home { background: var(--pink); }
+#home {
+  background: var(--pink);
+}
 
-#home .title { color: var(--yellow); }
+#home .title {
+  color: var(--yellow);
+}
 
 .home-first {
   left: 24px;
@@ -108,7 +113,9 @@ img {
   display: none;
 }
 
-/* BASKETS */
+/* =========================================================
+   BASKETS
+========================================================= */
 
 .basket {
   position: absolute;
@@ -141,14 +148,18 @@ img {
   transform-origin: center;
 }
 
-.obj:active { cursor: grabbing; }
+.obj:active {
+  cursor: grabbing;
+}
 
 .obj:focus-visible {
   outline: 3px dashed #111;
   outline-offset: 2px;
 }
 
-/* PINK BASKET */
+/* =========================================================
+   PINK BASKET
+========================================================= */
 
 .home-basket {
   left: 1292px;
@@ -279,7 +290,9 @@ img {
   z-index: 18;
 }
 
-/* APPLE MENU */
+/* =========================================================
+   KIWI / APPLE MENU
+========================================================= */
 
 .apple {
   position: absolute;
@@ -316,9 +329,13 @@ img {
   color: var(--red);
 }
 
-/* SECTION 2 — FIG'S WORLD */
+/* =========================================================
+   SECTION 2 — FIG'S WORLD
+========================================================= */
 
-#world { background: var(--blue); }
+#world {
+  background: var(--blue);
+}
 
 #world .title {
   color: var(--red);
@@ -344,11 +361,22 @@ img {
   pointer-events: none;
   background: var(--yellow);
   clip-path: polygon(
-    50% 0%, 57% 33%, 82% 4%, 70% 43%,
-    100% 28%, 75% 53%, 100% 73%,
-    67% 65%, 75% 100%, 50% 72%,
-    24% 100%, 32% 65%, 0% 76%,
-    25% 51%, 0% 26%, 36% 40%
+    50% 0%,
+    57% 33%,
+    82% 4%,
+    70% 43%,
+    100% 28%,
+    75% 53%,
+    100% 73%,
+    67% 65%,
+    75% 100%,
+    50% 72%,
+    24% 100%,
+    32% 65%,
+    0% 76%,
+    25% 51%,
+    0% 26%,
+    36% 40%
   );
 }
 
@@ -379,7 +407,9 @@ img {
   pointer-events: none;
 }
 
-/* NOTE */
+/* =========================================================
+   NOTE
+========================================================= */
 
 .note {
   position: absolute;
@@ -437,9 +467,13 @@ img {
   z-index: 8;
 }
 
-/* SECTION 3 — LOST & FOUND */
+/* =========================================================
+   SECTION 3 — LOST & FOUND
+========================================================= */
 
-#lost { background: var(--yellow); }
+#lost {
+  background: var(--yellow);
+}
 
 #lost .title {
   color: #111;
@@ -587,7 +621,9 @@ img {
   z-index: 18;
 }
 
-/* LOST & FOUND INFORMATION */
+/* =========================================================
+   LOST & FOUND INFORMATION
+========================================================= */
 
 .hint {
   position: absolute;
@@ -623,7 +659,9 @@ img {
   font-weight: 700;
 }
 
-.discovery strong { color: var(--red); }
+.discovery strong {
+  color: var(--red);
+}
 
 .close {
   position: absolute;
@@ -635,21 +673,31 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<!-- SECTION ONE — HOMEPAGE -->
+<!-- =========================================================
+     SECTION ONE — HOMEPAGE
+========================================================= -->
 
 <section class="scene" id="home">
+
 <div class="art" id="home-art">
 
-  <h1 class="title home-first">THE NINTH</h1>
+  <h1 class="title home-first">
+    THE NINTH
+  </h1>
 
-  <div class="title home-second" aria-hidden="true">
+  <div
+    class="title home-second"
+    aria-hidden="true"
+  >
     ROOM
   </div>
 
@@ -660,7 +708,12 @@ img {
     alt="Fig the white cat"
   >
 
-  <div class="speech" id="speech" aria-live="polite"></div>
+  <div
+    class="speech"
+    id="speech"
+    aria-live="polite"
+  ></div>
+
 
   <div class="basket home-basket">
 
@@ -671,21 +724,111 @@ img {
     >
 
     <div class="inside">
-      <img class="obj cap" src="images/cap.png" data-name="cap" alt="Cap" tabindex="0">
-      <img class="obj time" src="images/time.png" data-name="time" alt="Clock" tabindex="0">
-      <img class="obj phone" src="images/phone.png" data-name="phone" alt="Telephone" tabindex="0">
-      <img class="obj drink" src="images/drink.png" data-name="drink" alt="Coffee" tabindex="0">
-      <img class="obj fish" src="images/fish.png" data-name="fish" alt="Sardines" tabindex="0">
-      <img class="obj flower" src="images/deaf-flower.png" data-name="flower" alt="Flower" tabindex="0">
-      <img class="obj hirono" src="images/hirono.png" data-name="hirono" alt="Photographer" tabindex="0">
-      <img class="obj books" src="images/books.png" data-name="books" alt="Books" tabindex="0">
-      <img class="obj unlucky" src="images/unlucky.png" data-name="unlucky" alt="Fortune cookie" tabindex="0">
-      <img class="obj cash" src="images/cash.png" data-name="cash" alt="Cash" tabindex="0">
-      <img class="obj soda" src="images/soda.png" data-name="soda" alt="Soda" tabindex="0">
-      <img class="obj paint" src="images/paint.png" data-name="paint" alt="Paint" tabindex="0">
+
+      <img
+        class="obj cap"
+        src="images/cap.png"
+        data-name="cap"
+        alt="Cap"
+        tabindex="0"
+      >
+
+      <img
+        class="obj time"
+        src="images/time.png"
+        data-name="time"
+        alt="Clock"
+        tabindex="0"
+      >
+
+      <img
+        class="obj phone"
+        src="images/phone.png"
+        data-name="phone"
+        alt="Telephone"
+        tabindex="0"
+      >
+
+      <img
+        class="obj drink"
+        src="images/drink.png"
+        data-name="drink"
+        alt="Coffee"
+        tabindex="0"
+      >
+
+      <img
+        class="obj fish"
+        src="images/fish.png"
+        data-name="fish"
+        alt="Sardines"
+        tabindex="0"
+      >
+
+      <img
+        class="obj flower"
+        src="images/deaf-flower.png"
+        data-name="flower"
+        alt="Flower"
+        tabindex="0"
+      >
+
+      <img
+        class="obj hirono"
+        src="images/hirono.png"
+        data-name="hirono"
+        alt="Photographer"
+        tabindex="0"
+      >
+
+      <img
+        class="obj books"
+        src="images/books.png"
+        data-name="books"
+        alt="Books"
+        tabindex="0"
+      >
+
+      <img
+        class="obj unlucky"
+        src="images/unlucky.png"
+        data-name="unlucky"
+        alt="Fortune cookie"
+        tabindex="0"
+      >
+
+      <img
+        class="obj cash"
+        src="images/cash.png"
+        data-name="cash"
+        alt="Cash"
+        tabindex="0"
+      >
+
+      <img
+        class="obj soda"
+        src="images/soda.png"
+        data-name="soda"
+        alt="Soda"
+        tabindex="0"
+      >
+
+      <img
+        class="obj paint"
+        src="images/paint.png"
+        data-name="paint"
+        alt="Paint"
+        tabindex="0"
+      >
+
     </div>
 
   </div>
+
+
+  <!-- =====================================================
+       KIWI NAV BUTTON
+  ====================================================== -->
 
   <img
     class="apple"
@@ -698,32 +841,76 @@ img {
     aria-controls="apple-menu"
   >
 
-  <!-- UPDATED: MEMORY BOX REPLACES FIG'S JOURNAL -->
 
-  <nav class="apple-menu" id="apple-menu" aria-label="Main navigation">
-    <a href="#home">The Ninth Room</a>
-    <a href="#world">Fig's World</a>
-    <a href="#lost">Lost &amp; Found</a>
-    <a href="memory-box.html">Memory Box</a>
-    <a href="photobooth.html">Photobooth</a>
+  <!-- =====================================================
+       FIXED NAVIGATION MENU
+  ====================================================== -->
+
+  <nav
+    class="apple-menu"
+    id="apple-menu"
+    aria-label="Ninth Room navigation"
+  >
+
+    <a href="index.html">
+      ★ THE NINTH ROOM
+    </a>
+
+    <a href="memory-box.html">
+      ★ MEMORY BOX
+    </a>
+
+    <a href="memory-box.html#pixel-panic">
+      ★ FIG'S PIXEL PANIC
+    </a>
+
+    <a href="photobooth.html">
+      ★ PHOTOBOOTH
+    </a>
+
+    <a href="fig-blog.html">
+      ★ FIG'S BLOG
+    </a>
+
+    <a href="fig-portfolio.html">
+      ★ FIG'S PORTFOLIO
+    </a>
+
+    <a href="dear-fig.html">★ DEAR FIG ♡</a>
+
   </nav>
 
 </div>
+
 </section>
 
-<!-- SECTION TWO — FIG'S WORLD -->
+
+<!-- =========================================================
+     SECTION TWO — FIG'S WORLD
+========================================================= -->
 
 <section class="scene" id="world">
+
 <div class="art" id="world-art">
 
   <div class="burst burst-one"></div>
+
   <div class="burst burst-two"></div>
 
-  <h2 class="title world-first">FIG'S</h2>
 
-  <div class="title world-second" id="world-word" aria-label="WORLD">
+  <h2 class="title world-first">
+    FIG'S
+  </h2>
+
+
+  <div
+    class="title world-second"
+    id="world-word"
+    aria-label="WORLD"
+  >
     WORLD
   </div>
+
 
   <div class="note">
 
@@ -733,31 +920,75 @@ img {
       alt="Vintage paper note"
     >
 
-    <div class="note-writing" id="paper-text" tabindex="0">
 
-      <p>There's nothing like your own place, right?</p>
+    <div
+      class="note-writing"
+      id="paper-text"
+      tabindex="0"
+    >
 
-      <p>We all have that place where we have a sense of belonging. A place where we can let our guard down and be ourselves and not worry about what anyone else has to say. It could be your bedroom, it could be a small corner of your mind, or a place in your imagination.</p>
+      <p>
+        There's nothing like your own place, right?
+      </p>
 
-      <p>For Fig, that spot's the Ninth Room.</p>
+      <p>
+        We all have that place where we have a sense of belonging.
+        A place where we can let our guard down and be ourselves
+        and not worry about what anyone else has to say.
+        It could be your bedroom, it could be a small corner of your mind,
+        or a place in your imagination.
+      </p>
 
-      <p>The Ninth Room's as Fig's as this space can be, and Fig's just no ordinary cat. It is filled with his things, bits and pieces, memories of him, and whatever he think is right in the Ninth Room.</p>
+      <p>
+        For Fig, that spot's the Ninth Room.
+      </p>
 
-      <p>Isn't it a little too tidy and factlessness? It's not really, and not every detail has an explanation. But this is the charm of your place, isn't it? It doesn't have to be clear to anyone else.</p>
+      <p>
+        The Ninth Room's as Fig's as this space can be,
+        and Fig's just no ordinary cat.
+        It is filled with his things,
+        bits and pieces,
+        memories of him,
+        and whatever he think is right in the Ninth Room.
+      </p>
 
-      <p>In Fig's Room He doesn't have to put on a show for anyone. Be anyone he wants. Curious Stubborn, Dramatic, Rude or just plain Fig.</p>
+      <p>
+        Isn't it a little too tidy and factlessness?
+        It's not really,
+        and not every detail has an explanation.
+        But this is the charm of your place, isn't it?
+        It doesn't have to be clear to anyone else.
+      </p>
 
-      <p>People can immerse themselves in his world, discover oddities, and get to know the strange feline who lives there.</p>
+      <p>
+        In Fig's Room He doesn't have to put on a show for anyone.
+        Be anyone he wants.
+        Curious Stubborn, Dramatic, Rude or just plain Fig.
+      </p>
 
-      <p>But remember just one thing.</p>
+      <p>
+        People can immerse themselves in his world,
+        discover oddities,
+        and get to know the strange feline who lives there.
+      </p>
 
-      <p>You're a guest in Fig's world.</p>
+      <p>
+        But remember just one thing.
+      </p>
 
-      <p>And believe me, Fig's got nothing against throwing it in your face.</p>
+      <p>
+        You're a guest in Fig's world.
+      </p>
+
+      <p>
+        And believe me,
+        Fig's got nothing against throwing it in your face.
+      </p>
 
     </div>
 
   </div>
+
 
   <img
     class="world-fig"
@@ -766,21 +997,37 @@ img {
     alt="Fig standing in his world"
   >
 
-  <button class="meet" id="meet" type="button">
+
+  <button
+    class="meet"
+    id="meet"
+    type="button"
+  >
     CLICK TO MEET FIG!
   </button>
 
 </div>
+
 </section>
 
-<!-- SECTION THREE — LOST & FOUND -->
+
+<!-- =========================================================
+     SECTION THREE — LOST & FOUND
+========================================================= -->
 
 <section class="scene" id="lost">
+
 <div class="art" id="lost-art">
 
-  <h2 class="title lost-first">LOST &amp;</h2>
+  <h2 class="title lost-first">
+    LOST &
+  </h2>
 
-  <div class="title lost-second">FOUND</div>
+
+  <div class="title lost-second">
+    FOUND
+  </div>
+
 
   <div class="basket lost-basket">
 
@@ -790,523 +1037,1445 @@ img {
       alt="Horizontal red basket"
     >
 
+
     <div class="inside">
-      <img class="obj phone" src="images/phone.png" data-name="phone" alt="Telephone" tabindex="0">
-      <img class="obj flower" src="images/deaf-flower.png" data-name="flower" alt="Flower" tabindex="0">
-      <img class="obj books" src="images/books.png" data-name="books" alt="Books" tabindex="0">
-      <img class="obj paint" src="images/paint.png" data-name="paint" alt="Paint" tabindex="0">
-      <img class="obj time" src="images/time.png" data-name="time" alt="Clock" tabindex="0">
-      <img class="obj drink" src="images/drink.png" data-name="drink" alt="Coffee" tabindex="0">
-      <img class="obj fish" src="images/fish.png" data-name="fish" alt="Sardines" tabindex="0">
-      <img class="obj hirono" src="images/hirono.png" data-name="hirono" alt="Photographer" tabindex="0">
-      <img class="obj cap" src="images/cap.png" data-name="cap" alt="Cap" tabindex="0">
-      <img class="obj soda" src="images/soda.png" data-name="soda" alt="Soda" tabindex="0">
-      <img class="obj unlucky" src="images/unlucky.png" data-name="unlucky" alt="Fortune cookie" tabindex="0">
-      <img class="obj cash" src="images/cash.png" data-name="cash" alt="Money" tabindex="0">
+
+      <img
+        class="obj phone"
+        src="images/phone.png"
+        data-name="phone"
+        alt="Telephone"
+        tabindex="0"
+      >
+
+      <img
+        class="obj flower"
+        src="images/deaf-flower.png"
+        data-name="flower"
+        alt="Flower"
+        tabindex="0"
+      >
+
+      <img
+        class="obj books"
+        src="images/books.png"
+        data-name="books"
+        alt="Books"
+        tabindex="0"
+      >
+
+      <img
+        class="obj paint"
+        src="images/paint.png"
+        data-name="paint"
+        alt="Paint"
+        tabindex="0"
+      >
+
+      <img
+        class="obj time"
+        src="images/time.png"
+        data-name="time"
+        alt="Clock"
+        tabindex="0"
+      >
+
+      <img
+        class="obj drink"
+        src="images/drink.png"
+        data-name="drink"
+        alt="Coffee"
+        tabindex="0"
+      >
+
+      <img
+        class="obj fish"
+        src="images/fish.png"
+        data-name="fish"
+        alt="Sardines"
+        tabindex="0"
+      >
+
+      <img
+        class="obj hirono"
+        src="images/hirono.png"
+        data-name="hirono"
+        alt="Photographer"
+        tabindex="0"
+      >
+
+      <img
+        class="obj cap"
+        src="images/cap.png"
+        data-name="cap"
+        alt="Cap"
+        tabindex="0"
+      >
+
+      <img
+        class="obj soda"
+        src="images/soda.png"
+        data-name="soda"
+        alt="Soda"
+        tabindex="0"
+      >
+
+      <img
+        class="obj unlucky"
+        src="images/unlucky.png"
+        data-name="unlucky"
+        alt="Fortune cookie"
+        tabindex="0"
+      >
+
+      <img
+        class="obj cash"
+        src="images/cash.png"
+        data-name="cash"
+        alt="Money"
+        tabindex="0"
+      >
+
     </div>
 
   </div>
 
-  <p class="hint" id="hint">
+
+  <p
+    class="hint"
+    id="hint"
+  >
     GO AHEAD. DIG THROUGH FIG'S STUFF.
   </p>
 
-  <aside class="discovery" id="discovery" aria-live="polite">
+
+  <aside
+    class="discovery"
+    id="discovery"
+    aria-live="polite"
+  >
 
     <button
       class="close"
       id="close"
       type="button"
       aria-label="Close description"
-    >×</button>
+    >
+      ×
+    </button>
+
 
     <h3 id="discovery-title"></h3>
 
+
     <p>
-      <strong>WHAT IT'S FOR:</strong>
+      <strong>
+        WHAT IT'S FOR:
+      </strong>
+
       <span id="discovery-purpose"></span>
     </p>
 
+
     <p>
-      <strong>FIG SAYS:</strong>
+      <strong>
+        FIG SAYS:
+      </strong>
+
       <span id="discovery-fig"></span>
     </p>
 
   </aside>
 
 </div>
+
 </section>
 
+
 <script>
+
 "use strict";
 
-/* ARTBOARD SCALING */
+
+/* =========================================================
+   ARTBOARD SCALING
+========================================================= */
 
 const ART_W = 1904;
+
 const ART_H = 1068;
 
+
 function scalePage() {
-  for (const scene of document.querySelectorAll(".scene")) {
-    const scale = scene.clientWidth / ART_W;
-    scene.style.height = (ART_H * scale) + "px";
-    scene.querySelector(".art").style.setProperty("--scale", scale);
+
+  for (
+    const scene
+    of document.querySelectorAll(".scene")
+  ) {
+
+    const scale =
+      scene.clientWidth / ART_W;
+
+
+    scene.style.height =
+      (ART_H * scale) + "px";
+
+
+    scene
+      .querySelector(".art")
+      .style
+      .setProperty(
+        "--scale",
+        scale
+      );
+
   }
+
 }
 
-window.addEventListener("resize", scalePage, { passive: true });
+
+window.addEventListener(
+  "resize",
+  scalePage,
+  {
+    passive: true
+  }
+);
+
+
 scalePage();
 
-/* KEEP THE D IN WORLD VISIBLE */
+
+/* =========================================================
+   KEEP THE D IN WORLD VISIBLE
+========================================================= */
 
 function fitWorld() {
-  const word = document.getElementById("world-word");
 
-  word.style.transform = "none";
+  const word =
+    document.getElementById(
+      "world-word"
+    );
 
-  const naturalWidth = word.offsetWidth;
-  const targetWidth = 1025;
-  const horizontalScale = Math.min(1, targetWidth / naturalWidth);
 
-  word.style.transform = "scaleX(" + horizontalScale + ")";
+  word.style.transform =
+    "none";
+
+
+  const naturalWidth =
+    word.offsetWidth;
+
+
+  const targetWidth =
+    1025;
+
+
+  const horizontalScale =
+    Math.min(
+      1,
+      targetWidth / naturalWidth
+    );
+
+
+  word.style.transform =
+    "scaleX(" +
+    horizontalScale +
+    ")";
+
 }
 
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(fitWorld);
+
+if (
+  document.fonts &&
+  document.fonts.ready
+) {
+
+  document
+    .fonts
+    .ready
+    .then(
+      fitWorld
+    );
+
 } else {
+
   fitWorld();
+
 }
 
-/* OBJECT INFORMATION */
+
+/* =========================================================
+   OBJECT INFORMATION
+========================================================= */
 
 const details = {
+
   cap: [
     "THE CAP",
     "Keeping the sun out of your eyes.",
     "It's called fashion. You should try it.",
     "annoyed"
   ],
+
   time: [
     "THE CLOCK",
     "Telling the time.",
     "It's always time for you to leave.",
     "angry"
   ],
+
   phone: [
     "THE TELEPHONE",
     "Making and receiving calls.",
     "Important business. No, you can't have the number.",
     "sass"
   ],
+
   flower: [
     "THE FLOWER",
     "Decoration and a little bit of nature.",
     "I was going to give it to someone. Then I changed my mind.",
     "sad"
   ],
+
   fish: [
     "THE SARDINES",
     "Food. Fish in a tin.",
     "Emergency supplies. Don't ask what the emergency is.",
     "mad"
   ],
+
   drink: [
     "THE COFFEE",
     "A drink for staying awake.",
     "Dealing with you is exhausting.",
     "annoyed"
   ],
+
   books: [
     "THE BOOKS",
     "Reading, writing, and keeping stories.",
     "Some of those are my journals. That's all you need to know.",
     "shocked"
   ],
+
   cash: [
     "THE MONEY",
     "Buying things.",
     "No, you cannot borrow any.",
     "smug"
   ],
+
   soda: [
     "THE SODA",
     "A fizzy drink.",
     "I was saving that. WAS.",
     "annoyed"
   ],
+
   paint: [
     "THE PAINT",
     "Making art and decorating things.",
     "I'm an artist. Obviously.",
     "sad"
   ],
+
   unlucky: [
     "THE FORTUNE COOKIE",
     "A snack with a fortune inside.",
     "Your fortune says you're nosy.",
     "sass"
   ],
+
   hirono: [
     "THE PHOTOGRAPHER",
     "Taking pictures and capturing memories.",
     "He's here for my good side. Which is every side.",
     "happy"
   ]
+
 };
 
-/* FIG REACTIONS */
 
-const homeFig = document.getElementById("home-fig");
-const speech = document.getElementById("speech");
+/* =========================================================
+   FIG REACTIONS
+========================================================= */
+
+const homeFig =
+  document.getElementById(
+    "home-fig"
+  );
+
+
+const speech =
+  document.getElementById(
+    "speech"
+  );
+
 
 let reactionTimer;
 
-function figReact(name) {
-  const info = details[name];
-  if (!info) return;
 
-  clearTimeout(reactionTimer);
+function figReact(
+  name
+) {
 
-  homeFig.src = "emotions/" + info[3] + ".png";
-  speech.textContent = info[2];
-  speech.style.display = "block";
+  const info =
+    details[name];
 
-  reactionTimer = setTimeout(() => {
-    homeFig.src = "emotions/calm.png";
-    speech.style.display = "none";
-  }, 3000);
-}
 
-/* LOST & FOUND DESCRIPTIONS */
-
-function showDiscovery(name) {
-  const info = details[name];
-  if (!info) return;
-
-  document.getElementById("discovery-title").textContent = info[0];
-  document.getElementById("discovery-purpose").textContent = info[1];
-  document.getElementById("discovery-fig").textContent = info[2];
-
-  document.getElementById("discovery").style.display = "block";
-  document.getElementById("hint").style.display = "none";
-}
-
-document.getElementById("close").addEventListener("click", () => {
-  document.getElementById("discovery").style.display = "none";
-  document.getElementById("hint").style.display = "block";
-});
-
-/* TRIM TRANSPARENT IMAGE PADDING */
-
-const trimmedImages = new Map();
-
-function cropEmptySpace(url) {
-  if (trimmedImages.has(url)) {
-    return trimmedImages.get(url);
-  }
-
-  const task = new Promise(resolve => {
-    const image = new Image();
-
-    image.onload = () => {
-      try {
-        const canvas = document.createElement("canvas");
-        canvas.width = image.naturalWidth;
-        canvas.height = image.naturalHeight;
-
-        const ctx = canvas.getContext("2d", {
-          willReadFrequently: true
-        });
-
-        ctx.drawImage(image, 0, 0);
-
-        const pixels = ctx.getImageData(
-          0, 0, canvas.width, canvas.height
-        );
-
-        const data = pixels.data;
-        const width = pixels.width;
-        const height = pixels.height;
-
-        let left = width;
-        let top = height;
-        let right = -1;
-        let bottom = -1;
-
-        for (let y = 0; y < height; y++) {
-          for (let x = 0; x < width; x++) {
-            const alpha = data[(y * width + x) * 4 + 3];
-
-            if (alpha > 24) {
-              left = Math.min(left, x);
-              right = Math.max(right, x);
-              top = Math.min(top, y);
-              bottom = Math.max(bottom, y);
-            }
-          }
-        }
-
-        if (right < 0) {
-          resolve(null);
-          return;
-        }
-
-        const margin = 3;
-
-        left = Math.max(0, left - margin);
-        top = Math.max(0, top - margin);
-        right = Math.min(width - 1, right + margin);
-        bottom = Math.min(height - 1, bottom + margin);
-
-        if (
-          left === 0 &&
-          top === 0 &&
-          right === width - 1 &&
-          bottom === height - 1
-        ) {
-          resolve(null);
-          return;
-        }
-
-        const cropped = document.createElement("canvas");
-
-        cropped.width = right - left + 1;
-        cropped.height = bottom - top + 1;
-
-        cropped.getContext("2d").drawImage(
-          canvas,
-          left, top,
-          cropped.width, cropped.height,
-          0, 0,
-          cropped.width, cropped.height
-        );
-
-        resolve(cropped.toDataURL("image/png"));
-      } catch (error) {
-        resolve(null);
-      }
-    };
-
-    image.onerror = () => resolve(null);
-    image.src = url;
-  });
-
-  trimmedImages.set(url, task);
-  return task;
-}
-
-document.querySelectorAll(".obj").forEach(object => {
-  const originalSource = object.getAttribute("src");
-
-  cropEmptySpace(originalSource).then(cropped => {
-    if (cropped) {
-      object.src = cropped;
-    }
-  });
-});
-
-/* DRAG OBJECTS */
-
-let drag = null;
-let topLayer = 100;
-
-document.querySelectorAll(".obj").forEach(object => {
-
-  object.addEventListener("dragstart", event => {
-    event.preventDefault();
-  });
-
-  object.addEventListener("pointerdown", event => {
-    if (event.pointerType === "mouse" && event.button !== 0) {
-      return;
-    }
-
-    const art = object.closest(".art");
-    const artRect = art.getBoundingClientRect();
-    const rect = object.getBoundingClientRect();
-    const scale = artRect.width / ART_W;
-
-    drag = {
-      object,
-      art,
-      pointerId: event.pointerId,
-
-      startX: event.clientX,
-      startY: event.clientY,
-
-      centerX:
-        (rect.left + rect.width / 2 - artRect.left) / scale,
-
-      centerY:
-        (rect.top + rect.height / 2 - artRect.top) / scale,
-
-      offsetX:
-        (event.clientX - rect.left - rect.width / 2) / scale,
-
-      offsetY:
-        (event.clientY - rect.top - rect.height / 2) / scale,
-
-      width: object.offsetWidth,
-      height: object.offsetHeight,
-      originalTransform: getComputedStyle(object).transform,
-      moved: false
-    };
-
-    if (art.id === "home-art") {
-      figReact(object.dataset.name);
-    }
-  });
-
-  /* UPDATED: BOOKS OPEN MEMORY BOX */
-
-  object.addEventListener("dblclick", () => {
-    const name = object.dataset.name;
-
-    if (name === "books") {
-      window.location.href = "memory-box.html";
-    } else if (name === "hirono") {
-      window.location.href = "photobooth.html";
-    } else if (name === "unlucky" && object.closest("#home")) {
-      figReact(name);
-    }
-  });
-
-  object.addEventListener("keydown", event => {
-    if (event.key !== "Enter" && event.key !== " ") {
-      return;
-    }
-
-    event.preventDefault();
-
-    if (object.closest("#home")) {
-      figReact(object.dataset.name);
-    } else {
-      showDiscovery(object.dataset.name);
-    }
-  });
-});
-
-/* MOVE OBJECTS */
-
-window.addEventListener("pointermove", event => {
-  if (!drag || event.pointerId !== drag.pointerId) {
+  if (!info) {
     return;
   }
 
-  const current = drag;
 
-  const distance = Math.hypot(
-    event.clientX - current.startX,
-    event.clientY - current.startY
+  clearTimeout(
+    reactionTimer
   );
 
-  if (!current.moved && distance < 6) {
+
+  homeFig.src =
+    "emotions/" +
+    info[3] +
+    ".png";
+
+
+  speech.textContent =
+    info[2];
+
+
+  speech.style.display =
+    "block";
+
+
+  reactionTimer =
+    setTimeout(
+      () => {
+
+        homeFig.src =
+          "emotions/calm.png";
+
+
+        speech.style.display =
+          "none";
+
+      },
+      3000
+    );
+
+}
+
+
+/* =========================================================
+   LOST & FOUND DESCRIPTIONS
+========================================================= */
+
+function showDiscovery(
+  name
+) {
+
+  const info =
+    details[name];
+
+
+  if (!info) {
     return;
   }
 
-  if (!current.moved) {
-    current.moved = true;
+
+  document
+    .getElementById(
+      "discovery-title"
+    )
+    .textContent =
+    info[0];
+
+
+  document
+    .getElementById(
+      "discovery-purpose"
+    )
+    .textContent =
+    info[1];
+
+
+  document
+    .getElementById(
+      "discovery-fig"
+    )
+    .textContent =
+    info[2];
+
+
+  document
+    .getElementById(
+      "discovery"
+    )
+    .style
+    .display =
+    "block";
+
+
+  document
+    .getElementById(
+      "hint"
+    )
+    .style
+    .display =
+    "none";
+
+}
+
+
+document
+  .getElementById(
+    "close"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+      document
+        .getElementById(
+          "discovery"
+        )
+        .style
+        .display =
+        "none";
+
+
+      document
+        .getElementById(
+          "hint"
+        )
+        .style
+        .display =
+        "block";
+
+    }
+  );
+
+
+/* =========================================================
+   TRIM TRANSPARENT IMAGE PADDING
+========================================================= */
+
+const trimmedImages =
+  new Map();
+
+
+function cropEmptySpace(
+  url
+) {
+
+  if (
+    trimmedImages.has(
+      url
+    )
+  ) {
+
+    return trimmedImages.get(
+      url
+    );
+
+  }
+
+
+  const task =
+    new Promise(
+      resolve => {
+
+        const image =
+          new Image();
+
+
+        image.onload =
+          () => {
+
+            try {
+
+              const canvas =
+                document.createElement(
+                  "canvas"
+                );
+
+
+              canvas.width =
+                image.naturalWidth;
+
+
+              canvas.height =
+                image.naturalHeight;
+
+
+              const ctx =
+                canvas.getContext(
+                  "2d",
+                  {
+                    willReadFrequently:
+                      true
+                  }
+                );
+
+
+              ctx.drawImage(
+                image,
+                0,
+                0
+              );
+
+
+              const pixels =
+                ctx.getImageData(
+                  0,
+                  0,
+                  canvas.width,
+                  canvas.height
+                );
+
+
+              const data =
+                pixels.data;
+
+
+              const width =
+                pixels.width;
+
+
+              const height =
+                pixels.height;
+
+
+              let left =
+                width;
+
+
+              let top =
+                height;
+
+
+              let right =
+                -1;
+
+
+              let bottom =
+                -1;
+
+
+              for (
+                let y = 0;
+                y < height;
+                y++
+              ) {
+
+                for (
+                  let x = 0;
+                  x < width;
+                  x++
+                ) {
+
+                  const alpha =
+                    data[
+                      (
+                        y * width + x
+                      ) * 4 + 3
+                    ];
+
+
+                  if (
+                    alpha > 24
+                  ) {
+
+                    left =
+                      Math.min(
+                        left,
+                        x
+                      );
+
+
+                    right =
+                      Math.max(
+                        right,
+                        x
+                      );
+
+
+                    top =
+                      Math.min(
+                        top,
+                        y
+                      );
+
+
+                    bottom =
+                      Math.max(
+                        bottom,
+                        y
+                      );
+
+                  }
+
+                }
+
+              }
+
+
+              if (
+                right < 0
+              ) {
+
+                resolve(
+                  null
+                );
+
+                return;
+
+              }
+
+
+              const margin =
+                3;
+
+
+              left =
+                Math.max(
+                  0,
+                  left - margin
+                );
+
+
+              top =
+                Math.max(
+                  0,
+                  top - margin
+                );
+
+
+              right =
+                Math.min(
+                  width - 1,
+                  right + margin
+                );
+
+
+              bottom =
+                Math.min(
+                  height - 1,
+                  bottom + margin
+                );
+
+
+              if (
+                left === 0 &&
+                top === 0 &&
+                right === width - 1 &&
+                bottom === height - 1
+              ) {
+
+                resolve(
+                  null
+                );
+
+                return;
+
+              }
+
+
+              const cropped =
+                document.createElement(
+                  "canvas"
+                );
+
+
+              cropped.width =
+                right -
+                left +
+                1;
+
+
+              cropped.height =
+                bottom -
+                top +
+                1;
+
+
+              cropped
+                .getContext(
+                  "2d"
+                )
+                .drawImage(
+                  canvas,
+
+                  left,
+                  top,
+
+                  cropped.width,
+                  cropped.height,
+
+                  0,
+                  0,
+
+                  cropped.width,
+                  cropped.height
+                );
+
+
+              resolve(
+                cropped.toDataURL(
+                  "image/png"
+                )
+              );
+
+            } catch (
+              error
+            ) {
+
+              resolve(
+                null
+              );
+
+            }
+
+          };
+
+
+        image.onerror =
+          () => resolve(
+            null
+          );
+
+
+        image.src =
+          url;
+
+      }
+    );
+
+
+  trimmedImages.set(
+    url,
+    task
+  );
+
+
+  return task;
+
+}
+
+
+document
+  .querySelectorAll(
+    ".obj"
+  )
+  .forEach(
+    object => {
+
+      const originalSource =
+        object.getAttribute(
+          "src"
+        );
+
+
+      cropEmptySpace(
+        originalSource
+      )
+      .then(
+        cropped => {
+
+          if (
+            cropped
+          ) {
+
+            object.src =
+              cropped;
+
+          }
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   DRAG OBJECTS
+========================================================= */
+
+let drag =
+  null;
+
+
+let topLayer =
+  100;
+
+
+document
+  .querySelectorAll(
+    ".obj"
+  )
+  .forEach(
+    object => {
+
+
+      object.addEventListener(
+        "dragstart",
+        event => {
+
+          event.preventDefault();
+
+        }
+      );
+
+
+      object.addEventListener(
+        "pointerdown",
+        event => {
+
+          if (
+            event.pointerType === "mouse" &&
+            event.button !== 0
+          ) {
+
+            return;
+
+          }
+
+
+          const art =
+            object.closest(
+              ".art"
+            );
+
+
+          const artRect =
+            art.getBoundingClientRect();
+
+
+          const rect =
+            object.getBoundingClientRect();
+
+
+          const scale =
+            artRect.width /
+            ART_W;
+
+
+          drag = {
+
+            object,
+
+            art,
+
+            pointerId:
+              event.pointerId,
+
+            startX:
+              event.clientX,
+
+            startY:
+              event.clientY,
+
+            centerX:
+              (
+                rect.left +
+                rect.width / 2 -
+                artRect.left
+              ) /
+              scale,
+
+            centerY:
+              (
+                rect.top +
+                rect.height / 2 -
+                artRect.top
+              ) /
+              scale,
+
+            offsetX:
+              (
+                event.clientX -
+                rect.left -
+                rect.width / 2
+              ) /
+              scale,
+
+            offsetY:
+              (
+                event.clientY -
+                rect.top -
+                rect.height / 2
+              ) /
+              scale,
+
+            width:
+              object.offsetWidth,
+
+            height:
+              object.offsetHeight,
+
+            originalTransform:
+              getComputedStyle(
+                object
+              )
+              .transform,
+
+            moved:
+              false
+
+          };
+
+
+          if (
+            art.id ===
+            "home-art"
+          ) {
+
+            figReact(
+              object.dataset.name
+            );
+
+          }
+
+        }
+      );
+
+
+      /* =====================================================
+         BOOKS → MEMORY BOX
+         HIRONO → PHOTOBOOTH
+      ====================================================== */
+
+      object.addEventListener(
+        "dblclick",
+        () => {
+
+          const name =
+            object.dataset.name;
+
+
+          if (
+            name === "books"
+          ) {
+
+            window.location.href =
+              "memory-box.html";
+
+          } else if (
+            name === "hirono"
+          ) {
+
+            window.location.href =
+              "photobooth.html";
+
+          } else if (
+            name === "unlucky" &&
+            object.closest(
+              "#home"
+            )
+          ) {
+
+            figReact(
+              name
+            );
+
+          }
+
+        }
+      );
+
+
+      object.addEventListener(
+        "keydown",
+        event => {
+
+          if (
+            event.key !== "Enter" &&
+            event.key !== " "
+          ) {
+
+            return;
+
+          }
+
+
+          event.preventDefault();
+
+
+          if (
+            object.closest(
+              "#home"
+            )
+          ) {
+
+            figReact(
+              object.dataset.name
+            );
+
+          } else {
+
+            showDiscovery(
+              object.dataset.name
+            );
+
+          }
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   MOVE OBJECTS
+========================================================= */
+
+window.addEventListener(
+  "pointermove",
+  event => {
+
+    if (
+      !drag ||
+      event.pointerId !==
+      drag.pointerId
+    ) {
+
+      return;
+
+    }
+
+
+    const current =
+      drag;
+
+
+    const distance =
+      Math.hypot(
+        event.clientX -
+        current.startX,
+
+        event.clientY -
+        current.startY
+      );
+
+
+    if (
+      !current.moved &&
+      distance < 6
+    ) {
+
+      return;
+
+    }
+
+
+    if (
+      !current.moved
+    ) {
+
+      current.moved =
+        true;
+
+
+      current.object.style.left =
+        (
+          current.centerX -
+          current.width / 2
+        ) +
+        "px";
+
+
+      current.object.style.top =
+        (
+          current.centerY -
+          current.height / 2
+        ) +
+        "px";
+
+
+      current.object.style.width =
+        current.width +
+        "px";
+
+
+      current.object.style.height =
+        current.height +
+        "px";
+
+
+      current.object.style.transform =
+        current.originalTransform;
+
+
+      current.object.style.zIndex =
+        ++topLayer;
+
+
+      current.art.appendChild(
+        current.object
+      );
+
+    }
+
+
+    event.preventDefault();
+
+
+    const artRect =
+      current.art
+      .getBoundingClientRect();
+
+
+    const scale =
+      artRect.width /
+      ART_W;
+
+
+    let x =
+      (
+        event.clientX -
+        artRect.left
+      ) /
+      scale -
+      current.offsetX;
+
+
+    let y =
+      (
+        event.clientY -
+        artRect.top
+      ) /
+      scale -
+      current.offsetY;
+
+
+    x =
+      Math.max(
+        current.width / 2,
+
+        Math.min(
+          ART_W -
+          current.width / 2,
+
+          x
+        )
+      );
+
+
+    y =
+      Math.max(
+        current.height / 2,
+
+        Math.min(
+          ART_H -
+          current.height / 2,
+
+          y
+        )
+      );
+
 
     current.object.style.left =
-      (current.centerX - current.width / 2) + "px";
+      (
+        x -
+        current.width / 2
+      ) +
+      "px";
+
 
     current.object.style.top =
-      (current.centerY - current.height / 2) + "px";
+      (
+        y -
+        current.height / 2
+      ) +
+      "px";
 
-    current.object.style.width = current.width + "px";
-    current.object.style.height = current.height + "px";
-
-    current.object.style.transform = current.originalTransform;
-    current.object.style.zIndex = ++topLayer;
-
-    current.art.appendChild(current.object);
+  },
+  {
+    passive: false
   }
+);
 
-  event.preventDefault();
 
-  const artRect = current.art.getBoundingClientRect();
-  const scale = artRect.width / ART_W;
+function endDrag(
+  event
+) {
 
-  let x =
-    (event.clientX - artRect.left) / scale - current.offsetX;
+  if (
+    !drag ||
+    event.pointerId !==
+    drag.pointerId
+  ) {
 
-  let y =
-    (event.clientY - artRect.top) / scale - current.offsetY;
-
-  x = Math.max(
-    current.width / 2,
-    Math.min(ART_W - current.width / 2, x)
-  );
-
-  y = Math.max(
-    current.height / 2,
-    Math.min(ART_H - current.height / 2, y)
-  );
-
-  current.object.style.left =
-    (x - current.width / 2) + "px";
-
-  current.object.style.top =
-    (y - current.height / 2) + "px";
-
-}, { passive: false });
-
-function endDrag(event) {
-  if (!drag || event.pointerId !== drag.pointerId) {
     return;
+
   }
 
-  if (drag.moved && drag.art.id === "lost-art") {
-    showDiscovery(drag.object.dataset.name);
+
+  if (
+    drag.moved &&
+    drag.art.id ===
+    "lost-art"
+  ) {
+
+    showDiscovery(
+      drag.object.dataset.name
+    );
+
   }
 
-  drag = null;
+
+  drag =
+    null;
+
 }
 
-window.addEventListener("pointerup", endDrag);
 
-window.addEventListener("pointercancel", event => {
-  if (drag && event.pointerId === drag.pointerId) {
-    drag = null;
+window.addEventListener(
+  "pointerup",
+  endDrag
+);
+
+
+window.addEventListener(
+  "pointercancel",
+  event => {
+
+    if (
+      drag &&
+      event.pointerId ===
+      drag.pointerId
+    ) {
+
+      drag =
+        null;
+
+    }
+
   }
-});
+);
 
-/* APPLE MENU */
 
-const apple = document.getElementById("apple");
-const menu = document.getElementById("apple-menu");
+/* =========================================================
+   KIWI / APPLE MENU
+========================================================= */
+
+const apple =
+  document.getElementById(
+    "apple"
+  );
+
+
+const menu =
+  document.getElementById(
+    "apple-menu"
+  );
+
 
 function toggleMenu() {
-  const open = menu.style.display === "block";
 
-  menu.style.display = open ? "none" : "block";
-  apple.setAttribute("aria-expanded", String(!open));
+  const open =
+    menu.style.display ===
+    "block";
+
+
+  menu.style.display =
+    open
+      ? "none"
+      : "block";
+
+
+  apple.setAttribute(
+    "aria-expanded",
+    String(
+      !open
+    )
+  );
+
 }
 
-apple.addEventListener("click", toggleMenu);
 
-apple.addEventListener("keydown", event => {
-  if (event.key === "Enter" || event.key === " ") {
-    event.preventDefault();
-    toggleMenu();
+apple.addEventListener(
+  "click",
+  toggleMenu
+);
+
+
+apple.addEventListener(
+  "keydown",
+  event => {
+
+    if (
+      event.key === "Enter" ||
+      event.key === " "
+    ) {
+
+      event.preventDefault();
+
+      toggleMenu();
+
+    }
+
   }
-});
+);
 
-menu.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", () => {
-    menu.style.display = "none";
-    apple.setAttribute("aria-expanded", "false");
-  });
-});
 
-/* FIG'S WORLD INTRODUCTION */
+menu
+  .querySelectorAll(
+    "a"
+  )
+  .forEach(
+    link => {
 
-const paper = document.getElementById("paper-text");
-const meet = document.getElementById("meet");
-const worldFig = document.getElementById("world-fig");
+      link.addEventListener(
+        "click",
+        () => {
 
-const originalIntroduction = paper.innerHTML;
+          menu.style.display =
+            "none";
+
+
+          apple.setAttribute(
+            "aria-expanded",
+            "false"
+          );
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   FIG'S WORLD INTRODUCTION
+========================================================= */
+
+const paper =
+  document.getElementById(
+    "paper-text"
+  );
+
+
+const meet =
+  document.getElementById(
+    "meet"
+  );
+
+
+const worldFig =
+  document.getElementById(
+    "world-fig"
+  );
+
+
+const originalIntroduction =
+  paper.innerHTML;
+
 
 const figIntroduction = `
+
   <h3>Listen up, loser</h3>
 
   <p>I'm supposed to introduce you or whatever.</p>
@@ -1324,28 +2493,47 @@ const figIntroduction = `
   <p>Just don't make a mess.</p>
 
   <p>— <strong>Fig</strong></p>
+
 `;
 
-let showingFig = false;
 
-meet.addEventListener("click", () => {
-  showingFig = !showingFig;
+let showingFig =
+  false;
 
-  paper.innerHTML = showingFig
-    ? figIntroduction
-    : originalIntroduction;
 
-  paper.scrollTop = 0;
+meet.addEventListener(
+  "click",
+  () => {
 
-  worldFig.src = showingFig
-    ? "emotions/sass.png"
-    : "emotions/calm.png";
+    showingFig =
+      !showingFig;
 
-  meet.textContent = showingFig
-    ? "BACK TO INTRO"
-    : "CLICK TO MEET FIG!";
-});
+
+    paper.innerHTML =
+      showingFig
+        ? figIntroduction
+        : originalIntroduction;
+
+
+    paper.scrollTop =
+      0;
+
+
+    worldFig.src =
+      showingFig
+        ? "emotions/sass.png"
+        : "emotions/calm.png";
+
+
+    meet.textContent =
+      showingFig
+        ? "BACK TO INTRO"
+        : "CLICK TO MEET FIG!";
+
+  }
+);
 
 </script>
+
 </body>
 </html>

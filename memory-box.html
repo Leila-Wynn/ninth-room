@@ -50,7 +50,7 @@ img {
 }
 
 /* =========================================================
-   MEMORY BOX — LOCKED 1646 × 925 ARTBOARD
+   MEMORY BOX
 ========================================================= */
 
 .memory-page {
@@ -122,7 +122,7 @@ img {
 }
 
 /* =========================================================
-   FIG — NOW WITH A BLACK CARTOON OUTLINE
+   FIG — NO BLACK OUTLINE
 ========================================================= */
 
 .fig {
@@ -142,15 +142,7 @@ img {
 
   transition: transform 0.14s ease;
 
-  filter:
-    drop-shadow(0 5px 0 #111)
-    drop-shadow(0 -5px 0 #111)
-    drop-shadow(5px 0 0 #111)
-    drop-shadow(-5px 0 0 #111)
-    drop-shadow(4px 4px 0 #111)
-    drop-shadow(-4px 4px 0 #111)
-    drop-shadow(4px -4px 0 #111)
-    drop-shadow(-4px -4px 0 #111);
+  filter: none;
 }
 
 .fig:hover {
@@ -238,7 +230,7 @@ img {
   filter: brightness(1.035);
 }
 
-/* COFFEE STAIN ON LID */
+/* COFFEE STAIN ON CLOSED BOX */
 
 .lid-stain {
   position: absolute;
@@ -296,8 +288,6 @@ img {
   z-index: 1;
 }
 
-/* BOX CONTENTS */
-
 .contents {
   position: absolute;
 
@@ -313,8 +303,6 @@ img {
 
   z-index: 10;
 }
-
-/* OBJECTS */
 
 .item {
   position: absolute;
@@ -332,9 +320,7 @@ img {
 
   user-select: none;
 
-  transform:
-    rotate(var(--rotation, 0deg));
-
+  transform: rotate(var(--rotation, 0deg));
   transform-origin: center;
 
   z-index: var(--layer, 10);
@@ -552,7 +538,7 @@ img {
 }
 
 /* =========================================================
-   PIXEL PANIC SECTION
+   PIXEL PANIC
 ========================================================= */
 
 .panic-page {
@@ -583,8 +569,6 @@ img {
     ),
     #f4efdc;
 }
-
-/* BIG GAME TITLE */
 
 .panic-title {
   position: absolute;
@@ -623,8 +607,6 @@ img {
   color: var(--green);
 }
 
-/* HUD */
-
 .panic-hud {
   position: absolute;
 
@@ -651,8 +633,6 @@ img {
   font-size: 25px;
   color: #111;
 }
-
-/* GAME FRAME */
 
 .game-shell {
   position: absolute;
@@ -686,8 +666,6 @@ img {
 
   background: #fbf8ea;
 }
-
-/* START SCREEN */
 
 .start-screen,
 .result-screen {
@@ -747,8 +725,6 @@ img {
   transform: translate(5px,5px);
   box-shadow: 2px 2px 0 #111;
 }
-
-/* QUESTION CARD */
 
 .quiz-card {
   position: absolute;
@@ -854,8 +830,6 @@ img {
   margin-right: 7px;
 }
 
-/* RESULT MESSAGE WHILE PLAYING */
-
 .panic-flash {
   position: absolute;
 
@@ -878,8 +852,6 @@ img {
 
   pointer-events: none;
 }
-
-/* BOTTOM INSTRUCTIONS */
 
 .panic-help {
   position: absolute;
@@ -913,6 +885,136 @@ img {
   color: var(--green);
 }
 
+/* =========================================================
+   KIWI APPLE NAVIGATION
+========================================================= */
+
+.kiwi-nav {
+  position: fixed;
+
+  left: 20px;
+  bottom: 18px;
+
+  z-index: 9999;
+}
+
+.kiwi-button {
+  width: 76px;
+  height: 76px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  transition:
+    transform .15s ease,
+    filter .15s ease;
+}
+
+.kiwi-button:hover {
+  transform:
+    rotate(-8deg)
+    scale(1.08);
+}
+
+.kiwi-button img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  filter:
+    drop-shadow(
+      4px
+      5px
+      0
+      rgba(0,0,0,.28)
+    );
+}
+
+.kiwi-dropdown {
+  position: absolute;
+
+  left: 8px;
+  bottom: 88px;
+
+  width: 245px;
+
+  padding: 12px;
+
+  background: #fff9e9;
+
+  border: 4px solid #111;
+
+  box-shadow:
+    8px 8px 0 #111;
+
+  transform:
+    rotate(-1deg);
+}
+
+.kiwi-dropdown::after {
+  content: "";
+
+  position: absolute;
+
+  left: 17px;
+  bottom: -13px;
+
+  width: 21px;
+  height: 21px;
+
+  background: #fff9e9;
+
+  border-right:
+    4px solid #111;
+
+  border-bottom:
+    4px solid #111;
+
+  transform:
+    rotate(45deg);
+}
+
+.kiwi-dropdown a {
+  position: relative;
+
+  display: block;
+
+  padding:
+    12px
+    13px;
+
+  color: #111;
+
+  text-decoration: none;
+
+  font-family:
+    "Bungee",
+    sans-serif;
+
+  font-size: 15px;
+  line-height: 1.25;
+
+  border-bottom:
+    2px solid #111;
+
+  z-index: 2;
+}
+
+.kiwi-dropdown a:last-child {
+  border-bottom: 0;
+}
+
+.kiwi-dropdown a:hover,
+.kiwi-dropdown a:focus-visible {
+  background: var(--yellow);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -937,7 +1039,10 @@ img {
     alt=""
   >
 
-  <h1 class="memory-title" id="memory-title">
+  <h1
+    class="memory-title"
+    id="memory-title"
+  >
     MEMORY BOX
   </h1>
 
@@ -957,7 +1062,7 @@ img {
     aria-live="polite"
   ></div>
 
-  <!-- CLOSED -->
+  <!-- CLOSED BOX -->
 
   <button
     class="closed-box"
@@ -981,7 +1086,7 @@ img {
 
   </button>
 
-  <!-- OPEN -->
+  <!-- OPEN BOX -->
 
   <div
     class="open-stage"
@@ -999,59 +1104,160 @@ img {
       title="Click the cardboard to close the box"
     >
 
-    <div class="contents" id="contents">
+    <div
+      class="contents"
+      id="contents"
+    >
 
-      <button class="item receipts" type="button" data-memory="receipts">
-        <img class="trim" src="images/receipts.png" alt="Receipts">
+      <button
+        class="item receipts"
+        type="button"
+        data-memory="receipts"
+      >
+        <img
+          class="trim"
+          src="images/receipts.png"
+          alt="Receipts"
+        >
       </button>
 
-      <button class="item mails" type="button" data-memory="mails">
-        <img class="trim" src="images/mails.png" alt="Mail">
+      <button
+        class="item mails"
+        type="button"
+        data-memory="mails"
+      >
+        <img
+          class="trim"
+          src="images/mails.png"
+          alt="Mail"
+        >
       </button>
 
-      <button class="item pumpkin" type="button" data-memory="pumpkin">
-        <img class="trim" src="images/pumpkin.png" alt="Pumpkin">
+      <button
+        class="item pumpkin"
+        type="button"
+        data-memory="pumpkin"
+      >
+        <img
+          class="trim"
+          src="images/pumpkin.png"
+          alt="Pumpkin"
+        >
       </button>
 
-      <button class="item roses" type="button" data-memory="roses">
-        <img class="trim" src="images/roses.png" alt="Roses">
+      <button
+        class="item roses"
+        type="button"
+        data-memory="roses"
+      >
+        <img
+          class="trim"
+          src="images/roses.png"
+          alt="Roses"
+        >
       </button>
 
-      <button class="item bunny" type="button" data-memory="bunny">
-        <img class="trim" src="images/bunny.png" alt="Bunny">
+      <button
+        class="item bunny"
+        type="button"
+        data-memory="bunny"
+      >
+        <img
+          class="trim"
+          src="images/bunny.png"
+          alt="Bunny"
+        >
       </button>
 
-      <button class="item journal" type="button" data-memory="journal">
-        <img class="trim" src="images/journal.png" alt="Journal">
+      <button
+        class="item journal"
+        type="button"
+        data-memory="journal"
+      >
+        <img
+          class="trim"
+          src="images/journal.png"
+          alt="Journal"
+        >
       </button>
 
-      <button class="item comics" type="button" data-memory="comics">
-        <img class="trim" src="images/comics.png" alt="Comics">
+      <button
+        class="item comics"
+        type="button"
+        data-memory="comics"
+      >
+        <img
+          class="trim"
+          src="images/comics.png"
+          alt="Comics"
+        >
       </button>
 
-      <button class="item chalk" type="button" data-memory="chalk">
-        <img class="trim" src="images/chalk.png" alt="Chalk">
+      <button
+        class="item chalk"
+        type="button"
+        data-memory="chalk"
+      >
+        <img
+          class="trim"
+          src="images/chalk.png"
+          alt="Chalk"
+        >
       </button>
 
-      <button class="item handwritten" type="button" data-memory="note">
-        <img class="trim" src="images/note1.png" alt="Handwritten note">
+      <button
+        class="item handwritten"
+        type="button"
+        data-memory="note"
+      >
+        <img
+          class="trim"
+          src="images/note1.png"
+          alt="Handwritten note"
+        >
       </button>
 
-      <button class="item camera" type="button" data-memory="camera">
-        <img class="trim" src="images/camera.png" alt="Camera">
+      <button
+        class="item camera"
+        type="button"
+        data-memory="camera"
+      >
+        <img
+          class="trim"
+          src="images/camera.png"
+          alt="Camera"
+        >
       </button>
 
-      <button class="item iphone" type="button" data-memory="iphone">
-        <img class="trim" src="images/iphone.png" alt="Cracked iPhone">
+      <button
+        class="item iphone"
+        type="button"
+        data-memory="iphone"
+      >
+        <img
+          class="trim"
+          src="images/iphone.png"
+          alt="Cracked iPhone"
+        >
       </button>
 
-      <button class="item tech" type="button" data-memory="tech">
-        <img class="trim" src="images/tech.png" alt="Technology">
+      <button
+        class="item tech"
+        type="button"
+        data-memory="tech"
+      >
+        <img
+          class="trim"
+          src="images/tech.png"
+          alt="Technology"
+        >
       </button>
 
     </div>
 
   </div>
+
+  <!-- MEMORY CARD -->
 
   <aside
     class="memory-card"
@@ -1065,7 +1271,9 @@ img {
       id="close-card"
       type="button"
       aria-label="Close memory"
-    >×</button>
+    >
+      ×
+    </button>
 
     <h2 id="card-title"></h2>
 
@@ -1082,12 +1290,18 @@ img {
 </section>
 
 <!-- =======================================================
-     FIG'S PIXEL PANIC
+     PIXEL PANIC
 ======================================================= -->
 
-<section class="panic-page" id="pixel-panic">
+<section
+  class="panic-page"
+  id="pixel-panic"
+>
 
-<div class="panic-art" id="panic-art">
+<div
+  class="panic-art"
+  id="panic-art"
+>
 
   <h2 class="panic-title">
     FIG'S <span>PIXEL PANIC</span>
@@ -1102,7 +1316,6 @@ img {
     <div
       class="hearts"
       id="panic-hearts"
-      aria-label="Three lives"
     >
       ♥ ♥ ♥
     </div>
@@ -1120,12 +1333,18 @@ img {
       id="panic-canvas"
       width="1522"
       height="541"
-      aria-label="Fig's Pixel Panic running game"
     ></canvas>
 
-    <div class="start-screen" id="panic-start">
+    <!-- START -->
 
-      <h2>READY?</h2>
+    <div
+      class="start-screen"
+      id="panic-start"
+    >
+
+      <h2>
+        READY?
+      </h2>
 
       <p>
         Fig runs automatically. When trouble approaches,
@@ -1142,6 +1361,8 @@ img {
       </button>
 
     </div>
+
+    <!-- QUESTION -->
 
     <div
       class="quiz-card"
@@ -1168,10 +1389,12 @@ img {
       </div>
 
       <div class="timer-track">
+
         <div
           class="timer-fill"
           id="timer-fill"
         ></div>
+
       </div>
 
       <h3
@@ -1185,6 +1408,8 @@ img {
       ></div>
 
     </div>
+
+    <!-- RESULT -->
 
     <div
       class="result-screen"
@@ -1231,6 +1456,64 @@ img {
 </div>
 </section>
 
+<!-- =======================================================
+     KIWI APPLE MENU
+======================================================= -->
+
+<nav
+  class="kiwi-nav"
+  aria-label="Ninth Room navigation"
+>
+
+  <button
+    class="kiwi-button"
+    id="kiwi-button"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+    aria-controls="kiwi-dropdown"
+  >
+
+    <img
+      src="images/kipple.png"
+      alt=""
+    >
+
+  </button>
+
+  <div
+    class="kiwi-dropdown"
+    id="kiwi-dropdown"
+    hidden
+  >
+
+    <a href="index.html">
+      THE NINTH ROOM
+    </a>
+
+    <a href="memory-box.html">
+      MEMORY BOX
+    </a>
+
+    <a href="#pixel-panic">
+      FIG'S PIXEL PANIC
+    </a>
+
+    <a href="photobooth.html">
+      PHOTOBOOTH
+    </a>
+    <a href="fig-blog.html">
+  ★ FIG'S BLOG
+</a>
+
+ <a href="fig-portfolio.html">
+    ★ FIG'S PORTFOLIO
+  </a>
+
+  </div>
+
+</nav>
+
 <script>
 "use strict";
 
@@ -1241,30 +1524,44 @@ img {
 const ART_WIDTH = 1646;
 const ART_HEIGHT = 925;
 
-function scaleLockedSection(section, art) {
+const memoryPage =
+  document.getElementById(
+    "memory-page"
+  );
+
+const memoryArt =
+  document.getElementById(
+    "memory-art"
+  );
+
+const panicPage =
+  document.getElementById(
+    "pixel-panic"
+  );
+
+const panicArt =
+  document.getElementById(
+    "panic-art"
+  );
+
+function scaleLockedSection(
+  section,
+  art
+) {
 
   const scale =
     section.clientWidth /
     ART_WIDTH;
 
   section.style.height =
-    (ART_HEIGHT * scale) + "px";
+    (
+      ART_HEIGHT *
+      scale
+    ) + "px";
 
   art.style.transform =
     `scale(${scale})`;
 }
-
-const memoryPage =
-  document.getElementById("memory-page");
-
-const memoryArt =
-  document.getElementById("memory-art");
-
-const panicPage =
-  document.getElementById("pixel-panic");
-
-const panicArt =
-  document.getElementById("panic-art");
 
 function fitEverything() {
 
@@ -1282,13 +1579,15 @@ function fitEverything() {
 window.addEventListener(
   "resize",
   fitEverything,
-  { passive: true }
+  {
+    passive: true
+  }
 );
 
 fitEverything();
 
 /* =========================================================
-   MEMORY TITLE
+   TITLE WIDTH
 ========================================================= */
 
 function fitMemoryTitle() {
@@ -1323,7 +1622,7 @@ if (
 }
 
 /* =========================================================
-   TRANSPARENT PNG TRIMMING
+   TRANSPARENT PNG TRIM
 ========================================================= */
 
 const cropCache =
@@ -1331,7 +1630,10 @@ const cropCache =
 
 function makeTrimmedVersion(url) {
 
-  if (cropCache.has(url)) {
+  if (
+    cropCache.has(url)
+  ) {
+
     return cropCache.get(url);
   }
 
@@ -1341,175 +1643,200 @@ function makeTrimmedVersion(url) {
       const source =
         new Image();
 
-      source.onload = () => {
+      source.onload =
+        () => {
 
-        try {
+          try {
 
-          const canvas =
-            document.createElement(
-              "canvas"
-            );
+            const canvas =
+              document.createElement(
+                "canvas"
+              );
 
-          canvas.width =
-            source.naturalWidth;
+            canvas.width =
+              source.naturalWidth;
 
-          canvas.height =
-            source.naturalHeight;
+            canvas.height =
+              source.naturalHeight;
 
-          const ctx =
-            canvas.getContext(
-              "2d",
-              {
-                willReadFrequently:
-                  true
-              }
-            );
+            const ctx =
+              canvas.getContext(
+                "2d",
+                {
+                  willReadFrequently:
+                    true
+                }
+              );
 
-          ctx.drawImage(
-            source,
-            0,
-            0
-          );
-
-          const pixels =
-            ctx.getImageData(
+            ctx.drawImage(
+              source,
               0,
-              0,
-              canvas.width,
-              canvas.height
+              0
             );
 
-          const data =
-            pixels.data;
+            const pixels =
+              ctx.getImageData(
+                0,
+                0,
+                canvas.width,
+                canvas.height
+              );
 
-          const w =
-            pixels.width;
+            const data =
+              pixels.data;
 
-          const h =
-            pixels.height;
+            const w =
+              pixels.width;
 
-          let left = w;
-          let right = -1;
-          let top = h;
-          let bottom = -1;
+            const h =
+              pixels.height;
 
-          for (
-            let y = 0;
-            y < h;
-            y++
-          ) {
+            let left = w;
+            let right = -1;
+            let top = h;
+            let bottom = -1;
 
             for (
-              let x = 0;
-              x < w;
-              x++
+              let y = 0;
+              y < h;
+              y++
             ) {
 
-              const alpha =
-                data[
-                  (y * w + x) *
-                  4 + 3
-                ];
+              for (
+                let x = 0;
+                x < w;
+                x++
+              ) {
 
-              if (alpha > 18) {
+                const alpha =
+                  data[
+                    (
+                      y * w +
+                      x
+                    ) *
+                    4 +
+                    3
+                  ];
 
-                if (x < left) {
-                  left = x;
-                }
+                if (
+                  alpha > 18
+                ) {
 
-                if (x > right) {
-                  right = x;
-                }
+                  if (
+                    x < left
+                  ) {
+                    left = x;
+                  }
 
-                if (y < top) {
-                  top = y;
-                }
+                  if (
+                    x > right
+                  ) {
+                    right = x;
+                  }
 
-                if (y > bottom) {
-                  bottom = y;
+                  if (
+                    y < top
+                  ) {
+                    top = y;
+                  }
+
+                  if (
+                    y > bottom
+                  ) {
+                    bottom = y;
+                  }
                 }
               }
             }
-          }
 
-          if (right < 0) {
+            if (
+              right < 0
+            ) {
+
+              resolve(null);
+
+              return;
+            }
+
+            const margin = 2;
+
+            left =
+              Math.max(
+                0,
+                left - margin
+              );
+
+            top =
+              Math.max(
+                0,
+                top - margin
+              );
+
+            right =
+              Math.min(
+                w - 1,
+                right + margin
+              );
+
+            bottom =
+              Math.min(
+                h - 1,
+                bottom + margin
+              );
+
+            const cropped =
+              document.createElement(
+                "canvas"
+              );
+
+            cropped.width =
+              right -
+              left +
+              1;
+
+            cropped.height =
+              bottom -
+              top +
+              1;
+
+            cropped
+              .getContext(
+                "2d"
+              )
+              .drawImage(
+                canvas,
+
+                left,
+                top,
+
+                cropped.width,
+                cropped.height,
+
+                0,
+                0,
+
+                cropped.width,
+                cropped.height
+              );
+
+            resolve(
+              cropped.toDataURL(
+                "image/png"
+              )
+            );
+
+          } catch {
 
             resolve(null);
 
-            return;
           }
-
-          const margin = 2;
-
-          left =
-            Math.max(
-              0,
-              left - margin
-            );
-
-          top =
-            Math.max(
-              0,
-              top - margin
-            );
-
-          right =
-            Math.min(
-              w - 1,
-              right + margin
-            );
-
-          bottom =
-            Math.min(
-              h - 1,
-              bottom + margin
-            );
-
-          const cropped =
-            document.createElement(
-              "canvas"
-            );
-
-          cropped.width =
-            right - left + 1;
-
-          cropped.height =
-            bottom - top + 1;
-
-          cropped
-            .getContext("2d")
-            .drawImage(
-              canvas,
-
-              left,
-              top,
-              cropped.width,
-              cropped.height,
-
-              0,
-              0,
-
-              cropped.width,
-              cropped.height
-            );
-
-          resolve(
-            cropped.toDataURL(
-              "image/png"
-            )
-          );
-
-        } catch {
-
-          resolve(null);
-
-        }
-      };
+        };
 
       source.onerror =
         () => resolve(null);
 
-      source.src = url;
+      source.src =
+        url;
     });
 
   cropCache.set(
@@ -1527,15 +1854,20 @@ document
   .forEach(image => {
 
     const src =
-      image.getAttribute("src");
+      image.getAttribute(
+        "src"
+      );
 
     makeTrimmedVersion(src)
       .then(trimmed => {
 
-        if (trimmed) {
-          image.src = trimmed;
-        }
+        if (
+          trimmed
+        ) {
 
+          image.src =
+            trimmed;
+        }
       });
   });
 
@@ -1558,16 +1890,20 @@ const openPicture =
     "open-picture"
   );
 
-let boxOpen = false;
+let boxOpen =
+  false;
 
 function setBoxState(open) {
 
-  boxOpen = open;
+  boxOpen =
+    open;
 
-  memoryArt.classList.toggle(
-    "opened",
-    open
-  );
+  memoryArt
+    .classList
+    .toggle(
+      "opened",
+      open
+    );
 
   closedBox.hidden =
     open;
@@ -1582,7 +1918,9 @@ function setBoxState(open) {
 
   closeMemoryCard();
 
-  if (open) {
+  if (
+    open
+  ) {
 
     figReact(
       "shocked",
@@ -1602,12 +1940,22 @@ function setBoxState(open) {
 
 closedBox.addEventListener(
   "click",
-  () => setBoxState(true)
+  () => {
+
+    setBoxState(
+      true
+    );
+  }
 );
 
 openPicture.addEventListener(
   "click",
-  () => setBoxState(false)
+  () => {
+
+    setBoxState(
+      false
+    );
+  }
 );
 
 /* =========================================================
@@ -1615,7 +1963,9 @@ openPicture.addEventListener(
 ========================================================= */
 
 const fig =
-  document.getElementById("fig");
+  document.getElementById(
+    "fig"
+  );
 
 const figSpeech =
   document.getElementById(
@@ -1651,6 +2001,7 @@ const figLines = [
     "shy",
     "...Some of this stuff actually matters to me."
   ]
+
 ];
 
 function figReact(
@@ -1658,7 +2009,9 @@ function figReact(
   words
 ) {
 
-  clearTimeout(figTimer);
+  clearTimeout(
+    figTimer
+  );
 
   fig.src =
     `emotions/${emotion}.png`;
@@ -1693,7 +2046,8 @@ function talkToFig() {
 
   figTalkIndex =
     (
-      figTalkIndex + 1
+      figTalkIndex +
+      1
     ) %
     figLines.length;
 
@@ -1708,22 +2062,6 @@ fig.addEventListener(
   talkToFig
 );
 
-fig.addEventListener(
-  "keydown",
-  event => {
-
-    if (
-      event.key === "Enter" ||
-      event.key === " "
-    ) {
-
-      event.preventDefault();
-
-      talkToFig();
-    }
-  }
-);
-
 /* =========================================================
    MEMORY INFO
 ========================================================= */
@@ -1731,111 +2069,171 @@ fig.addEventListener(
 const memories = {
 
   receipts: {
-    title: "THE RECEIPTS",
+    title:
+      "THE RECEIPTS",
+
     description:
       "Old purchases, tiny reminders, and evidence that Fig apparently believes receipts count as memories.",
+
     fig:
       "Stop calculating how much I spent.",
-    emotion: "annoyed"
+
+    emotion:
+      "annoyed"
   },
 
   mails: {
-    title: "THE MAIL",
+    title:
+      "THE MAIL",
+
     description:
       "Letters, envelopes, cards, scraps, and things Fig didn't want to throw away.",
+
     fig:
       "If my name is on it, it's none of your business.",
-    emotion: "sass"
+
+    emotion:
+      "sass"
   },
 
   pumpkin: {
-    title: "THE PUMPKIN",
+    title:
+      "THE PUMPKIN",
+
     description:
       "A Halloween memory that somehow earned a permanent spot in Fig's box.",
+
     fig:
       "That Halloween was iconic.",
-    emotion: "smug"
+
+    emotion:
+      "smug"
   },
 
   roses: {
-    title: "THE ROSES",
+    title:
+      "THE ROSES",
+
     description:
       "A bouquet Fig decided was important enough to remember.",
+
     fig:
       "I can appreciate flowers. Don't make it weird.",
-    emotion: "shy"
+
+    emotion:
+      "shy"
   },
 
   bunny: {
-    title: "THE BUNNY",
+    title:
+      "THE BUNNY",
+
     description:
       "A stuffed bunny that Fig very obviously cares about.",
+
     fig:
       "Do. Not. Touch. Him.",
-    emotion: "mad"
+
+    emotion:
+      "mad"
   },
 
   journal: {
-    title: "THE JOURNAL",
+    title:
+      "THE JOURNAL",
+
     description:
       "Private pages filled with Fig's thoughts, stories, complaints, memories, and probably gossip.",
+
     fig:
       "CLOSE THAT.",
-    emotion: "angry"
+
+    emotion:
+      "angry"
   },
 
   comics: {
-    title: "THE COMICS",
+    title:
+      "THE COMICS",
+
     description:
       "Comics Fig kept because apparently being dramatic isn't enough entertainment.",
+
     fig:
       "They're good. Your opinion isn't required.",
-    emotion: "smug"
+
+    emotion:
+      "smug"
   },
 
   chalk: {
-    title: "THE CHALK",
+    title:
+      "THE CHALK",
+
     description:
       "A little collection of art supplies and chalk.",
+
     fig:
       "Art supplies. Don't eat them.",
-    emotion: "sass"
+
+    emotion:
+      "sass"
   },
 
   note: {
-    title: "THE NOTE",
+    title:
+      "THE NOTE",
+
     description:
       "A handwritten reminder Fig couldn't make himself throw away.",
+
     fig:
       "Some things are worth remembering. Whatever.",
-    emotion: "shy"
+
+    emotion:
+      "shy"
   },
 
   camera: {
-    title: "THE CAMERA",
+    title:
+      "THE CAMERA",
+
     description:
       "A pink camera that captured some of Fig's favorite moments.",
+
     fig:
       "I look good in every photo.",
-    emotion: "happy"
+
+    emotion:
+      "happy"
   },
 
   iphone: {
-    title: "THE CRACKED IPHONE",
+    title:
+      "THE CRACKED IPHONE",
+
     description:
       "An old phone with a screen that has clearly survived something traumatic.",
+
     fig:
       "We're not talking about how that happened.",
-    emotion: "shocked"
+
+    emotion:
+      "shocked"
   },
 
   tech: {
-    title: "THE TECH",
+    title:
+      "THE TECH",
+
     description:
       "Headphones, stickers, and technology Fig used enough to keep around.",
+
     fig:
       "My setup is better than yours.",
-    emotion: "smug"
+
+    emotion:
+      "smug"
   }
 };
 
@@ -1849,26 +2247,36 @@ function showMemory(name) {
   const memory =
     memories[name];
 
-  if (!memory) {
+  if (
+    !memory
+  ) {
+
     return;
   }
 
-  document.getElementById(
-    "card-title"
-  ).textContent =
-    memory.title;
+  document
+    .getElementById(
+      "card-title"
+    )
+    .textContent =
+      memory.title;
 
-  document.getElementById(
-    "card-description"
-  ).textContent =
-    memory.description;
+  document
+    .getElementById(
+      "card-description"
+    )
+    .textContent =
+      memory.description;
 
-  document.getElementById(
-    "card-fig"
-  ).textContent =
-    memory.fig;
+  document
+    .getElementById(
+      "card-fig"
+    )
+    .textContent =
+      memory.fig;
 
-  memoryCard.hidden = false;
+  memoryCard.hidden =
+    false;
 
   figReact(
     memory.emotion,
@@ -1877,7 +2285,9 @@ function showMemory(name) {
 }
 
 function closeMemoryCard() {
-  memoryCard.hidden = true;
+
+  memoryCard.hidden =
+    true;
 }
 
 document
@@ -1890,7 +2300,7 @@ document
   );
 
 /* =========================================================
-   MEMORY OBJECT DRAGGING
+   MEMORY DRAGGING
 ========================================================= */
 
 const contents =
@@ -1898,17 +2308,24 @@ const contents =
     "contents"
   );
 
-const memoryItems = [
-  ...document.querySelectorAll(
-    ".item"
-  )
-];
+const memoryItems =
+  [
+    ...document
+      .querySelectorAll(
+        ".item"
+      )
+  ];
 
 const originalItems =
-  [...memoryItems];
+  [
+    ...memoryItems
+  ];
 
-let activeDrag = null;
-let topLayer = 150;
+let activeDrag =
+  null;
+
+let topLayer =
+  150;
 
 function memoryScale() {
 
@@ -1918,92 +2335,116 @@ function memoryScale() {
   );
 }
 
-memoryItems.forEach(item => {
+memoryItems.forEach(
+  item => {
 
-  item.addEventListener(
-    "dragstart",
-    event => {
-      event.preventDefault();
-    }
-  );
+    item.addEventListener(
+      "dragstart",
+      event => {
 
-  item.addEventListener(
-    "pointerdown",
-    event => {
-
-      if (
-        event.pointerType === "mouse" &&
-        event.button !== 0
-      ) {
-        return;
+        event.preventDefault();
       }
+    );
 
-      const rect =
-        item.getBoundingClientRect();
+    item.addEventListener(
+      "pointerdown",
+      event => {
 
-      const artRect =
-        memoryArt.getBoundingClientRect();
+        if (
+          event.pointerType ===
+            "mouse" &&
+          event.button !== 0
+        ) {
 
-      const scale =
-        memoryScale();
+          return;
+        }
 
-      activeDrag = {
+        const rect =
+          item.getBoundingClientRect();
 
-        item,
+        const artRect =
+          memoryArt
+            .getBoundingClientRect();
 
-        pointerId:
-          event.pointerId,
+        const scale =
+          memoryScale();
 
-        startX:
-          event.clientX,
+        activeDrag = {
 
-        startY:
-          event.clientY,
+          item:
 
-        moved: false,
+            item,
 
-        centerX:
-          (
-            rect.left +
-            rect.width / 2 -
-            artRect.left
-          ) / scale,
+          pointerId:
 
-        centerY:
-          (
-            rect.top +
-            rect.height / 2 -
-            artRect.top
-          ) / scale,
+            event.pointerId,
 
-        offsetX:
-          (
-            event.clientX -
-            rect.left -
-            rect.width / 2
-          ) / scale,
+          startX:
 
-        offsetY:
-          (
-            event.clientY -
-            rect.top -
-            rect.height / 2
-          ) / scale,
+            event.clientX,
 
-        width:
-          item.offsetWidth,
+          startY:
 
-        height:
-          item.offsetHeight,
+            event.clientY,
 
-        transform:
-          getComputedStyle(
-            item
-          ).transform
-      };
-    }
-  );
-});
+          moved:
+
+            false,
+
+          centerX:
+
+            (
+              rect.left +
+              rect.width / 2 -
+              artRect.left
+            ) /
+            scale,
+
+          centerY:
+
+            (
+              rect.top +
+              rect.height / 2 -
+              artRect.top
+            ) /
+            scale,
+
+          offsetX:
+
+            (
+              event.clientX -
+              rect.left -
+              rect.width / 2
+            ) /
+            scale,
+
+          offsetY:
+
+            (
+              event.clientY -
+              rect.top -
+              rect.height / 2
+            ) /
+            scale,
+
+          width:
+
+            item.offsetWidth,
+
+          height:
+
+            item.offsetHeight,
+
+          transform:
+
+            getComputedStyle(
+              item
+            ).transform
+        };
+      }
+    );
+  }
+);
 
 window.addEventListener(
   "pointermove",
@@ -2014,6 +2455,7 @@ window.addEventListener(
       event.pointerId !==
       activeDrag.pointerId
     ) {
+
       return;
     }
 
@@ -2023,22 +2465,26 @@ window.addEventListener(
     const distance =
       Math.hypot(
         event.clientX -
-        drag.startX,
+          drag.startX,
 
         event.clientY -
-        drag.startY
+          drag.startY
       );
 
     if (
       !drag.moved &&
       distance < 7
     ) {
+
       return;
     }
 
-    if (!drag.moved) {
+    if (
+      !drag.moved
+    ) {
 
-      drag.moved = true;
+      drag.moved =
+        true;
 
       drag.item.style.width =
         drag.width + "px";
@@ -2072,7 +2518,8 @@ window.addEventListener(
     event.preventDefault();
 
     const artRect =
-      memoryArt.getBoundingClientRect();
+      memoryArt
+        .getBoundingClientRect();
 
     const scale =
       memoryScale();
@@ -2081,14 +2528,16 @@ window.addEventListener(
       (
         event.clientX -
         artRect.left
-      ) / scale -
+      ) /
+      scale -
       drag.offsetX;
 
     let centerY =
       (
         event.clientY -
         artRect.top
-      ) / scale -
+      ) /
+      scale -
       drag.offsetY;
 
     centerX =
@@ -2123,6 +2572,7 @@ window.addEventListener(
         drag.height / 2
       ) + "px";
   },
+
   {
     passive: false
   }
@@ -2137,18 +2587,24 @@ window.addEventListener(
       event.pointerId !==
       activeDrag.pointerId
     ) {
+
       return;
     }
 
     const finished =
       activeDrag;
 
-    activeDrag = null;
+    activeDrag =
+      null;
 
-    if (!finished.moved) {
+    if (
+      !finished.moved
+    ) {
 
       showMemory(
-        finished.item.dataset.memory
+        finished.item
+          .dataset
+          .memory
       );
     }
   }
@@ -2156,17 +2612,32 @@ window.addEventListener(
 
 function resetMemoryItems() {
 
-  originalItems.forEach(item => {
+  originalItems.forEach(
+    item => {
 
-    contents.appendChild(item);
+      contents.appendChild(
+        item
+      );
 
-    item.style.left = "";
-    item.style.top = "";
-    item.style.width = "";
-    item.style.height = "";
-    item.style.transform = "";
-    item.style.zIndex = "";
-  });
+      item.style.left =
+        "";
+
+      item.style.top =
+        "";
+
+      item.style.width =
+        "";
+
+      item.style.height =
+        "";
+
+      item.style.transform =
+        "";
+
+      item.style.zIndex =
+        "";
+    }
+  );
 }
 
 /* =========================================================
@@ -2179,31 +2650,41 @@ const canvas =
   );
 
 const ctx =
-  canvas.getContext("2d");
+  canvas.getContext(
+    "2d"
+  );
 
 ctx.imageSmoothingEnabled =
   false;
 
 const game = {
 
-  started: false,
+  started:
+    false,
 
-  phase: "idle",
+  phase:
+    "idle",
 
-  lives: 3,
+  lives:
+    3,
 
-  score: 0,
+  score:
+    0,
 
-  question: 0,
+  question:
+    0,
 
   obstacleX:
     canvas.width + 100,
 
-  speed: 7,
+  speed:
+    7,
 
-  jumpStart: 0,
+  jumpStart:
+    0,
 
-  crashStart: 0,
+  crashStart:
+    0,
 
   lastTime:
     performance.now()
@@ -2222,7 +2703,8 @@ const questions = [
       "Water"
     ],
 
-    correct: 2
+    correct:
+      2
   },
 
   {
@@ -2236,7 +2718,8 @@ const questions = [
       "None of the above"
     ],
 
-    correct: 0
+    correct:
+      0
   },
 
   {
@@ -2250,7 +2733,8 @@ const questions = [
       "Definitely not friends with me"
     ],
 
-    correct: 1
+    correct:
+      1
   },
 
   {
@@ -2262,7 +2746,8 @@ const questions = [
       "Tuna"
     ],
 
-    correct: 1
+    correct:
+      1
   },
 
   {
@@ -2276,16 +2761,19 @@ const questions = [
       "The chalk"
     ],
 
-    correct: 2
+    correct:
+      2
   }
 ];
 
 const obstacleTypes = [
+
   "box",
   "coffee",
   "phone",
   "fish",
   "box"
+
 ];
 
 const heartsEl =
@@ -2338,12 +2826,16 @@ const panicComment =
     "panic-fig-comment"
   );
 
-let quizTimer = null;
-let quizDeadline = 0;
+let quizTimer =
+  null;
+
+let quizDeadline =
+  0;
 
 function updateHUD() {
 
-  let hearts = "";
+  let hearts =
+    "";
 
   for (
     let i = 0;
@@ -2366,25 +2858,41 @@ function updateHUD() {
 
 function startPanic() {
 
-  document.getElementById(
-    "panic-start"
-  ).hidden = true;
+  document
+    .getElementById(
+      "panic-start"
+    )
+    .hidden =
+      true;
 
-  document.getElementById(
-    "panic-result"
-  ).hidden = true;
+  document
+    .getElementById(
+      "panic-result"
+    )
+    .hidden =
+      true;
 
-  quizCard.hidden = true;
+  quizCard.hidden =
+    true;
 
-  game.started = true;
-  game.phase = "approach";
+  game.started =
+    true;
 
-  game.lives = 3;
-  game.score = 0;
-  game.question = 0;
+  game.phase =
+    "approach";
+
+  game.lives =
+    3;
+
+  game.score =
+    0;
+
+  game.question =
+    0;
 
   game.obstacleX =
-    canvas.width + 100;
+    canvas.width +
+    100;
 
   panicComment.textContent =
     'FIG: “Try not to get me killed.”';
@@ -2392,23 +2900,28 @@ function startPanic() {
   updateHUD();
 }
 
-document.getElementById(
-  "start-panic"
-).addEventListener(
-  "click",
-  startPanic
-);
+document
+  .getElementById(
+    "start-panic"
+  )
+  .addEventListener(
+    "click",
+    startPanic
+  );
 
-document.getElementById(
-  "restart-panic"
-).addEventListener(
-  "click",
-  startPanic
-);
+document
+  .getElementById(
+    "restart-panic"
+  )
+  .addEventListener(
+    "click",
+    startPanic
+  );
 
 function showQuestion() {
 
-  game.phase = "quiz";
+  game.phase =
+    "quiz";
 
   const q =
     questions[
@@ -2421,10 +2934,14 @@ function showQuestion() {
   quizQuestion.textContent =
     q.question;
 
-  quizAnswers.innerHTML = "";
+  quizAnswers.innerHTML =
+    "";
 
   q.answers.forEach(
-    (answer, index) => {
+    (
+      answer,
+      index
+    ) => {
 
       const button =
         document.createElement(
@@ -2442,7 +2959,12 @@ function showQuestion() {
 
       button.addEventListener(
         "click",
-        () => answerQuestion(index)
+        () => {
+
+          answerQuestion(
+            index
+          );
+        }
       );
 
       quizAnswers.appendChild(
@@ -2451,7 +2973,8 @@ function showQuestion() {
     }
   );
 
-  quizCard.hidden = false;
+  quizCard.hidden =
+    false;
 
   quizDeadline =
     performance.now() +
@@ -2480,10 +3003,13 @@ function updateQuizTimer() {
     );
 
   const seconds =
-    remaining / 1000;
+    remaining /
+    1000;
 
   quizTime.textContent =
-    seconds.toFixed(1);
+    seconds.toFixed(
+      1
+    );
 
   timerFill.style.width =
     (
@@ -2492,21 +3018,27 @@ function updateQuizTimer() {
       100
     ) + "%";
 
-  if (remaining <= 0) {
+  if (
+    remaining <= 0
+  ) {
 
     clearInterval(
       quizTimer
     );
 
-    answerQuestion(-1);
+    answerQuestion(
+      -1
+    );
   }
 }
 
 function answerQuestion(index) {
 
   if (
-    game.phase !== "quiz"
+    game.phase !==
+    "quiz"
   ) {
+
     return;
   }
 
@@ -2514,18 +3046,23 @@ function answerQuestion(index) {
     quizTimer
   );
 
-  quizCard.hidden = true;
+  quizCard.hidden =
+    true;
 
   const q =
     questions[
       game.question
     ];
 
-  if (index === q.correct) {
+  if (
+    index ===
+    q.correct
+  ) {
 
     game.score++;
 
-    game.phase = "jump";
+    game.phase =
+      "jump";
 
     game.jumpStart =
       performance.now();
@@ -2541,7 +3078,8 @@ function answerQuestion(index) {
 
     game.lives--;
 
-    game.phase = "crash";
+    game.phase =
+      "crash";
 
     game.crashStart =
       performance.now();
@@ -2596,7 +3134,8 @@ function advanceGame() {
   }
 
   game.obstacleX =
-    canvas.width + 100;
+    canvas.width +
+    100;
 
   game.phase =
     "approach";
@@ -2604,10 +3143,14 @@ function advanceGame() {
 
 function finishPanic() {
 
-  game.started = false;
-  game.phase = "finished";
+  game.started =
+    false;
 
-  quizCard.hidden = true;
+  game.phase =
+    "finished";
+
+  quizCard.hidden =
+    true;
 
   const result =
     document.getElementById(
@@ -2624,7 +3167,8 @@ function finishPanic() {
       "result-message"
     );
 
-  result.hidden = false;
+  result.hidden =
+    false;
 
   if (
     game.lives <= 0
@@ -2642,7 +3186,9 @@ function finishPanic() {
   title.textContent =
     `${game.score}/5`;
 
-  if (game.score === 5) {
+  if (
+    game.score === 5
+  ) {
 
     message.textContent =
       "YOU ACTUALLY KNOW ME. WEIRD.";
@@ -2667,6 +3213,10 @@ function finishPanic() {
       "GET OUT OF MY ROOM.";
   }
 }
+
+/* =========================================================
+   PIXEL ART
+========================================================= */
 
 function pixelRect(
   x,
@@ -2693,10 +3243,12 @@ function drawPixelFig(
   time
 ) {
 
-  let jump = 0;
+  let jump =
+    0;
 
   if (
-    game.phase === "jump"
+    game.phase ===
+    "jump"
   ) {
 
     const elapsed =
@@ -2706,22 +3258,28 @@ function drawPixelFig(
     const progress =
       Math.min(
         1,
-        elapsed / 850
+        elapsed /
+        850
       );
 
     jump =
       Math.sin(
         progress *
         Math.PI
-      ) * 165;
+      ) *
+      165;
   }
 
-  let tilt = 0;
+  let tilt =
+    0;
 
   if (
-    game.phase === "crash"
+    game.phase ===
+    "crash"
   ) {
-    tilt = 15;
+
+    tilt =
+      15;
   }
 
   const y =
@@ -2749,16 +3307,61 @@ function drawPixelFig(
 
   /* BLACK PIXEL OUTLINE */
 
-  pixelRect(13, -3, 30, 31, "#111");
-  pixelRect(66, -3, 30, 31, "#111");
+  pixelRect(
+    13,
+    -3,
+    30,
+    31,
+    "#111"
+  );
 
-  pixelRect(3, 13, 104, 70, "#111");
-  pixelRect(-4, 28, 118, 46, "#111");
+  pixelRect(
+    66,
+    -3,
+    30,
+    31,
+    "#111"
+  );
 
-  pixelRect(35, 72, 45, 47, "#111");
+  pixelRect(
+    3,
+    13,
+    104,
+    70,
+    "#111"
+  );
 
-  pixelRect(24, 79, 20, 32, "#111");
-  pixelRect(71, 79, 20, 32, "#111");
+  pixelRect(
+    -4,
+    28,
+    118,
+    46,
+    "#111"
+  );
+
+  pixelRect(
+    35,
+    72,
+    45,
+    47,
+    "#111"
+  );
+
+  pixelRect(
+    24,
+    79,
+    20,
+    32,
+    "#111"
+  );
+
+  pixelRect(
+    71,
+    79,
+    20,
+    32,
+    "#111"
+  );
 
   /* WHITE FIG */
 
@@ -2860,10 +3463,14 @@ function drawPixelFig(
 
   const runFrame =
     Math.floor(
-      time / 120
-    ) % 2;
+      time /
+      120
+    ) %
+    2;
 
-  if (runFrame === 0) {
+  if (
+    runFrame === 0
+  ) {
 
     pixelRect(
       39,
@@ -2941,7 +3548,10 @@ function drawObstacle(
   ground
 ) {
 
-  if (type === "coffee") {
+  if (
+    type ===
+    "coffee"
+  ) {
 
     pixelRect(
       x,
@@ -2962,7 +3572,8 @@ function drawObstacle(
     ctx.strokeStyle =
       "#111";
 
-    ctx.lineWidth = 5;
+    ctx.lineWidth =
+      5;
 
     ctx.strokeRect(
       x,
@@ -2981,7 +3592,10 @@ function drawObstacle(
     return;
   }
 
-  if (type === "phone") {
+  if (
+    type ===
+    "phone"
+  ) {
 
     pixelRect(
       x,
@@ -3010,7 +3624,10 @@ function drawObstacle(
     return;
   }
 
-  if (type === "fish") {
+  if (
+    type ===
+    "fish"
+  ) {
 
     pixelRect(
       x,
@@ -3058,7 +3675,8 @@ function drawObstacle(
   ctx.strokeStyle =
     "#111";
 
-  ctx.lineWidth = 5;
+  ctx.lineWidth =
+    5;
 
   ctx.strokeRect(
     x,
@@ -3118,7 +3736,8 @@ function drawGame(time) {
   ) {
 
     const x =
-      i * 470 -
+      i *
+      470 -
       cloudMove +
       canvas.width;
 
@@ -3151,7 +3770,8 @@ function drawGame(time) {
     (
       time *
       .18
-    ) % 120;
+    ) %
+    120;
 
   for (
     let x =
@@ -3213,7 +3833,8 @@ function gameLoop(time) {
     game.obstacleX -=
       game.speed *
       (
-        dt / 16
+        dt /
+        16
       );
 
     if (
@@ -3227,13 +3848,15 @@ function gameLoop(time) {
 
   if (
     game.started &&
-    game.phase === "jump"
+    game.phase ===
+      "jump"
   ) {
 
     game.obstacleX -=
       16 *
       (
-        dt / 16
+        dt /
+        16
       );
 
     if (
@@ -3248,7 +3871,8 @@ function gameLoop(time) {
 
   if (
     game.started &&
-    game.phase === "crash"
+    game.phase ===
+      "crash"
   ) {
 
     if (
@@ -3261,7 +3885,9 @@ function gameLoop(time) {
     }
   }
 
-  drawGame(time);
+  drawGame(
+    time
+  );
 
   requestAnimationFrame(
     gameLoop
@@ -3272,15 +3898,80 @@ requestAnimationFrame(
   gameLoop
 );
 
+/* =========================================================
+   KIWI APPLE MENU
+========================================================= */
+
+const kiwiButton =
+  document.getElementById(
+    "kiwi-button"
+  );
+
+const kiwiDropdown =
+  document.getElementById(
+    "kiwi-dropdown"
+  );
+
+function setKiwiMenu(open) {
+
+  kiwiDropdown.hidden =
+    !open;
+
+  kiwiButton.setAttribute(
+    "aria-expanded",
+    String(open)
+  );
+}
+
+kiwiButton.addEventListener(
+  "click",
+  event => {
+
+    event.stopPropagation();
+
+    setKiwiMenu(
+      kiwiDropdown.hidden
+    );
+  }
+);
+
+kiwiDropdown.addEventListener(
+  "click",
+  event => {
+
+    event.stopPropagation();
+  }
+);
+
+document.addEventListener(
+  "click",
+  () => {
+
+    setKiwiMenu(
+      false
+    );
+  }
+);
+
+/* =========================================================
+   ESCAPE
+========================================================= */
+
 window.addEventListener(
   "keydown",
   event => {
 
     if (
-      event.key !== "Escape"
+      event.key !==
+      "Escape"
     ) {
+
       return;
     }
+
+    setKiwiMenu(
+      false
+    );
 
     if (
       !memoryCard.hidden
@@ -3288,9 +3979,13 @@ window.addEventListener(
 
       closeMemoryCard();
 
-    } else if (boxOpen) {
+    } else if (
+      boxOpen
+    ) {
 
-      setBoxState(false);
+      setBoxState(
+        false
+      );
     }
   }
 );

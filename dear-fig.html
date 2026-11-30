@@ -1,0 +1,3394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1.0"
+>
+
+<meta
+  name="description"
+  content="Dear Fig — ask Fig for advice, confess something, complain, gossip, or leave a question."
+>
+
+<title>Dear Fig</title>
+
+<link
+  rel="preconnect"
+  href="https://fonts.googleapis.com"
+>
+
+<link
+  rel="preconnect"
+  href="https://fonts.gstatic.com"
+  crossorigin
+>
+
+<link
+  href="https://fonts.googleapis.com/css2?family=Bungee&family=DM+Mono:wght@400;500&family=Quicksand:wght@500;600;700&display=swap"
+  rel="stylesheet"
+>
+
+<style>
+
+/* =========================================================
+   COLORS
+========================================================= */
+
+:root {
+
+  --ink:
+    #181616;
+
+  --cream:
+    #f6efdd;
+
+  --paper:
+    #fffaf0;
+
+  --red:
+    #c9323d;
+
+  --dark-red:
+    #8d2028;
+
+  --pink:
+    #e99bac;
+
+  --yellow:
+    #f1d465;
+
+  --blue:
+    #9fc9dd;
+
+  --gray:
+    #d5d0c6;
+
+  --line:
+    #b8afa2;
+
+}
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+
+  box-sizing:
+    border-box;
+
+}
+
+
+html {
+
+  scroll-behavior:
+    smooth;
+
+}
+
+
+body {
+
+  margin:
+    0;
+
+  min-height:
+    100vh;
+
+  color:
+    var(--ink);
+
+  font-family:
+    "Quicksand",
+    Arial,
+    sans-serif;
+
+  background:
+
+    repeating-linear-gradient(
+      0deg,
+      rgba(
+        0,
+        0,
+        0,
+        .025
+      )
+      0
+      1px,
+      transparent
+      1px
+      5px
+    ),
+
+    var(--cream);
+
+}
+
+
+button,
+input,
+textarea {
+
+  font:
+    inherit;
+
+}
+
+
+button {
+
+  color:
+    inherit;
+
+  cursor:
+    pointer;
+
+}
+
+
+img {
+
+  display:
+    block;
+
+  max-width:
+    100%;
+
+}
+
+
+a {
+
+  color:
+    inherit;
+
+  text-decoration:
+    none;
+
+}
+
+
+:focus-visible {
+
+  outline:
+    4px
+    solid
+    var(--red);
+
+  outline-offset:
+    4px;
+
+}
+
+
+::selection {
+
+  background:
+    var(--red);
+
+  color:
+    white;
+
+}
+
+
+/* =========================================================
+   ACCESSIBILITY
+========================================================= */
+
+.skip-link {
+
+  position:
+    fixed;
+
+  top:
+    -100px;
+
+  left:
+    12px;
+
+  z-index:
+    9999;
+
+  padding:
+    9px
+    12px;
+
+  border:
+    3px
+    solid
+    var(--ink);
+
+  background:
+    var(--yellow);
+
+  font-weight:
+    800;
+
+}
+
+
+.skip-link:focus {
+
+  top:
+    12px;
+
+}
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page {
+
+  width:
+    min(
+      1180px,
+      calc(
+        100% - 28px
+      )
+    );
+
+  margin:
+    0
+    auto;
+
+  padding:
+    34px
+    0
+    110px;
+
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+
+  position:
+    relative;
+
+  padding:
+    22px
+    0
+    26px;
+
+  border-bottom:
+    5px
+    solid
+    var(--ink);
+
+}
+
+
+.hero-top {
+
+  display:
+    flex;
+
+  justify-content:
+    space-between;
+
+  align-items:
+    start;
+
+  gap:
+    20px;
+
+}
+
+
+.hero h1 {
+
+  margin:
+    0;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    clamp(
+      70px,
+      13vw,
+      160px
+    );
+
+  line-height:
+    .74;
+
+  letter-spacing:
+    -.065em;
+
+}
+
+
+.hero h1 span {
+
+  color:
+    var(--red);
+
+}
+
+
+.hero-copy {
+
+  max-width:
+    650px;
+
+  margin-top:
+    16px;
+
+  font-size:
+    17px;
+
+  line-height:
+    1.55;
+
+  font-weight:
+    700;
+
+}
+
+
+.hero-note {
+
+  flex:
+    0
+    0
+    220px;
+
+  padding:
+    12px;
+
+  border:
+    3px
+    solid
+    var(--ink);
+
+  background:
+    var(--yellow);
+
+  box-shadow:
+    5px
+    5px
+    0
+    var(--ink);
+
+  transform:
+    rotate(
+      2deg
+    );
+
+  font:
+    700
+    9px/1.5
+    "DM Mono",
+    monospace;
+
+}
+
+
+.hero-note strong {
+
+  display:
+    block;
+
+  margin-bottom:
+    5px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    18px;
+
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+========================================================= */
+
+.main-grid {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    minmax(
+      0,
+      1.45fr
+    )
+    minmax(
+      270px,
+      .55fr
+    );
+
+  gap:
+    28px;
+
+  margin-top:
+    30px;
+
+  align-items:
+    start;
+
+}
+
+
+/* =========================================================
+   FORM SHEET
+========================================================= */
+
+.form-sheet {
+
+  position:
+    relative;
+
+  padding:
+    30px;
+
+  border:
+    4px
+    solid
+    var(--ink);
+
+  background:
+    var(--paper);
+
+  box-shadow:
+    9px
+    9px
+    0
+    var(--ink);
+
+}
+
+
+.form-sheet::before {
+
+  content:
+    "";
+
+  position:
+    absolute;
+
+  width:
+    110px;
+
+  height:
+    26px;
+
+  top:
+    -14px;
+
+  left:
+    50%;
+
+  transform:
+    translateX(
+      -50%
+    )
+    rotate(
+      -2deg
+    );
+
+  background:
+    rgba(
+      233,
+      155,
+      172,
+      .85
+    );
+
+  border:
+    2px
+    solid
+    rgba(
+      24,
+      22,
+      22,
+      .2
+    );
+
+}
+
+
+.form-sheet::after {
+
+  content:
+    "NO SPAM. NO BORING QUESTIONS.";
+
+  position:
+    absolute;
+
+  top:
+    22px;
+
+  right:
+    22px;
+
+  padding:
+    5px
+    7px;
+
+  border:
+    2px
+    solid
+    var(--red);
+
+  color:
+    var(--red);
+
+  font:
+    700
+    7px
+    "DM Mono",
+    monospace;
+
+  transform:
+    rotate(
+      3deg
+    );
+
+}
+
+
+.form-title {
+
+  margin:
+    0
+    0
+    8px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    38px;
+
+  line-height:
+    .9;
+
+}
+
+
+.form-intro {
+
+  max-width:
+    580px;
+
+  margin:
+    0
+    0
+    25px;
+
+  font:
+    500
+    9px/1.6
+    "DM Mono",
+    monospace;
+
+}
+
+
+/* =========================================================
+   FIELDS
+========================================================= */
+
+.field {
+
+  display:
+    grid;
+
+  gap:
+    7px;
+
+  margin-bottom:
+    20px;
+
+}
+
+
+.field label,
+fieldset legend {
+
+  font:
+    700
+    10px
+    "DM Mono",
+    monospace;
+
+  text-transform:
+    uppercase;
+
+  letter-spacing:
+    .03em;
+
+}
+
+
+.field input,
+.field textarea {
+
+  width:
+    100%;
+
+  padding:
+    11px
+    0;
+
+  border:
+    0;
+
+  border-bottom:
+    3px
+    solid
+    var(--ink);
+
+  border-radius:
+    0;
+
+  background:
+    transparent;
+
+  color:
+    var(--ink);
+
+  outline:
+    none;
+
+}
+
+
+.field input:focus,
+.field textarea:focus {
+
+  border-bottom-color:
+    var(--red);
+
+}
+
+
+.field textarea {
+
+  min-height:
+    190px;
+
+  resize:
+    vertical;
+
+  padding:
+    12px;
+
+  border:
+    3px
+    solid
+    var(--ink);
+
+  background:
+
+    repeating-linear-gradient(
+      0deg,
+      transparent
+      0
+      31px,
+      rgba(
+        24,
+        22,
+        22,
+        .14
+      )
+      31px
+      32px
+    ),
+
+    #fffdf7;
+
+  line-height:
+    2;
+
+}
+
+
+.help {
+
+  font:
+    500
+    7.5px
+    "DM Mono",
+    monospace;
+
+  color:
+    #6e6661;
+
+}
+
+
+.counter {
+
+  text-align:
+    right;
+
+  font:
+    500
+    7px
+    "DM Mono",
+    monospace;
+
+  color:
+    #6e6661;
+
+}
+
+
+/* =========================================================
+   CATEGORY
+========================================================= */
+
+fieldset {
+
+  margin:
+    0
+    0
+    22px;
+
+  padding:
+    0;
+
+  border:
+    0;
+
+}
+
+
+fieldset legend {
+
+  margin-bottom:
+    10px;
+
+  padding: 0;
+
+}
+
+
+.category-grid {
+
+  display:
+    flex;
+
+  flex-wrap:
+    wrap;
+
+  gap:
+    8px;
+
+}
+
+
+.category {
+
+  position:
+    relative;
+
+}
+
+
+.category input {
+
+  position:
+    absolute;
+
+  opacity:
+    0;
+
+  pointer-events:
+    none;
+
+}
+
+
+.category span {
+
+  min-height:
+    42px;
+
+  padding:
+    9px
+    11px;
+
+  display:
+    flex;
+
+  align-items:
+    center;
+
+  gap:
+    6px;
+
+  border:
+    3px
+    solid
+    var(--ink);
+
+  background:
+    white;
+
+  box-shadow:
+    3px
+    3px
+    0
+    var(--ink);
+
+  font:
+    700
+    8px
+    "DM Mono",
+    monospace;
+
+  transform:
+    rotate(
+      var(
+        --tilt,
+        0deg
+      )
+    );
+
+}
+
+
+.category:nth-child(1) span {
+
+  --tilt:
+    -1deg;
+
+}
+
+
+.category:nth-child(2) span {
+
+  --tilt:
+    1deg;
+
+}
+
+
+.category:nth-child(3) span {
+
+  --tilt:
+    -2deg;
+
+}
+
+
+.category:nth-child(4) span {
+
+  --tilt:
+    1.5deg;
+
+}
+
+
+.category:nth-child(5) span {
+
+  --tilt:
+    -.5deg;
+
+}
+
+
+.category:nth-child(6) span {
+
+  --tilt:
+    2deg;
+
+}
+
+
+.category
+input:checked
++
+span {
+
+  background:
+    var(--red);
+
+  color:
+    #fff;
+
+  transform:
+
+    translate(
+      2px,
+      2px
+    )
+
+    rotate(
+      0deg
+    );
+
+  box-shadow:
+    1px
+    1px
+    0
+    var(--ink);
+
+}
+
+
+.category
+input:focus-visible
++
+span {
+
+  outline:
+    4px
+    solid
+    var(--yellow);
+
+  outline-offset:
+    3px;
+
+}
+
+
+/* =========================================================
+   INTENSITY
+========================================================= */
+
+.intensity-grid {
+
+  display:
+    grid;
+
+  grid-template-columns:
+    repeat(
+      4,
+      1fr
+    );
+
+  gap:
+    7px;
+
+}
+
+
+.intensity {
+
+  position:
+    relative;
+
+}
+
+
+.intensity input {
+
+  position:
+    absolute;
+
+  opacity:
+    0;
+
+  pointer-events:
+    none;
+
+}
+
+
+.intensity span {
+
+  min-height:
+    64px;
+
+  padding:
+    8px;
+
+  display:
+    grid;
+
+  place-items:
+    center;
+
+  border:
+    3px
+    solid
+    var(--ink);
+
+  background:
+    #fff;
+
+  text-align:
+    center;
+
+  box-shadow:
+    3px
+    3px
+    0
+    var(--ink);
+
+  font:
+    700
+    7px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.intensity b {
+
+  display:
+    block;
+
+  font-size:
+    19px;
+
+}
+
+
+.intensity
+input:checked
++
+span {
+
+  background:
+    var(--yellow);
+
+  transform:
+    translate(
+      2px,
+      2px
+    );
+
+  box-shadow:
+    1px
+    1px
+    0
+    var(--ink);
+
+}
+
+
+.intensity
+input:focus-visible
++
+span {
+
+  outline:
+    4px
+    solid
+    var(--red);
+
+  outline-offset:
+    3px;
+
+}
+
+
+/* =========================================================
+   SEND
+========================================================= */
+
+.send-area {
+
+  margin-top:
+    27px;
+
+  padding-top:
+    20px;
+
+  border-top:
+    4px
+    solid
+    var(--ink);
+
+  display:
+    flex;
+
+  justify-content:
+    space-between;
+
+  gap:
+    14px;
+
+  align-items:
+    center;
+
+  flex-wrap:
+    wrap;
+
+}
+
+
+.send-btn {
+
+  min-height:
+    52px;
+
+  padding:
+    11px
+    18px;
+
+  border:
+    4px
+    solid
+    var(--ink);
+
+  background:
+    var(--red);
+
+  color:
+    white;
+
+  box-shadow:
+    6px
+    6px
+    0
+    var(--ink);
+
+  font:
+    700
+    10px
+    "DM Mono",
+    monospace;
+
+  text-transform:
+    uppercase;
+
+}
+
+
+.send-btn:hover {
+
+  transform:
+    translate(
+      2px,
+      2px
+    );
+
+  box-shadow:
+    4px
+    4px
+    0
+    var(--ink);
+
+}
+
+
+.send-note {
+
+  max-width:
+    280px;
+
+  font:
+    500
+    7.5px/1.5
+    "DM Mono",
+    monospace;
+
+  color:
+    #6d625c;
+
+}
+
+
+/* =========================================================
+   FIG SIDE
+========================================================= */
+
+.fig-side {
+
+  display:
+    grid;
+
+  gap:
+    18px;
+
+}
+
+
+.fig-card {
+
+  position:
+    relative;
+
+  padding:
+    14px;
+
+  border:
+    4px
+    solid
+    var(--ink);
+
+  background:
+    var(--pink);
+
+  box-shadow:
+    7px
+    7px
+    0
+    var(--ink);
+
+  transform:
+    rotate(
+      1deg
+    );
+
+}
+
+
+.fig-card::before {
+
+  content:
+    "FIG'S OFFICIAL OPINION";
+
+  position:
+    absolute;
+
+  top:
+    -12px;
+
+  left:
+    14px;
+
+  padding:
+    4px
+    7px;
+
+  border:
+    2px
+    solid
+    var(--ink);
+
+  background:
+    var(--yellow);
+
+  font:
+    700
+    7px
+    "DM Mono",
+    monospace;
+
+  transform:
+    rotate(
+      -3deg
+    );
+
+}
+
+
+.fig-card img {
+
+  width:
+    100%;
+
+  aspect-ratio:
+    1 / .82;
+
+  object-fit:
+    contain;
+
+  border:
+    3px
+    solid
+    var(--ink);
+
+  background:
+    var(--paper);
+
+}
+
+
+.fig-talk {
+
+  margin-top:
+    10px;
+
+  padding:
+    10px;
+
+  border:
+    3px
+    solid
+    var(--ink);
+
+  background:
+    white;
+
+  font:
+    700
+    9px/1.55
+    "DM Mono",
+    monospace;
+
+}
+
+
+/* =========================================================
+   LITTLE NOTES
+========================================================= */
+
+.note-card {
+
+  padding:
+    14px;
+
+  border:
+    3px
+    solid
+    var(--ink);
+
+  background:
+    var(--yellow);
+
+  box-shadow:
+    5px
+    5px
+    0
+    var(--ink);
+
+  transform:
+    rotate(
+      -1.5deg
+    );
+
+}
+
+
+.note-card h2 {
+
+  margin:
+    0
+    0
+    8px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    23px;
+
+}
+
+
+.note-card p {
+
+  margin: 0;
+
+  font:
+    700
+    8px/1.6
+    "DM Mono",
+    monospace;
+
+}
+
+
+/* =========================================================
+   RESPONSE
+========================================================= */
+
+.response-card {
+
+  display:
+    none;
+
+  position:
+    relative;
+
+  padding:
+    18px;
+
+  border:
+    4px
+    solid
+    var(--ink);
+
+  background:
+    white;
+
+  box-shadow:
+    7px
+    7px
+    0
+    var(--ink);
+
+}
+
+
+.response-card.show {
+
+  display:
+    block;
+
+}
+
+
+.response-card::before {
+
+  content:
+    "RECEIVED";
+
+  position:
+    absolute;
+
+  top:
+    -14px;
+
+  right:
+    14px;
+
+  padding:
+    5px
+    8px;
+
+  border:
+    3px
+    solid
+    var(--red);
+
+  color:
+    var(--red);
+
+  background:
+    var(--paper);
+
+  font:
+    700
+    8px
+    "DM Mono",
+    monospace;
+
+  transform:
+    rotate(
+      5deg
+    );
+
+}
+
+
+.response-card h2 {
+
+  margin:
+    0
+    0
+    10px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    25px;
+
+}
+
+
+.response-meta {
+
+  margin-bottom:
+    10px;
+
+  font:
+    500
+    7px
+    "DM Mono",
+    monospace;
+
+  color:
+    #6c6161;
+
+}
+
+
+.response-text {
+
+  padding-left:
+    12px;
+
+  border-left:
+    6px
+    solid
+    var(--red);
+
+  font:
+    700
+    10px/1.6
+    "DM Mono",
+    monospace;
+
+}
+
+
+.again-btn {
+
+  margin-top:
+    14px;
+
+  padding:
+    8px
+    10px;
+
+  border:
+    3px
+    solid
+    var(--ink);
+
+  background:
+    var(--yellow);
+
+  box-shadow:
+    3px
+    3px
+    0
+    var(--ink);
+
+  font:
+    700
+    8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+
+  margin-top:
+    42px;
+
+  padding-top:
+    18px;
+
+  border-top:
+    4px
+    solid
+    var(--ink);
+
+  display:
+    flex;
+
+  justify-content:
+    space-between;
+
+  gap:
+    14px;
+
+  flex-wrap:
+    wrap;
+
+  font:
+    500
+    8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.footer strong {
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    17px;
+
+}
+
+
+/* =========================================================
+   KIWI NAV
+========================================================= */
+
+.kiwi-wrap {
+
+  position:
+    fixed;
+
+  left:
+    16px;
+
+  bottom:
+    16px;
+
+  z-index:
+    4000;
+
+}
+
+
+.kiwi-btn {
+
+  width:
+    72px;
+
+  height:
+    72px;
+
+  border:
+    0;
+
+  background:
+    transparent;
+
+  padding: 0;
+
+  filter:
+    drop-shadow(
+      4px
+      4px
+      0
+      rgba(
+        0,
+        0,
+        0,
+        .22
+      )
+    );
+
+}
+
+
+.kiwi-btn img {
+
+  width:
+    100%;
+
+  height:
+    100%;
+
+  object-fit:
+    contain;
+
+}
+
+
+.kiwi-menu {
+
+  position:
+    absolute;
+
+  left:
+    8px;
+
+  bottom:
+    80px;
+
+  width:
+    260px;
+
+  display:
+    none;
+
+  padding:
+    9px;
+
+  border:
+    4px
+    solid
+    var(--ink);
+
+  background:
+    var(--paper);
+
+  box-shadow:
+    6px
+    6px
+    0
+    var(--ink);
+
+}
+
+
+.kiwi-menu.open {
+
+  display:
+    block;
+
+}
+
+
+.kiwi-menu strong {
+
+  display:
+    block;
+
+  margin-bottom:
+    6px;
+
+  font-family:
+    "Bungee",
+    Impact,
+    sans-serif;
+
+  font-size:
+    16px;
+
+}
+
+
+.kiwi-menu a {
+
+  display:
+    block;
+
+  padding:
+    8px;
+
+  border-bottom:
+    2px
+    solid
+    var(--ink);
+
+  font:
+    700
+    8px
+    "DM Mono",
+    monospace;
+
+}
+
+
+.kiwi-menu a:last-child {
+
+  border-bottom:
+    0;
+
+}
+
+
+.kiwi-menu a:hover {
+
+  background:
+    var(--yellow);
+
+}
+
+
+.kiwi-menu
+a[aria-current="page"] {
+
+  background:
+    var(--red);
+
+  color:
+    white;
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media
+(max-width:850px) {
+
+  .hero-top {
+
+    display:
+      block;
+
+  }
+
+
+  .hero-note {
+
+    margin-top:
+      18px;
+
+  }
+
+
+  .main-grid {
+
+    grid-template-columns:
+      1fr;
+
+  }
+
+
+  .fig-side {
+
+    grid-template-columns:
+      1fr
+      1fr;
+
+  }
+
+
+  .response-card {
+
+    grid-column:
+      1 / -1;
+
+  }
+
+}
+
+
+@media
+(max-width:600px) {
+
+  .page {
+
+    width:
+      min(
+        100% - 16px,
+        1180px
+      );
+
+  }
+
+
+  .form-sheet {
+
+    padding:
+      24px
+      17px;
+
+  }
+
+
+  .form-sheet::after {
+
+    display:
+      none;
+
+  }
+
+
+  .intensity-grid {
+
+    grid-template-columns:
+      1fr
+      1fr;
+
+  }
+
+
+  .fig-side {
+
+    grid-template-columns:
+      1fr;
+
+  }
+
+
+  .send-area {
+
+    display:
+      grid;
+
+  }
+
+
+  .send-btn {
+
+    width:
+      100%;
+
+  }
+
+}
+
+
+@media
+(prefers-reduced-motion:reduce) {
+
+  html {
+
+    scroll-behavior:
+      auto;
+
+  }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<a
+  class="skip-link"
+  href="#dearFigForm"
+>
+  Skip to Dear Fig form
+</a>
+
+
+<main class="page">
+
+
+<!-- =====================================================
+     HERO
+====================================================== -->
+
+<header class="hero">
+
+
+  <div class="hero-top">
+
+
+    <div>
+
+
+      <h1>
+
+        DEAR
+        <span>
+          FIG.
+        </span>
+
+      </h1>
+
+
+      <p class="hero-copy">
+
+        Advice.
+
+        Confessions.
+
+        Gossip.
+
+        Complaints.
+
+        Weird questions.
+
+        Whatever.
+
+        Put it here and Fig will decide
+        whether you deserve an answer.
+
+      </p>
+
+    </div>
+
+
+    <div class="hero-note">
+
+
+      <strong>
+
+        HOUSE RULES
+
+      </strong>
+
+
+      01. don't lie to me.
+
+      <br>
+
+      02. don't be boring.
+
+      <br>
+
+      03. don't blame me
+      for what happens next.
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- =====================================================
+     CONTENT
+====================================================== -->
+
+<section class="main-grid">
+
+
+<!-- =====================================================
+     FORM
+====================================================== -->
+
+<section class="form-sheet">
+
+
+  <h2 class="form-title">
+
+    SAY IT.
+
+  </h2>
+
+
+  <p class="form-intro">
+
+    Fill this out.
+
+    Be anonymous if you want.
+
+    Fig does not need your government name.
+
+    Required fields are marked with *.
+
+  </p>
+
+
+  <form
+    id="dearFigForm"
+    novalidate
+  >
+
+
+    <!-- ===============================================
+         ALIAS
+    ================================================ -->
+
+    <div class="field">
+
+
+      <label for="alias">
+
+        FROM / ALIAS
+
+      </label>
+
+
+      <input
+        id="alias"
+        name="alias"
+        maxlength="30"
+        placeholder="anonymous menace"
+      >
+
+
+      <span class="help">
+
+        optional.
+
+        cowardice permitted.
+
+      </span>
+
+    </div>
+
+
+    <!-- ===============================================
+         CATEGORY
+    ================================================ -->
+
+    <fieldset>
+
+
+      <legend>
+
+        WHAT IS THIS? *
+
+      </legend>
+
+
+      <div class="category-grid">
+
+
+        <label class="category">
+
+          <input
+            type="radio"
+            name="category"
+            value="advice"
+            required
+          >
+
+          <span>
+            💗 ADVICE
+          </span>
+
+        </label>
+
+
+        <label class="category">
+
+          <input
+            type="radio"
+            name="category"
+            value="confession"
+          >
+
+          <span>
+            🤫 CONFESSION
+          </span>
+
+        </label>
+
+
+        <label class="category">
+
+          <input
+            type="radio"
+            name="category"
+            value="gossip"
+          >
+
+          <span>
+            ☕ GOSSIP
+          </span>
+
+        </label>
+
+
+        <label class="category">
+
+          <input
+            type="radio"
+            name="category"
+            value="complaint"
+          >
+
+          <span>
+            😾 COMPLAINT
+          </span>
+
+        </label>
+
+
+        <label class="category">
+
+          <input
+            type="radio"
+            name="category"
+            value="question"
+          >
+
+          <span>
+            💭 QUESTION
+          </span>
+
+        </label>
+
+
+        <label class="category">
+
+          <input
+            type="radio"
+            name="category"
+            value="serious"
+          >
+
+          <span>
+            🚨 SERIOUS
+          </span>
+
+        </label>
+
+      </div>
+
+    </fieldset>
+
+
+    <!-- ===============================================
+         MESSAGE
+    ================================================ -->
+
+    <div class="field">
+
+
+      <label for="message">
+
+        DEAR FIG... *
+
+      </label>
+
+
+      <textarea
+        id="message"
+        name="message"
+        minlength="10"
+        maxlength="700"
+        required
+        placeholder="Dear Fig, I need to tell you something..."
+      ></textarea>
+
+
+      <div class="counter">
+
+        <span id="messageCount">
+          0
+        </span>
+
+        /700
+
+      </div>
+
+    </div>
+
+
+    <!-- ===============================================
+         INTENSITY
+    ================================================ -->
+
+    <fieldset>
+
+
+      <legend>
+
+        HOW BAD IS IT? *
+
+      </legend>
+
+
+      <div class="intensity-grid">
+
+
+        <label class="intensity">
+
+          <input
+            type="radio"
+            name="severity"
+            value="1"
+            required
+          >
+
+          <span>
+
+            <b>
+              🌱
+            </b>
+
+            NOT THAT DEEP
+
+          </span>
+
+        </label>
+
+
+        <label class="intensity">
+
+          <input
+            type="radio"
+            name="severity"
+            value="2"
+          >
+
+          <span>
+
+            <b>
+              🌼
+            </b>
+
+            KINDA BAD
+
+          </span>
+
+        </label>
+
+
+        <label class="intensity">
+
+          <input
+            type="radio"
+            name="severity"
+            value="3"
+          >
+
+          <span>
+
+            <b>
+              🌸
+            </b>
+
+            GIRL...
+
+          </span>
+
+        </label>
+
+
+        <label class="intensity">
+
+          <input
+            type="radio"
+            name="severity"
+            value="4"
+          >
+
+          <span>
+
+            <b>
+              💥
+            </b>
+
+            OH NO
+
+          </span>
+
+        </label>
+
+      </div>
+
+    </fieldset>
+
+
+    <!-- ===============================================
+         SEND
+    ================================================ -->
+
+    <div class="send-area">
+
+
+      <button
+        class="send-btn"
+        type="submit"
+      >
+
+        SEND TO FIG →
+
+      </button>
+
+
+      <span class="send-note">
+
+        This demo does not send anything
+        to a server.
+
+        Fig's response happens
+        directly on the page.
+
+      </span>
+
+    </div>
+
+  </form>
+
+</section>
+
+
+<!-- =====================================================
+     FIG
+====================================================== -->
+
+<aside class="fig-side">
+
+
+  <section class="fig-card">
+
+
+    <img
+      id="figImage"
+      src="emotions/calm.png"
+      alt="Fig calmly waiting"
+    >
+
+
+    <div
+      class="fig-talk"
+      id="figTalk"
+      aria-live="polite"
+    >
+
+      FIG:
+
+      say what you need to say.
+
+    </div>
+
+  </section>
+
+
+  <section class="note-card">
+
+
+    <h2>
+
+      CURRENT STATUS:
+
+    </h2>
+
+
+    <p>
+
+      listening reluctantly.
+
+      <br><br>
+
+      response quality may vary.
+
+      <br><br>
+
+      complaints about Fig
+      will still be read by Fig.
+
+    </p>
+
+  </section>
+
+
+  <section
+    class="response-card"
+    id="responseCard"
+    aria-live="polite"
+  >
+
+
+    <h2>
+
+      FIG RESPONDED.
+
+    </h2>
+
+
+    <div
+      class="response-meta"
+      id="responseMeta"
+    ></div>
+
+
+    <div
+      class="response-text"
+      id="responseText"
+    ></div>
+
+
+    <button
+      class="again-btn"
+      id="writeAgain"
+      type="button"
+    >
+
+      WRITE ANOTHER
+
+    </button>
+
+  </section>
+
+</aside>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+====================================================== -->
+
+<footer class="footer">
+
+
+  <strong>
+
+    THE NINTH ROOM
+
+  </strong>
+
+
+  <span>
+
+    thanks for visiting.
+
+    try not to make
+    worse decisions afterward.
+
+  </span>
+
+</footer>
+
+
+</main>
+
+
+<!-- =====================================================
+     GLOBAL NAV
+====================================================== -->
+
+<div class="kiwi-wrap">
+
+
+  <button
+    class="kiwi-btn"
+    id="kiwiBtn"
+    type="button"
+    aria-expanded="false"
+    aria-controls="kiwiMenu"
+    aria-label="Open Ninth Room navigation"
+  >
+
+
+    <img
+      src="images/kipple.png"
+      alt=""
+    >
+
+  </button>
+
+
+  <nav
+    class="kiwi-menu"
+    id="kiwiMenu"
+    aria-label="Ninth Room navigation"
+  >
+
+
+    <strong>
+
+      GO SOMEWHERE ELSE
+
+    </strong>
+
+
+    <a href="index.html">
+
+      ★ THE NINTH ROOM
+
+    </a>
+
+
+    <a href="memory-box.html">
+
+      ★ MEMORY BOX
+
+    </a>
+
+
+    <a href="memory-box.html#pixel-panic">
+
+      ★ FIG'S PIXEL PANIC
+
+    </a>
+
+
+    <a href="photobooth.html">
+
+      ★ PHOTOBOOTH
+
+    </a>
+
+
+    <a href="fig-blog.html">
+
+      ★ FIG'S BLOG
+
+    </a>
+
+
+    <a href="fig-portfolio.html">
+
+      ★ FIG'S PORTFOLIO
+
+    </a>
+
+
+    <a
+      href="dear-fig.html"
+      aria-current="page"
+    >
+
+      ★ DEAR FIG
+
+    </a>
+
+  </nav>
+
+</div>
+
+
+<script>
+
+"use strict";
+
+
+/* =========================================================
+   RESPONSES
+========================================================= */
+
+const responses = {
+
+
+  advice: {
+
+    1: [
+
+      "You already know the answer. You wanted permission.",
+
+      "Do the simple thing first. You're creating extra problems."
+
+    ],
+
+    2: [
+
+      "Talk to them before you write an entire courtroom scene in your head.",
+
+      "Say what you mean once. Then watch what they actually do."
+
+    ],
+
+    3: [
+
+      "Stop overexplaining yourself to somebody committed to misunderstanding you.",
+
+      "You need a boundary, not another paragraph."
+
+    ],
+
+    4: [
+
+      "Okay. Serious answer: protect yourself first. Pride can wait.",
+
+      "Get somebody trustworthy involved. You do not need to handle everything alone."
+
+    ]
+
+  },
+
+
+  confession: {
+
+    1: [
+
+      "That's it? You're fine.",
+
+      "I've heard worse."
+
+    ],
+
+    2: [
+
+      "Questionable. Recoverable.",
+
+      "I'm judging you, but only a medium amount."
+
+    ],
+
+    3: [
+
+      "Girl. Why would you DO that.",
+
+      "Do not repeat this near witnesses."
+
+    ],
+
+    4: [
+
+      "Oh. OH. Make one sensible decision immediately.",
+
+      "We may actually need a plan."
+
+    ]
+
+  },
+
+
+  gossip: {
+
+    1: [
+
+      "This is barely gossip.",
+
+      "Mild. Bring better evidence next time."
+
+    ],
+
+    2: [
+
+      "Interesting. Continue.",
+
+      "Now this has structure. Who else knows?"
+
+    ],
+
+    3: [
+
+      "Oh that is NASTY.",
+
+      "I just sat up."
+
+    ],
+
+    4: [
+
+      "Lock the door. We need an emergency gossip meeting.",
+
+      "This information cannot leave the room. Except to me."
+
+    ]
+
+  },
+
+
+  complaint: {
+
+    1: [
+
+      "Hiss once and move on.",
+
+      "Annoying, yes. Worth ruining your day? No."
+
+    ],
+
+    2: [
+
+      "Valid complaint. You may dramatically pace for fifteen minutes.",
+
+      "Be irritated. Just don't give them your whole day."
+
+    ],
+
+    3: [
+
+      "No, that would piss me off too.",
+
+      "You need a boundary, not another silent resentment collection."
+
+    ],
+
+    4: [
+
+      "Document everything. This is now a CASE FILE.",
+
+      "That's not petty anymore. Save receipts."
+
+    ]
+
+  },
+
+
+  question: {
+
+    1: [
+
+      "Yes. Probably. Next.",
+
+      "You already know."
+
+    ],
+
+    2: [
+
+      "Ask one more question before deciding.",
+
+      "Not enough information. Suspicious though."
+
+    ],
+
+    3: [
+
+      "There are red flags. I'm not saying run, but put your shoes on.",
+
+      "I need context. And screenshots."
+
+    ],
+
+    4: [
+
+      "Slow down. Get facts. Then decide.",
+
+      "Do not make a huge decision while panicking."
+
+    ]
+
+  },
+
+
+  serious: {
+
+    1: [
+
+      "If it feels serious to you, it counts. Start with the safest next step.",
+
+      "Take it seriously without scaring yourself more than necessary."
+
+    ],
+
+    2: [
+
+      "Write down what happened, what you know, and who can help.",
+
+      "You do not have to solve everything at once."
+
+    ],
+
+    3: [
+
+      "Get support from somebody trustworthy. Don't carry the whole thing alone.",
+
+      "Safety first. Explanation later."
+
+    ],
+
+    4: [
+
+      "Please involve somebody you trust or an appropriate professional right away.",
+
+      "Do the safest thing available first. Everything else can wait."
+
+    ]
+
+  }
+
+};
+
+
+const categoryInfo = {
+
+
+  advice: {
+
+    label:
+      "ADVICE",
+
+    image:
+      "emotions/sass.png",
+
+    reaction:
+      "Fine. I'll give advice."
+
+  },
+
+
+  confession: {
+
+    label:
+      "CONFESSION",
+
+    image:
+      "emotions/shocked.png",
+
+    reaction:
+      "Oh??? Continue."
+
+  },
+
+
+  gossip: {
+
+    label:
+      "GOSSIP",
+
+    image:
+      "emotions/smug.png",
+
+    reaction:
+      "Finally. Something useful."
+
+  },
+
+
+  complaint: {
+
+    label:
+      "COMPLAINT",
+
+    image:
+      "emotions/annoyed.png",
+
+    reaction:
+      "Who annoyed you."
+
+  },
+
+
+  question: {
+
+    label:
+      "QUESTION",
+
+    image:
+      "emotions/calm.png",
+
+    reaction:
+      "Ask."
+
+  },
+
+
+  serious: {
+
+    label:
+      "SERIOUS",
+
+    image:
+      "emotions/calm.png",
+
+    reaction:
+      "Okay. I'm listening."
+
+  }
+
+};
+
+
+const severityInfo = {
+
+  1:
+    "NOT THAT DEEP",
+
+  2:
+    "KINDA BAD",
+
+  3:
+    "GIRL...",
+
+  4:
+    "OH NO"
+
+};
+
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+function pick(
+  array
+) {
+
+  return array[
+    Math.floor(
+      Math.random()
+      *
+      array.length
+    )
+  ];
+
+}
+
+
+/* =========================================================
+   ELEMENTS
+========================================================= */
+
+const form =
+  document.getElementById(
+    "dearFigForm"
+  );
+
+
+const message =
+  document.getElementById(
+    "message"
+  );
+
+
+const messageCount =
+  document.getElementById(
+    "messageCount"
+  );
+
+
+const figImage =
+  document.getElementById(
+    "figImage"
+  );
+
+
+const figTalk =
+  document.getElementById(
+    "figTalk"
+  );
+
+
+const responseCard =
+  document.getElementById(
+    "responseCard"
+  );
+
+
+const responseMeta =
+  document.getElementById(
+    "responseMeta"
+  );
+
+
+const responseText =
+  document.getElementById(
+    "responseText"
+  );
+
+
+/* =========================================================
+   CHARACTER COUNT
+========================================================= */
+
+message.addEventListener(
+  "input",
+  () => {
+
+    messageCount.textContent =
+      message.value.length;
+
+  }
+);
+
+
+/* =========================================================
+   CATEGORY REACTIONS
+========================================================= */
+
+document
+  .querySelectorAll(
+    'input[name="category"]'
+  )
+  .forEach(
+    input => {
+
+
+      input.addEventListener(
+        "change",
+        () => {
+
+
+          const info =
+            categoryInfo[
+              input.value
+            ];
+
+
+          figImage.src =
+            info.image;
+
+
+          figImage.alt =
+            `Fig reacting to ${info.label.toLowerCase()}`;
+
+
+          figTalk.textContent =
+            `FIG: ${info.reaction}`;
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   SEVERITY REACTIONS
+========================================================= */
+
+document
+  .querySelectorAll(
+    'input[name="severity"]'
+  )
+  .forEach(
+    input => {
+
+
+      input.addEventListener(
+        "change",
+        () => {
+
+
+          if (
+            input.value ===
+            "4"
+          ) {
+
+            figImage.src =
+              "emotions/shocked.png";
+
+
+            figTalk.textContent =
+              "FIG: why is it OH NO level.";
+
+          }
+
+        }
+      );
+
+    }
+  );
+
+
+/* =========================================================
+   SUBMIT
+========================================================= */
+
+form.addEventListener(
+  "submit",
+  event => {
+
+
+    event.preventDefault();
+
+
+    if (
+      !form.checkValidity()
+    ) {
+
+
+      form.reportValidity();
+
+
+      figImage.src =
+        "emotions/annoyed.png";
+
+
+      figTalk.textContent =
+        "FIG: you missed a required field.";
+
+
+      return;
+
+    }
+
+
+    const data =
+      new FormData(
+        form
+      );
+
+
+    const category =
+      String(
+        data.get(
+          "category"
+        )
+      );
+
+
+    const severity =
+      Number(
+        data.get(
+          "severity"
+        )
+      );
+
+
+    const alias =
+      String(
+        data.get(
+          "alias"
+        )
+        ||
+        ""
+      )
+      .trim()
+
+      ||
+
+      "anonymous menace";
+
+
+    const answer =
+      pick(
+        responses[
+          category
+        ][
+          severity
+        ]
+      );
+
+
+    responseMeta.textContent =
+      `${categoryInfo[category].label} / ${severityInfo[severity]} / FROM: ${alias}`;
+
+
+    responseText.textContent =
+      `FIG: ${answer}`;
+
+
+    responseCard
+      .classList
+      .add(
+        "show"
+      );
+
+
+    figImage.src =
+      categoryInfo[
+        category
+      ].image;
+
+
+    figTalk.textContent =
+      "FIG: read it. responded. next.";
+
+
+    responseCard.scrollIntoView({
+
+      behavior:
+        window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches
+
+          ? "auto"
+
+          : "smooth",
+
+      block:
+        "center"
+
+    });
+
+  }
+);
+
+
+/* =========================================================
+   RESET
+========================================================= */
+
+document
+  .getElementById(
+    "writeAgain"
+  )
+  .addEventListener(
+    "click",
+    () => {
+
+
+      form.reset();
+
+
+      messageCount.textContent =
+        "0";
+
+
+      responseCard
+        .classList
+        .remove(
+          "show"
+        );
+
+
+      figImage.src =
+        "emotions/calm.png";
+
+
+      figImage.alt =
+        "Fig calmly waiting";
+
+
+      figTalk.textContent =
+        "FIG: say what you need to say.";
+
+
+      form.scrollIntoView({
+
+        behavior:
+          window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+          ).matches
+
+            ? "auto"
+
+            : "smooth",
+
+        block:
+          "start"
+
+      });
+
+    }
+  );
+
+
+/* =========================================================
+   KIWI NAV
+========================================================= */
+
+const kiwiBtn =
+  document.getElementById(
+    "kiwiBtn"
+  );
+
+
+const kiwiMenu =
+  document.getElementById(
+    "kiwiMenu"
+  );
+
+
+kiwiBtn.addEventListener(
+  "click",
+  event => {
+
+
+    event.stopPropagation();
+
+
+    const open =
+      kiwiMenu
+        .classList
+        .toggle(
+          "open"
+        );
+
+
+    kiwiBtn.setAttribute(
+
+      "aria-expanded",
+
+      String(
+        open
+      )
+
+    );
+
+  }
+);
+
+
+document.addEventListener(
+  "click",
+  event => {
+
+
+    if (
+
+      !kiwiMenu.contains(
+        event.target
+      )
+
+      &&
+
+      !kiwiBtn.contains(
+        event.target
+      )
+
+    ) {
+
+
+      kiwiMenu
+        .classList
+        .remove(
+          "open"
+        );
+
+
+      kiwiBtn.setAttribute(
+        "aria-expanded",
+        "false"
+      );
+
+    }
+
+  }
+);
+
+</script>
+
+
+</body>
+
+</html>
