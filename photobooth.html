@@ -1,15 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Ninth Room Photobooth</title>
-
-<link
-  href="https://fonts.googleapis.com/css2?family=Bungee&family=Quicksand:wght@500;600;700&display=swap"
-  rel="stylesheet"
->
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -24,511 +20,304 @@
   --black: #111;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html,
-body {
+html, body {
   margin: 0;
   padding: 0;
-
   overflow-x: hidden;
-
   background: var(--red);
-
   font-family: "Quicksand", Arial, sans-serif;
 }
 
-button,
-input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
+button, input { font: inherit; }
+button { cursor: pointer; }
 
 img {
   display: block;
-
   user-select: none;
   -webkit-user-drag: none;
 }
 
-[hidden] {
-  display: none !important;
-}
-
-/* =========================================================
-   FIXED ARTBOARD
-========================================================= */
+[hidden] { display: none !important; }
 
 .page {
   position: relative;
-
   width: 100%;
-
   overflow: hidden;
-
   background: var(--red);
 }
 
 .art {
   position: absolute;
-
   left: 0;
   top: 0;
-
   width: 1646px;
   height: 925px;
-
   overflow: hidden;
-
   transform-origin: top left;
-
   background:
-    radial-gradient(
-      circle at 79% 3%,
-      rgba(239,255,0,.12),
-      transparent 21%
-    ),
-    radial-gradient(
-      circle at 3% 88%,
-      rgba(239,80,155,.45),
-      transparent 24%
-    ),
+    radial-gradient(circle at 79% 3%, rgba(239,255,0,.12), transparent 21%),
+    radial-gradient(circle at 3% 88%, rgba(239,80,155,.45), transparent 24%),
     var(--red);
 }
 
-/* =========================================================
-   TITLE
-========================================================= */
+/* TITLE */
 
 .title {
   position: absolute;
-
   left: 42px;
   top: 23px;
-
   margin: 0;
-
   font-family: "Bungee", Impact, sans-serif;
   font-size: 89px;
   line-height: 1;
-
   letter-spacing: -4px;
-
   color: var(--cream);
-
   z-index: 30;
 }
 
-.title span {
-  color: var(--yellow);
-}
+.title span { color: var(--yellow); }
 
 .subtitle {
   position: absolute;
-
   left: 49px;
   top: 130px;
-
   margin: 0;
-
-  color: var(--pink);
-
+  color: var(--cream);
   font-family: "Bungee", sans-serif;
   font-size: 17px;
-
   z-index: 30;
 }
 
-/* =========================================================
-   HIRONO — VERY VISIBLE
-========================================================= */
+/* HIRONO */
 
 .hirono-area {
   position: absolute;
-
   right: 47px;
   top: 13px;
-
   width: 360px;
   height: 194px;
-
   z-index: 31;
 }
 
 .hirono {
   position: absolute;
-
   left: 0;
   top: -8px;
-
   width: 180px;
   height: 190px;
-
   object-fit: contain;
-
   transform: rotate(-5deg);
-
-  filter:
-    drop-shadow(
-      7px
-      10px
-      0
-      rgba(0,0,0,.27)
-    );
-
+  filter: drop-shadow(7px 10px 0 rgba(0,0,0,.27));
   cursor: pointer;
 }
 
 .hirono-tag {
   position: absolute;
-
   left: 133px;
   top: 103px;
-
   width: 216px;
-
   padding: 11px 12px;
-
   background: var(--cream);
-
   border: 4px solid var(--black);
-
-  box-shadow:
-    6px 6px 0 var(--black);
-
+  box-shadow: 6px 6px 0 var(--black);
   transform: rotate(2deg);
-
   font-family: "Bungee", sans-serif;
   font-size: 14px;
   line-height: 1.2;
-
   text-align: center;
 }
 
 .hirono-talk {
   position: absolute;
-
   right: 9px;
   top: 12px;
-
   width: 184px;
-
   padding: 10px 12px;
-
   background: white;
-
   border: 3px solid var(--black);
-
   border-radius: 14px;
-
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.25;
-
   transform: rotate(3deg);
-
   display: none;
 }
 
-/* =========================================================
-   MAIN PHOTOBOOTH MACHINE
-========================================================= */
+/* PHOTO MACHINE */
 
 .machine {
   position: absolute;
-
   left: 42px;
   top: 190px;
-
   width: 1050px;
   height: 685px;
-
   background: var(--dark-red);
-
   border: 7px solid var(--black);
-
-  box-shadow:
-    15px 15px 0 var(--black);
-
+  box-shadow: 15px 15px 0 var(--black);
   z-index: 10;
 }
 
-/* =========================================================
-   LIVE PREVIEW
-========================================================= */
-
 .preview-shell {
   position: absolute;
-
   left: 27px;
   top: 27px;
-
   width: 760px;
   height: 500px;
-
   padding: 13px;
-
   background: #261113;
-
   border: 6px solid var(--black);
 }
 
 .stage {
   position: relative;
-
   width: 722px;
   height: 462px;
-
   overflow: hidden;
-
-  background:
-    linear-gradient(
-      135deg,
-      #f7d7cc,
-      #fff2dc 50%,
-      #f5b6ce
-    );
-
+  background: linear-gradient(135deg, #f7d7cc, #fff2dc 50%, #f5b6ce);
   border: 4px solid var(--black);
 }
 
-/* CAMERA */
-
-#camera-video,
-#uploaded-photo {
+#camera-video, #uploaded-photo {
   position: absolute;
-
   inset: 0;
-
   width: 100%;
   height: 100%;
-
   object-fit: cover;
-
   z-index: 1;
 }
 
-#uploaded-photo {
-  display: none;
-}
-
-.mirrored {
-  transform: scaleX(-1);
-}
-
-/* EMPTY CAMERA */
+#uploaded-photo { display: none; }
+.mirrored { transform: scaleX(-1); }
 
 .camera-placeholder {
   position: absolute;
-
   inset: 0;
-
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-
-  background:
-    radial-gradient(
-      circle at 50% 40%,
-      #fff8e9,
-      #f3c9c4
-    );
-
+  background: radial-gradient(circle at 50% 40%, #fff8e9, #f3c9c4);
   text-align: center;
-
   z-index: 0;
 }
 
 .camera-placeholder h2 {
   margin: 0 0 8px;
-
   font-family: "Bungee", sans-serif;
   font-size: 35px;
-
   color: var(--red);
 }
 
 .camera-placeholder p {
   width: 460px;
-
   margin: 0;
-
   font-size: 17px;
   font-weight: 700;
 }
 
-/* OVERLAYS */
-
 .overlay-layer {
   position: absolute;
-
   inset: 0;
-
   pointer-events: none;
-
   z-index: 10;
 }
 
 .stage-item {
   position: absolute;
-
   left: 260px;
   top: 150px;
-
   width: 170px;
-
   transform-origin: center center;
-
   pointer-events: auto;
-
   cursor: grab;
-
   touch-action: none;
-
   user-select: none;
-
   z-index: 12;
 }
 
-.stage-item:active {
-  cursor: grabbing;
-}
+.stage-item:active { cursor: grabbing; }
 
 .stage-item.selected {
-  outline:
-    3px dashed
-    var(--yellow);
-
+  outline: 3px dashed var(--yellow);
   outline-offset: 4px;
 }
 
 .stage-item img {
   width: 100%;
   height: auto;
-
   pointer-events: none;
 }
 
-/* FIG IN PHOTO */
-
 .stage-item.fig-item {
   width: 250px;
-
   z-index: 11;
 }
 
-/* NOTE ITEM */
-
-.note-item {
-  min-height: 110px;
-}
-
-.note-item img {
-  width: 100%;
-}
+.note-item { min-height: 110px; }
+.note-item img { width: 100%; }
 
 .note-item-text {
   position: absolute;
-
   left: 15%;
   top: 22%;
-
   width: 70%;
-
   color: #111;
-
   text-align: center;
-
   font-family: "Quicksand", sans-serif;
   font-size: 15px;
   font-weight: 800;
   line-height: 1.1;
-
   pointer-events: none;
-
   overflow-wrap: anywhere;
 }
 
-/* =========================================================
-   COUNTDOWN / FLASH
-========================================================= */
+/* COUNTDOWN */
 
 .countdown {
   position: absolute;
-
   left: 50%;
   top: 50%;
-
-  transform:
-    translate(-50%, -50%)
-    rotate(-5deg);
-
+  transform: translate(-50%, -50%) rotate(-5deg);
   color: var(--yellow);
-
   font-family: "Bungee", sans-serif;
   font-size: 140px;
-
-  text-shadow:
-    8px 8px 0 var(--black);
-
+  text-shadow: 8px 8px 0 var(--black);
   z-index: 60;
-
   pointer-events: none;
 }
 
 .flash {
   position: absolute;
-
   inset: 0;
-
   background: white;
-
   opacity: 0;
-
   z-index: 70;
-
   pointer-events: none;
-
   transition: opacity .07s;
 }
 
-/* =========================================================
-   SELECTED OBJECT CONTROLS
-========================================================= */
+/* OBJECT EDITING */
 
 .object-tools {
   position: absolute;
-
   left: 27px;
   top: 542px;
-
   width: 760px;
   height: 54px;
-
   display: flex;
   align-items: center;
-
   gap: 8px;
 }
 
 .object-label {
   margin-right: auto;
-
   color: var(--cream);
-
   font-family: "Bungee", sans-serif;
   font-size: 13px;
-
   max-width: 265px;
-
   overflow: hidden;
-
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -536,376 +325,241 @@ img {
 .tool-button {
   min-width: 55px;
   height: 42px;
-
   padding: 5px 11px;
-
   background: var(--cream);
-
   border: 3px solid var(--black);
-
   font-family: "Bungee", sans-serif;
   font-size: 13px;
-
-  box-shadow:
-    3px 3px 0 var(--black);
+  box-shadow: 3px 3px 0 var(--black);
 }
 
-.tool-button:hover {
-  background: var(--yellow);
-}
+.tool-button:hover { background: var(--yellow); }
+.tool-button.delete { background: var(--pink); }
 
-.tool-button.delete {
-  background: var(--pink);
-}
-
-/* =========================================================
-   RIGHT CONTROL PANEL
-========================================================= */
+/* CONTROL PANEL */
 
 .control-panel {
   position: absolute;
-
   right: 22px;
   top: 27px;
-
   width: 222px;
   height: 569px;
-
   padding: 13px;
-
   overflow-y: auto;
-
   background: var(--pink);
-
   border: 5px solid var(--black);
-
   scrollbar-width: thin;
 }
 
 .panel-title {
   margin: 0 0 7px;
-
   font-family: "Bungee", sans-serif;
   font-size: 15px;
-
   color: var(--black);
 }
 
 .button-stack {
   display: grid;
-
   gap: 7px;
-
   margin-bottom: 15px;
 }
 
 .control-button {
   width: 100%;
-
   padding: 9px 7px;
-
   background: var(--cream);
-
   border: 3px solid var(--black);
-
   font-family: "Bungee", sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.15;
-
-  box-shadow:
-    3px 3px 0 var(--black);
+  box-shadow: 3px 3px 0 var(--black);
 }
 
-.control-button:hover {
-  background: var(--yellow);
-}
-
+.control-button:hover,
 .control-button.active {
   background: var(--yellow);
 }
 
-/* FIG CONTROL */
-
 .fig-control-row {
   display: grid;
-
-  grid-template-columns:
-    35px
-    1fr
-    35px;
-
+  grid-template-columns: 35px 1fr 35px;
   gap: 5px;
-
   margin-bottom: 7px;
 }
 
 .small-arrow {
   border: 3px solid var(--black);
-
   background: white;
-
   font-family: "Bungee", sans-serif;
-
   cursor: pointer;
 }
 
 .fig-emotion {
   padding: 8px 4px;
-
   background: var(--cream);
-
   border: 3px solid var(--black);
-
   text-align: center;
-
   font-family: "Bungee", sans-serif;
-  font-size: 10px;
+  font-size: 12px;
 }
-
-/* NOTE INPUT */
 
 .note-input {
   width: 100%;
-
   margin-bottom: 6px;
   padding: 8px;
-
   background: white;
-
   border: 3px solid var(--black);
-
   font-weight: 700;
 }
 
-/* SHOT MODE */
-
 .mode-row {
   display: grid;
-
-  grid-template-columns:
-    1fr
-    1fr;
-
+  grid-template-columns: 1fr 1fr;
   gap: 6px;
-
   margin-bottom: 8px;
 }
 
 .mode-button {
   padding: 8px;
-
   border: 3px solid var(--black);
-
   background: white;
-
   font-family: "Bungee", sans-serif;
-  font-size: 10px;
+  font-size: 12px;
 }
 
-.mode-button.active {
-  background: var(--yellow);
-}
-
-/* BIG TAKE BUTTON */
+.mode-button.active { background: var(--yellow); }
 
 .take-button {
   width: 100%;
-
   padding: 13px 5px;
-
   border: 4px solid var(--black);
-
   background: var(--yellow);
-
-  box-shadow:
-    5px 5px 0 var(--black);
-
+  box-shadow: 5px 5px 0 var(--black);
   font-family: "Bungee", sans-serif;
   font-size: 16px;
   line-height: 1.1;
 }
 
 .take-button:active {
-  transform:
-    translate(4px,4px);
-
-  box-shadow:
-    1px 1px 0 var(--black);
+  transform: translate(4px, 4px);
+  box-shadow: 1px 1px 0 var(--black);
 }
 
-/* =========================================================
-   STICKER DOCK
-========================================================= */
+/* STICKERS */
 
 .sticker-dock {
   position: absolute;
-
   left: 27px;
   bottom: 18px;
-
   width: 1000px;
   height: 67px;
-
   padding: 7px;
-
   display: flex;
   align-items: center;
-
   gap: 7px;
-
   overflow-x: auto;
-
   background: #411015;
-
   border: 4px solid var(--black);
 }
 
 .sticker-title {
   flex: 0 0 auto;
-
   padding: 0 9px;
-
   color: var(--yellow);
-
   font-family: "Bungee", sans-serif;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .sticker-button {
   flex: 0 0 auto;
-
   width: 52px;
   height: 50px;
-
   padding: 3px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   background: var(--cream);
-
   border: 3px solid var(--black);
-
   cursor: pointer;
 }
 
-.sticker-button:hover {
-  background: var(--yellow);
-}
+.sticker-button:hover { background: var(--yellow); }
 
 .sticker-button img {
   max-width: 100%;
   max-height: 100%;
-
   object-fit: contain;
 }
 
-/* =========================================================
-   OUTPUT AREA
-========================================================= */
+/* OUTPUT */
 
 .output-zone {
   position: absolute;
-
   right: 40px;
   top: 218px;
-
   width: 490px;
   height: 650px;
-
   background: var(--cream);
-
   border: 7px solid var(--black);
-
-  box-shadow:
-    15px 15px 0 var(--black);
-
+  box-shadow: 15px 15px 0 var(--black);
   transform: rotate(1deg);
-
   z-index: 10;
 }
 
 .output-title {
   position: absolute;
-
   left: 23px;
   top: 18px;
-
   margin: 0;
-
   font-family: "Bungee", sans-serif;
   font-size: 25px;
 }
 
 .output-subtitle {
   position: absolute;
-
   right: 20px;
   top: 28px;
-
   color: var(--red);
-
   font-size: 12px;
   font-weight: 800;
 }
 
 .output-paper {
   position: absolute;
-
   left: 24px;
   top: 70px;
-
   width: 321px;
   height: 536px;
-
   padding: 9px;
-
   background: white;
-
   border: 4px solid var(--black);
-
-  box-shadow:
-    8px 8px 0 rgba(0,0,0,.19);
-
+  box-shadow: 8px 8px 0 rgba(0,0,0,.19);
   transform: rotate(-1deg);
 }
 
 #output-canvas {
   display: block;
-
   width: 295px;
   height: 509px;
-
   background: #f2eee5;
 }
 
-/* DOWNLOAD BUTTONS */
-
 .output-buttons {
   position: absolute;
-
   right: 18px;
   top: 85px;
-
   width: 123px;
 }
 
 .output-button {
   width: 100%;
-
   margin-bottom: 13px;
   padding: 11px 5px;
-
   background: var(--pink);
-
   border: 4px solid var(--black);
-
-  box-shadow:
-    4px 4px 0 var(--black);
-
+  box-shadow: 4px 4px 0 var(--black);
   font-family: "Bungee", sans-serif;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.15;
 }
 
@@ -915,178 +569,169 @@ img {
 
 .output-button:disabled {
   opacity: .35;
-
   cursor: not-allowed;
 }
 
 .output-caption {
   position: absolute;
-
   right: 19px;
   bottom: 22px;
-
   width: 125px;
-
   color: var(--red);
-
   text-align: center;
-
   font-family: "Bungee", sans-serif;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.4;
-
   transform: rotate(3deg);
 }
 
-/* =========================================================
-   STATUS
-========================================================= */
-
 .status {
   position: absolute;
-
   left: 48px;
   bottom: 14px;
-
   color: var(--cream);
-
   font-weight: 800;
-  font-size: 12px;
-
+  font-size: 14px;
   z-index: 40;
 }
 
-/* =========================================================
-   CHAOS SCRIBBLES
-========================================================= */
+/* SCRIBBLES */
 
 .scribble {
   position: absolute;
-
   font-family: "Bungee", sans-serif;
-
   pointer-events: none;
-
   z-index: 5;
 }
 
 .scribble-one {
   left: 1090px;
   top: 182px;
-
   color: white;
-
   font-size: 22px;
-
   transform: rotate(7deg);
 }
 
 .scribble-two {
   left: 760px;
   bottom: -3px;
-
   color: var(--cream);
-
   font-size: 18px;
-
   transform: rotate(-3deg);
 }
 
-/* =========================================================
-   KIWI APPLE MENU
-========================================================= */
+/* NAVIGATION */
 
 .kiwi-nav {
   position: fixed;
-
   left: 19px;
   bottom: 17px;
-
   z-index: 9999;
 }
 
 .kiwi-button {
   width: 72px;
   height: 72px;
-
   padding: 0;
-
   border: 0;
-
   background: transparent;
-
   transition: transform .15s;
 }
 
 .kiwi-button:hover {
-  transform:
-    rotate(-8deg)
-    scale(1.08);
+  transform: rotate(-8deg) scale(1.08);
 }
 
 .kiwi-button img {
   width: 100%;
   height: 100%;
-
   object-fit: contain;
 }
 
 .kiwi-dropdown {
   position: absolute;
-
   left: 8px;
   bottom: 85px;
-
   width: 242px;
-
   padding: 11px;
-
   background: var(--cream);
-
   border: 4px solid var(--black);
-
-  box-shadow:
-    8px 8px 0 var(--black);
+  box-shadow: 8px 8px 0 var(--black);
 }
 
 .kiwi-dropdown a {
   display: block;
-
   padding: 11px;
-
   color: var(--black);
-
   text-decoration: none;
-
   font-family: "Bungee", sans-serif;
   font-size: 14px;
-
   border-bottom: 2px solid var(--black);
 }
 
-.kiwi-dropdown a:last-child {
-  border-bottom: 0;
+.kiwi-dropdown a:last-child { border-bottom: 0; }
+.kiwi-dropdown a:hover { background: var(--yellow); }
+
+/* ACCESSIBILITY */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
-.kiwi-dropdown a:hover {
-  background: var(--yellow);
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 4px solid var(--yellow);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 7px var(--black);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 14px;
+  z-index: 10000;
+  background: var(--cream);
+  color: var(--black);
+  padding: 12px 16px;
+  border: 3px solid var(--black);
+  font-weight: 700;
+}
+
+.skip-link:focus { top: 14px; }
+
+@media (max-width: 700px) {
+  .page { overflow-x: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<main
-  class="page"
-  id="page"
->
+<a class="skip-link" href="#photobooth-controls">
+  Skip to photobooth controls
+</a>
 
-<div
-  class="art"
-  id="art"
->
-
-  <!-- TITLE -->
+<main class="page" id="page">
+<div class="art" id="art">
 
   <h1 class="title">
     NINTH ROOM <span>PHOTOBOOTH</span>
@@ -1096,17 +741,17 @@ img {
     YOU'RE THE MODEL. HIRONO HAS THE CAMERA. FIG MAY OR MAY NOT COOPERATE.
   </p>
 
-  <!-- =====================================================
-       HIRONO
-  ====================================================== -->
+  <!-- HIRONO -->
 
   <div class="hirono-area">
-
     <img
       class="hirono"
       id="hirono"
       src="images/hirono.png"
       alt="Hirono, the photographer"
+      role="button"
+      tabindex="0"
+      aria-label="Read photographer Hirono's comments"
     >
 
     <div class="hirono-tag">
@@ -1114,36 +759,20 @@ img {
       HIRONO 📸
     </div>
 
-    <div
-      class="hirono-talk"
-      id="hirono-talk"
-    >
+    <div class="hirono-talk" id="hirono-talk">
       Okay. Try not to blink.
     </div>
-
   </div>
 
-  <!-- =====================================================
-       PHOTO MACHINE
-  ====================================================== -->
+  <!-- PHOTO MACHINE -->
 
   <section class="machine">
 
-    <!-- LIVE CAMERA -->
-
     <div class="preview-shell">
+      <div class="stage" id="stage">
 
-      <div
-        class="stage"
-        id="stage"
-      >
-
-        <div
-          class="camera-placeholder"
-          id="camera-placeholder"
-        >
+        <div class="camera-placeholder" id="camera-placeholder">
           <h2>GET IN.</h2>
-
           <p>
             Turn your camera on or upload a picture.
             Then make it weird.
@@ -1155,45 +784,32 @@ img {
           autoplay
           playsinline
           muted
+          aria-label="Live camera preview with no sound"
           hidden
         ></video>
 
         <img
-  id="uploaded-photo"
-  src="images/placeholder.png"
-  alt=""
-  hidden
->
-
-        <div
-          class="overlay-layer"
-          id="overlay-layer"
-        ></div>
-
-        <div
-          class="countdown"
-          id="countdown"
+          id="uploaded-photo"
+          src="images/placeholder.png"
+          alt="Uploaded photo preview"
           hidden
         >
-          3
-        </div>
 
-        <div
-          class="flash"
-          id="flash"
-        ></div>
+        <div class="overlay-layer" id="overlay-layer"></div>
+
+        <div class="countdown" id="countdown" hidden>3</div>
+        <div class="flash" id="flash"></div>
 
       </div>
-
     </div>
 
-    <!-- OBJECT TOOLS -->
+    <!-- STICKER TOOLS -->
 
     <div class="object-tools">
-
       <span
         class="object-label"
         id="object-label"
+        aria-live="polite"
       >
         SELECT A STICKER TO EDIT IT
       </span>
@@ -1202,55 +818,48 @@ img {
         class="tool-button"
         id="smaller"
         type="button"
-      >
-        −
-      </button>
+        aria-label="Make selected sticker smaller"
+      >−</button>
 
       <button
         class="tool-button"
         id="bigger"
         type="button"
-      >
-        +
-      </button>
+        aria-label="Make selected sticker bigger"
+      >+</button>
 
       <button
         class="tool-button"
         id="rotate-left"
         type="button"
-      >
-        ↶
-      </button>
+        aria-label="Rotate selected sticker left"
+      >↶</button>
 
       <button
         class="tool-button"
         id="rotate-right"
         type="button"
-      >
-        ↷
-      </button>
+        aria-label="Rotate selected sticker right"
+      >↷</button>
 
       <button
         class="tool-button delete"
         id="delete-item"
         type="button"
-      >
-        ✕
-      </button>
-
+        aria-label="Delete selected sticker"
+      >✕</button>
     </div>
 
-    <!-- ===================================================
-         CONTROL PANEL
-    ==================================================== -->
+    <!-- CONTROL PANEL -->
 
-    <aside class="control-panel">
+    <aside
+      class="control-panel"
+      id="photobooth-controls"
+      tabindex="-1"
+      aria-label="Photobooth controls"
+    >
 
-      <!-- CAMERA -->
-
-      <h2 class="panel-title">
-        CAMERA
-      </h2>
+      <h2 class="panel-title">CAMERA</h2>
 
       <div class="button-stack">
 
@@ -1258,17 +867,19 @@ img {
           class="control-button"
           id="enable-camera"
           type="button"
-        >
-          ENABLE CAMERA
-        </button>
+          aria-controls="camera-video"
+        >ENABLE CAMERA</button>
 
         <button
           class="control-button"
           id="upload-button"
           type="button"
-        >
-          UPLOAD PHOTO
-        </button>
+          aria-controls="upload-input"
+        >UPLOAD PHOTO</button>
+
+        <label class="sr-only" for="upload-input">
+          Choose a photo to upload
+        </label>
 
         <input
           id="upload-input"
@@ -1281,25 +892,19 @@ img {
           class="control-button"
           id="mirror-button"
           type="button"
-        >
-          MIRROR: ON
-        </button>
+          aria-pressed="true"
+        >MIRROR: ON</button>
 
       </div>
 
-      <!-- FIG -->
-
-      <h2 class="panel-title">
-        FIG
-      </h2>
+      <h2 class="panel-title">FIG</h2>
 
       <button
         class="control-button"
         id="fig-toggle"
         type="button"
-      >
-        ADD FIG
-      </button>
+        aria-pressed="false"
+      >ADD FIG</button>
 
       <div class="fig-control-row">
 
@@ -1307,14 +912,10 @@ img {
           class="small-arrow"
           id="fig-prev"
           type="button"
-        >
-          ←
-        </button>
+          aria-label="Previous Fig expression"
+        >←</button>
 
-        <div
-          class="fig-emotion"
-          id="fig-emotion"
-        >
+        <div class="fig-emotion" id="fig-emotion" role="status">
           CALM
         </div>
 
@@ -1322,9 +923,8 @@ img {
           class="small-arrow"
           id="fig-next"
           type="button"
-        >
-          →
-        </button>
+          aria-label="Next Fig expression"
+        >→</button>
 
       </div>
 
@@ -1332,19 +932,18 @@ img {
         class="control-button"
         id="random-fig"
         type="button"
-      >
-        RANDOM FIG
-      </button>
+      >RANDOM FIG</button>
 
-      <!-- NOTE -->
+      <h2 class="panel-title">LEAVE EVIDENCE</h2>
 
-      <h2 class="panel-title">
-        LEAVE EVIDENCE
-      </h2>
+      <label class="sr-only" for="note-input">
+        Write a note to add to your photo
+      </label>
 
       <input
         class="note-input"
         id="note-input"
+        type="text"
         maxlength="60"
         placeholder="Fig hates me..."
       >
@@ -1353,15 +952,9 @@ img {
         class="control-button"
         id="add-note"
         type="button"
-      >
-        ADD NOTE
-      </button>
+      >ADD NOTE</button>
 
-      <!-- MODE -->
-
-      <h2 class="panel-title">
-        SHOT MODE
-      </h2>
+      <h2 class="panel-title">SHOT MODE</h2>
 
       <div class="mode-row">
 
@@ -1369,17 +962,17 @@ img {
           class="mode-button active"
           id="single-mode"
           type="button"
-        >
-          ONE
-        </button>
+          aria-label="Take one photo"
+          aria-pressed="true"
+        >ONE</button>
 
         <button
           class="mode-button"
           id="strip-mode"
           type="button"
-        >
-          FOUR
-        </button>
+          aria-label="Take four photos"
+          aria-pressed="false"
+        >FOUR</button>
 
       </div>
 
@@ -1387,38 +980,28 @@ img {
         class="take-button"
         id="take-photo"
         type="button"
-      >
-        TAKE PHOTO
-      </button>
+      >TAKE PHOTO</button>
 
     </aside>
 
-    <!-- ===================================================
-         STICKER DOCK
-    ==================================================== -->
+    <!-- STICKER DOCK -->
 
     <div
       class="sticker-dock"
       id="sticker-dock"
+      role="group"
+      aria-label="Stickers to add to your photo"
     >
-
-      <span class="sticker-title">
-        DECORATE →
-      </span>
-
+      <span class="sticker-title">DECORATE →</span>
     </div>
 
   </section>
 
-  <!-- =====================================================
-       OUTPUT
-  ====================================================== -->
+  <!-- OUTPUT -->
 
   <aside class="output-zone">
 
-    <h2 class="output-title">
-      YOUR EVIDENCE
-    </h2>
+    <h2 class="output-title">YOUR EVIDENCE</h2>
 
     <span class="output-subtitle">
       unfortunately permanent
@@ -1430,7 +1013,9 @@ img {
         id="output-canvas"
         width="590"
         height="1018"
-      ></canvas>
+        role="img"
+        aria-label="Photobooth preview; no photos taken yet"
+      >Photobooth photo preview.</canvas>
 
     </div>
 
@@ -1441,39 +1026,27 @@ img {
         id="download-photo"
         type="button"
         disabled
-      >
-        DOWNLOAD<br>
-        PHOTO
-      </button>
+      >DOWNLOAD<br>PHOTO</button>
 
       <button
         class="output-button"
         id="download-strip"
         type="button"
         disabled
-      >
-        DOWNLOAD<br>
-        STRIP
-      </button>
+      >DOWNLOAD<br>STRIP</button>
 
       <button
         class="output-button"
         id="retake"
         type="button"
         disabled
-      >
-        CLEAR<br>
-        PHOTOS
-      </button>
+      >CLEAR<br>PHOTOS</button>
 
       <button
         class="output-button"
         id="clear-decor"
         type="button"
-      >
-        CLEAR<br>
-        DECOR
-      </button>
+      >CLEAR<br>DECOR</button>
 
     </div>
 
@@ -1484,81 +1057,52 @@ img {
 
   </aside>
 
-  <div class="scribble scribble-one">
-    NO REFUNDS :)
-  </div>
+  <div class="scribble scribble-one">NO REFUNDS :)</div>
+  <div class="scribble scribble-two">HIRONO SAW EVERYTHING.</div>
 
-  <div class="scribble scribble-two">
-    HIRONO SAW EVERYTHING.
-  </div>
+  <span
+    id="hirono-announcement"
+    class="sr-only"
+    aria-live="polite"
+    aria-atomic="true"
+  ></span>
 
   <p
     class="status"
     id="status"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
   >
     CAMERA OFF. FIG JUDGING.
   </p>
 
 </div>
-
 </main>
 
-<!-- =========================================================
-     KIWI APPLE MENU
-========================================================= -->
+<!-- KIWI MENU -->
 
-<nav
-  class="kiwi-nav"
-  aria-label="Ninth Room navigation"
->
+<nav class="kiwi-nav" aria-label="Ninth Room navigation">
 
   <button
     class="kiwi-button"
     id="kiwi-button"
     type="button"
     aria-expanded="false"
+    aria-controls="kiwi-dropdown"
     aria-label="Open navigation"
   >
-
-    <img
-      src="images/kipple.png"
-      alt=""
-    >
-
+    <img src="images/kipple.png" alt="">
   </button>
 
-  <div
-    class="kiwi-dropdown"
-    id="kiwi-dropdown"
-    hidden
-  >
-
-    <a href="index.html">
-      THE NINTH ROOM
-    </a>
-
-    <a href="memory-box.html">
-      MEMORY BOX
-    </a>
-
-    <a href="memory-box.html#pixel-panic">
-      FIG'S PIXEL PANIC
-    </a>
-
-    <a href="photobooth.html">
-      PHOTOBOOTH
-    </a>
-   <a href="fig-blog.html">
-  ★ FIG'S BLOG
-</a>
-
-<a href="fig-portfolio.html">
-  ★ FIG'S PORTFOLIO
-</a>
-
-<a href="dear-fig.html">
-  ★ DEAR FIG ♡
-</a>
+  <div class="kiwi-dropdown" id="kiwi-dropdown" hidden>
+    <a href="index.html">THE NINTH ROOM</a>
+    <a href="memory-box.html">MEMORY BOX</a>
+    <a href="memory-box.html#pixel-panic">FIG'S PIXEL PANIC</a>
+    <a href="photobooth.html">PHOTOBOOTH</a>
+    <a href="fig-blog.html">★ FIG'S BLOG</a>
+    <a href="fig-portfolio.html">★ FIG'S PORTFOLIO</a>
+    <a href="dear-fig.html">★ DEAR FIG ♡</a>
   </div>
 
 </nav>
@@ -1566,456 +1110,209 @@ img {
 <script>
 "use strict";
 
-/* =========================================================
-   FIXED PAGE SCALE
-========================================================= */
+/* FIXED PAGE SCALE */
 
 const ART_W = 1646;
 const ART_H = 925;
 
-const page =
-  document.getElementById("page");
-
-const art =
-  document.getElementById("art");
+const page = document.getElementById("page");
+const art = document.getElementById("art");
 
 function fitPage() {
+  const naturalScale = page.clientWidth / ART_W;
 
-  const scale =
-    page.clientWidth / ART_W;
+  const scale = window.innerWidth < 700
+    ? Math.max(naturalScale, 0.75)
+    : naturalScale;
 
-  page.style.height =
-    (ART_H * scale) + "px";
-
-  art.style.transform =
-    `scale(${scale})`;
+  page.style.height = (ART_H * scale) + "px";
+  art.style.transform = `scale(${scale})`;
 }
 
-window.addEventListener(
-  "resize",
-  fitPage
-);
-
+window.addEventListener("resize", fitPage);
 fitPage();
 
-/* =========================================================
-   CONSTANTS
-========================================================= */
+/* ELEMENTS */
 
 const STAGE_W = 722;
 const STAGE_H = 462;
 
-const stage =
-  document.getElementById("stage");
+const stage = document.getElementById("stage");
+const overlayLayer = document.getElementById("overlay-layer");
+const video = document.getElementById("camera-video");
+const uploadPhoto = document.getElementById("uploaded-photo");
+const placeholder = document.getElementById("camera-placeholder");
+const status = document.getElementById("status");
 
-const overlayLayer =
-  document.getElementById("overlay-layer");
-
-const video =
-  document.getElementById("camera-video");
-
-const uploadPhoto =
-  document.getElementById("uploaded-photo");
-
-const placeholder =
-  document.getElementById("camera-placeholder");
-
-const status =
-  document.getElementById("status");
-
-/* =========================================================
-   STICKERS
-========================================================= */
+/* STICKERS */
 
 const stickers = [
-
-  {
-    file: "boom.png",
-    label: "BOOM",
-    width: 105
-  },
-
-  {
-    file: "cat-ears.png",
-    label: "CAT EARS",
-    width: 135
-  },
-
-  {
-    file: "cats.png",
-    label: "CATS",
-    width: 145
-  },
-
-  {
-    file: "glasses.png",
-    label: "GLASSES",
-    width: 140
-  },
-
-  {
-    file: "googly-eyes.png",
-    label: "GOOGLY EYES",
-    width: 120
-  },
-
-  {
-    file: "kick-me.png",
-    label: "KICK ME",
-    width: 130
-  },
-
-  {
-    file: "license-plate.png",
-    label: "LICENSE",
-    width: 125
-  },
-
-  {
-    file: "mustache.png",
-    label: "MUSTACHE",
-    width: 120
-  },
-
-  {
-    file: "panic.png",
-    label: "DON'T PANIC",
-    width: 135
-  },
-
-  {
-    file: "sorry-note.png",
-    label: "SORRY",
-    width: 130
-  },
-
-  {
-    file: "spiral.png",
-    label: "SPIRAL",
-    width: 110
-  },
-
-  {
-    file: "yellow-bubble.png",
-    label: "YELLOW",
-    width: 145
-  }
-
+  { file: "boom.png", label: "BOOM", width: 105 },
+  { file: "cat-ears.png", label: "CAT EARS", width: 135 },
+  { file: "cats.png", label: "CATS", width: 145 },
+  { file: "glasses.png", label: "GLASSES", width: 140 },
+  { file: "googly-eyes.png", label: "GOOGLY EYES", width: 120 },
+  { file: "kick-me.png", label: "KICK ME", width: 130 },
+  { file: "license-plate.png", label: "LICENSE", width: 125 },
+  { file: "mustache.png", label: "MUSTACHE", width: 120 },
+  { file: "panic.png", label: "DON'T PANIC", width: 135 },
+  { file: "sorry-note.png", label: "SORRY", width: 130 },
+  { file: "spiral.png", label: "SPIRAL", width: 110 },
+  { file: "yellow-bubble.png", label: "YELLOW", width: 145 }
 ];
 
-const stickerDock =
-  document.getElementById("sticker-dock");
+const stickerDock = document.getElementById("sticker-dock");
 
-stickers.forEach(
-  sticker => {
+stickers.forEach(sticker => {
+  const button = document.createElement("button");
 
-    const button =
-      document.createElement("button");
+  button.className = "sticker-button";
+  button.type = "button";
+  button.title = sticker.label;
+  button.setAttribute("aria-label", `Add ${sticker.label} sticker`);
 
-    button.className =
-      "sticker-button";
+  const image = document.createElement("img");
+  image.src = `images/photobooth/${sticker.file}`;
+  image.alt = sticker.label;
 
-    button.type =
-      "button";
+  button.appendChild(image);
 
-    button.title =
-      sticker.label;
-
-    const image =
-      document.createElement("img");
-
-    image.src =
-      `images/photobooth/${sticker.file}`;
-
-    image.alt =
-      sticker.label;
-
-    button.appendChild(
-      image
+  button.addEventListener("click", () => {
+    addImageItem(
+      `images/photobooth/${sticker.file}`,
+      sticker.label,
+      sticker.width
     );
+  });
 
-    button.addEventListener(
-      "click",
-      () => {
+  stickerDock.appendChild(button);
+});
 
-        addImageItem(
-          `images/photobooth/${sticker.file}`,
-          sticker.label,
-          sticker.width
-        );
-      }
-    );
+/* CAMERA */
 
-    stickerDock.appendChild(
-      button
-    );
-  }
-);
-
-/* =========================================================
-   CAMERA
-========================================================= */
-
-let cameraStream =
-  null;
-
-let cameraMirror =
-  true;
-
-let uploadedImageObject =
-  null;
+let cameraStream = null;
+let cameraMirror = true;
+let uploadedImageObject = null;
 
 async function startCamera() {
-
   try {
-
-    if (
-      cameraStream
-    ) {
-
-      cameraStream
-        .getTracks()
-        .forEach(
-          track =>
-            track.stop()
-        );
+    if (cameraStream) {
+      cameraStream.getTracks().forEach(track => track.stop());
     }
 
-    cameraStream =
-      await navigator
-        .mediaDevices
-        .getUserMedia({
+    cameraStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user" },
+      audio: false
+    });
 
-          video: {
-            facingMode:
-              "user"
-          },
-
-          audio:
-            false
-        });
-
-    video.srcObject =
-      cameraStream;
-
+    video.srcObject = cameraStream;
     await video.play();
 
-    video.hidden =
-      false;
-
-    uploadPhoto.style.display =
-      "none";
-
-    placeholder.style.display =
-      "none";
+    video.hidden = false;
+    uploadPhoto.style.display = "none";
+    placeholder.style.display = "none";
 
     applyMirror();
-
-    status.textContent =
-      "CAMERA ON. HIRONO IS READY.";
+    status.textContent = "CAMERA ON. HIRONO IS READY.";
 
   } catch (error) {
-
     console.error(error);
-
-    status.textContent =
-      "CAMERA BLOCKED. UPLOAD A PHOTO INSTEAD.";
+    status.textContent = "CAMERA BLOCKED. UPLOAD A PHOTO INSTEAD.";
   }
 }
 
-document
-  .getElementById(
-    "enable-camera"
-  )
-  .addEventListener(
-    "click",
-    startCamera
-  );
+document.getElementById("enable-camera")
+  .addEventListener("click", startCamera);
 
-/* =========================================================
-   MIRROR
-========================================================= */
+/* MIRROR */
 
-const mirrorButton =
-  document.getElementById(
-    "mirror-button"
-  );
+const mirrorButton = document.getElementById("mirror-button");
 
 function applyMirror() {
+  video.classList.toggle("mirrored", cameraMirror);
+  uploadPhoto.classList.toggle("mirrored", cameraMirror);
 
-  video.classList.toggle(
-    "mirrored",
-    cameraMirror
-  );
+  mirrorButton.textContent = cameraMirror
+    ? "MIRROR: ON"
+    : "MIRROR: OFF";
 
-  uploadPhoto.classList.toggle(
-    "mirrored",
-    cameraMirror
-  );
-
-  mirrorButton.textContent =
-    cameraMirror
-      ? "MIRROR: ON"
-      : "MIRROR: OFF";
+  mirrorButton.setAttribute("aria-pressed", String(cameraMirror));
 }
 
-mirrorButton.addEventListener(
-  "click",
-  () => {
-
-    cameraMirror =
-      !cameraMirror;
-
-    applyMirror();
-  }
-);
+mirrorButton.addEventListener("click", () => {
+  cameraMirror = !cameraMirror;
+  applyMirror();
+});
 
 applyMirror();
 
-/* =========================================================
-   UPLOAD PHOTO
-========================================================= */
+/* UPLOAD PHOTO */
 
-const uploadInput =
-  document.getElementById(
-    "upload-input"
-  );
+const uploadInput = document.getElementById("upload-input");
 
-document
-  .getElementById(
-    "upload-button"
-  )
-  .addEventListener(
-    "click",
-    () => {
+document.getElementById("upload-button")
+  .addEventListener("click", () => {
+    uploadInput.click();
+  });
 
-      uploadInput.click();
-    }
-  );
+uploadInput.addEventListener("change", event => {
+  const file = event.target.files[0];
+  if (!file) return;
 
-uploadInput.addEventListener(
-  "change",
-  event => {
+  const reader = new FileReader();
 
-    const file =
-      event.target.files[0];
+  reader.onload = loadEvent => {
+    uploadPhoto.onload = () => {
+      uploadedImageObject = uploadPhoto;
 
-    if (
-      !file
-    ) {
+      video.hidden = true;
+      uploadPhoto.style.display = "block";
+      placeholder.style.display = "none";
 
-      return;
-    }
+      applyMirror();
 
-    const reader =
-      new FileReader();
+      status.textContent = "PHOTO LOADED. DESTROY IT WITH STICKERS.";
+    };
 
-    reader.onload =
-      loadEvent => {
+    uploadPhoto.src = loadEvent.target.result;
+  };
 
-        uploadPhoto.src =
-          loadEvent.target.result;
+  reader.readAsDataURL(file);
+});
 
-        uploadPhoto.onload =
-          () => {
+/* SELECTED STICKER */
 
-            uploadedImageObject =
-              uploadPhoto;
-
-            video.hidden =
-              true;
-
-            uploadPhoto.style.display =
-              "block";
-
-            placeholder.style.display =
-              "none";
-
-            applyMirror();
-
-            status.textContent =
-              "PHOTO LOADED. DESTROY IT WITH STICKERS.";
-          };
-      };
-
-    reader.readAsDataURL(
-      file
-    );
-  }
-);
-
-/* =========================================================
-   SELECTED ITEM
-========================================================= */
-
-let selectedItem =
-  null;
-
-const objectLabel =
-  document.getElementById(
-    "object-label"
-  );
+let selectedItem = null;
+const objectLabel = document.getElementById("object-label");
 
 function selectItem(item) {
+  document.querySelectorAll(".stage-item").forEach(other => {
+    other.classList.remove("selected");
+    other.setAttribute("aria-pressed", "false");
+  });
 
-  document
-    .querySelectorAll(
-      ".stage-item"
-    )
-    .forEach(
-      other => {
+  selectedItem = item;
 
-        other.classList.remove(
-          "selected"
-        );
-      }
-    );
-
-  selectedItem =
-    item;
-
-  if (
-    item
-  ) {
-
-    item.classList.add(
-      "selected"
-    );
-
-    objectLabel.textContent =
-      item.dataset.label ||
-      "SELECTED";
-
+  if (item) {
+    item.classList.add("selected");
+    item.setAttribute("aria-pressed", "true");
+    objectLabel.textContent = item.dataset.label || "SELECTED";
   } else {
-
-    objectLabel.textContent =
-      "SELECT A STICKER TO EDIT IT";
+    objectLabel.textContent = "SELECT A STICKER TO EDIT IT";
   }
 }
 
-stage.addEventListener(
-  "pointerdown",
-  event => {
-
-    if (
-      event.target ===
-        stage ||
-      event.target ===
-        video ||
-      event.target ===
-        uploadPhoto
-    ) {
-
-      selectItem(
-        null
-      );
-    }
+stage.addEventListener("pointerdown", event => {
+  if (
+    event.target === stage ||
+    event.target === video ||
+    event.target === uploadPhoto
+  ) {
+    selectItem(null);
   }
-);
+});
 
-/* =========================================================
-   CREATE IMAGE ITEM
-========================================================= */
+/* CREATE IMAGE STICKER */
 
 function addImageItem(
   src,
@@ -2025,805 +1322,375 @@ function addImageItem(
   y = null,
   extraClass = ""
 ) {
+  const item = document.createElement("div");
 
-  const item =
-    document.createElement(
-      "div"
-    );
+  item.className = `stage-item ${extraClass}`;
+  item.dataset.label = label;
+  item.dataset.type = "image";
+  item.dataset.rotation = "0";
+  item.dataset.width = String(width);
 
-  item.className =
-    `stage-item ${extraClass}`;
-
-  item.dataset.label =
-    label;
-
-  item.dataset.type =
-    "image";
-
-  item.dataset.rotation =
-    "0";
-
-  item.dataset.width =
-    String(width);
-
-  item.style.width =
-    width + "px";
-
-  item.style.left =
-    (
-      x ??
-      (
-        260 +
-        Math.random() *
-        120
-      )
-    ) + "px";
-
-  item.style.top =
-    (
-      y ??
-      (
-        130 +
-        Math.random() *
-        100
-      )
-    ) + "px";
-
-  const image =
-    document.createElement(
-      "img"
-    );
-
-  image.src =
-    src;
-
-  image.alt =
-    "";
-
-  item.appendChild(
-    image
+  item.tabIndex = 0;
+  item.setAttribute("role", "button");
+  item.setAttribute("aria-pressed", "false");
+  item.setAttribute(
+    "aria-label",
+    `${label} sticker. Press Enter to select, use arrow keys to move, Delete to remove.`
   );
 
-  overlayLayer.appendChild(
-    item
-  );
+  item.style.width = width + "px";
+  item.style.left = (x ?? (260 + Math.random() * 120)) + "px";
+  item.style.top = (y ?? (130 + Math.random() * 100)) + "px";
 
-  activateItem(
-    item
-  );
+  const image = document.createElement("img");
+  image.src = src;
+  image.alt = "";
 
-  selectItem(
-    item
-  );
+  item.appendChild(image);
+  overlayLayer.appendChild(item);
+
+  activateItem(item);
+  selectItem(item);
 
   return item;
 }
 
-/* =========================================================
-   CUSTOM NOTE
-========================================================= */
+/* CREATE NOTE STICKER */
 
-function addNoteItem(
-  text
-) {
+function addNoteItem(text) {
+  const item = document.createElement("div");
 
-  const item =
-    document.createElement(
-      "div"
-    );
+  item.className = "stage-item note-item";
+  item.dataset.label = "YOUR NOTE";
+  item.dataset.type = "note";
+  item.dataset.rotation = "-4";
+  item.dataset.width = "190";
+  item.dataset.text = text;
 
-  item.className =
-    "stage-item note-item";
-
-  item.dataset.label =
-    "YOUR NOTE";
-
-  item.dataset.type =
-    "note";
-
-  item.dataset.rotation =
-    "-4";
-
-  item.dataset.width =
-    "190";
-
-  item.dataset.text =
-    text;
-
-  item.style.width =
-    "190px";
-
-  item.style.left =
-    "420px";
-
-  item.style.top =
-    "45px";
-
-  item.style.transform =
-    "rotate(-4deg)";
-
-  const image =
-    document.createElement(
-      "img"
-    );
-
-  image.src =
-    "images/photobooth/speech-bubble.png";
-
-  image.alt =
-    "";
-
-  const textBox =
-    document.createElement(
-      "div"
-    );
-
-  textBox.className =
-    "note-item-text";
-
-  textBox.textContent =
-    text;
-
-  item.append(
-    image,
-    textBox
+  item.tabIndex = 0;
+  item.setAttribute("role", "button");
+  item.setAttribute("aria-pressed", "false");
+  item.setAttribute(
+    "aria-label",
+    "Your note sticker. Press Enter to select, use arrow keys to move, Delete to remove."
   );
 
-  overlayLayer.appendChild(
-    item
-  );
+  item.style.width = "190px";
+  item.style.left = "420px";
+  item.style.top = "45px";
+  item.style.transform = "rotate(-4deg)";
 
-  activateItem(
-    item
-  );
+  const image = document.createElement("img");
+  image.src = "images/photobooth/speech-bubble.png";
+  image.alt = "";
 
-  selectItem(
-    item
-  );
+  const textBox = document.createElement("div");
+  textBox.className = "note-item-text";
+  textBox.textContent = text;
+
+  item.append(image, textBox);
+  overlayLayer.appendChild(item);
+
+  activateItem(item);
+  selectItem(item);
 }
 
-document
-  .getElementById(
-    "add-note"
-  )
-  .addEventListener(
-    "click",
-    () => {
+document.getElementById("add-note")
+  .addEventListener("click", () => {
+    const input = document.getElementById("note-input");
+    const value = input.value.trim();
 
-      const input =
-        document.getElementById(
-          "note-input"
-        );
-
-      const value =
-        input.value.trim();
-
-      if (
-        !value
-      ) {
-
-        status.textContent =
-          "WRITE SOMETHING FIRST 😭";
-
-        return;
-      }
-
-      addNoteItem(
-        value
-      );
-
-      status.textContent =
-        "EVIDENCE ADDED.";
-
-      input.value =
-        "";
-    }
-  );
-
-/* =========================================================
-   DRAG ITEMS
-========================================================= */
-
-let dragData =
-  null;
-
-function activateItem(
-  item
-) {
-
-  item.addEventListener(
-    "pointerdown",
-    event => {
-
-      event.preventDefault();
-      event.stopPropagation();
-
-      selectItem(
-        item
-      );
-
-      const stageRect =
-        stage.getBoundingClientRect();
-
-      const scale =
-        STAGE_W /
-        stageRect.width;
-
-      dragData = {
-
-        item,
-
-        pointerId:
-          event.pointerId,
-
-        startX:
-          event.clientX,
-
-        startY:
-          event.clientY,
-
-        originalX:
-          parseFloat(
-            item.style.left
-          ) || 0,
-
-        originalY:
-          parseFloat(
-            item.style.top
-          ) || 0,
-
-        scale
-      };
-
-      item.setPointerCapture?.(
-        event.pointerId
-      );
-    }
-  );
-}
-
-window.addEventListener(
-  "pointermove",
-  event => {
-
-    if (
-      !dragData ||
-      event.pointerId !==
-        dragData.pointerId
-    ) {
-
+    if (!value) {
+      status.textContent = "WRITE SOMETHING FIRST 😭";
       return;
     }
 
-    const dx =
-      (
-        event.clientX -
-        dragData.startX
-      ) *
-      dragData.scale;
+    addNoteItem(value);
+    status.textContent = "EVIDENCE ADDED.";
+    input.value = "";
+  });
 
-    const dy =
-      (
-        event.clientY -
-        dragData.startY
-      ) *
-      dragData.scale;
+/* DRAGGING AND KEYBOARD MOVEMENT */
 
-    const item =
-      dragData.item;
+let dragData = null;
 
-    let x =
-      dragData.originalX +
-      dx;
-
-    let y =
-      dragData.originalY +
-      dy;
-
-    const maxX =
-      STAGE_W -
-      item.offsetWidth;
-
-    const maxY =
-      STAGE_H -
-      item.offsetHeight;
-
-    x =
-      Math.max(
-        0,
-        Math.min(
-          maxX,
-          x
-        )
-      );
-
-    y =
-      Math.max(
-        0,
-        Math.min(
-          maxY,
-          y
-        )
-      );
-
-    item.style.left =
-      x + "px";
-
-    item.style.top =
-      y + "px";
-  }
-);
-
-window.addEventListener(
-  "pointerup",
-  event => {
-
-    if (
-      dragData &&
-      event.pointerId ===
-        dragData.pointerId
-    ) {
-
-      dragData =
-        null;
+function activateItem(item) {
+  item.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      selectItem(item);
+      return;
     }
-  }
-);
 
-/* =========================================================
-   EDIT ITEM
-========================================================= */
+    if (event.key === "Delete" || event.key === "Backspace") {
+      event.preventDefault();
+      selectItem(item);
+      document.getElementById("delete-item").click();
+      stickerDock.querySelector("button")?.focus();
+      return;
+    }
 
-function updateItemTransform(
-  item
-) {
+    const delta = event.shiftKey ? 1 : 10;
 
-  const rotation =
-    parseFloat(
-      item.dataset.rotation
-    ) || 0;
+    const directions = {
+      ArrowLeft: [-delta, 0],
+      ArrowRight: [delta, 0],
+      ArrowUp: [0, -delta],
+      ArrowDown: [0, delta]
+    };
 
-  item.style.transform =
-    `rotate(${rotation}deg)`;
+    if (!(event.key in directions)) return;
+
+    event.preventDefault();
+    selectItem(item);
+
+    const [dx, dy] = directions[event.key];
+
+    const x = Math.max(
+      0,
+      Math.min(
+        STAGE_W - item.offsetWidth,
+        (parseFloat(item.style.left) || 0) + dx
+      )
+    );
+
+    const y = Math.max(
+      0,
+      Math.min(
+        STAGE_H - item.offsetHeight,
+        (parseFloat(item.style.top) || 0) + dy
+      )
+    );
+
+    item.style.left = `${x}px`;
+    item.style.top = `${y}px`;
+
+    status.textContent = `${item.dataset.label} moved.`;
+  });
+
+  item.addEventListener("pointerdown", event => {
+    event.preventDefault();
+    event.stopPropagation();
+
+    selectItem(item);
+
+    const stageRect = stage.getBoundingClientRect();
+    const scale = STAGE_W / stageRect.width;
+
+    dragData = {
+      item,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      originalX: parseFloat(item.style.left) || 0,
+      originalY: parseFloat(item.style.top) || 0,
+      scale
+    };
+
+    item.setPointerCapture?.(event.pointerId);
+  });
 }
 
-document
-  .getElementById(
-    "bigger"
-  )
-  .addEventListener(
-    "click",
-    () => {
+window.addEventListener("pointermove", event => {
+  if (!dragData || event.pointerId !== dragData.pointerId) return;
 
-      if (
-        !selectedItem
-      ) {
+  const dx = (event.clientX - dragData.startX) * dragData.scale;
+  const dy = (event.clientY - dragData.startY) * dragData.scale;
 
-        return;
-      }
+  const item = dragData.item;
 
-      const width =
-        Math.min(
-          400,
-          selectedItem.offsetWidth +
-          20
-        );
+  let x = dragData.originalX + dx;
+  let y = dragData.originalY + dy;
 
-      selectedItem.style.width =
-        width + "px";
+  const maxX = STAGE_W - item.offsetWidth;
+  const maxY = STAGE_H - item.offsetHeight;
 
-      selectedItem.dataset.width =
-        String(width);
-    }
+  x = Math.max(0, Math.min(maxX, x));
+  y = Math.max(0, Math.min(maxY, y));
+
+  item.style.left = x + "px";
+  item.style.top = y + "px";
+});
+
+window.addEventListener("pointerup", event => {
+  if (dragData && event.pointerId === dragData.pointerId) {
+    dragData = null;
+  }
+});
+
+/* EDIT STICKERS */
+
+function updateItemTransform(item) {
+  const rotation = parseFloat(item.dataset.rotation) || 0;
+  item.style.transform = `rotate(${rotation}deg)`;
+}
+
+document.getElementById("bigger").addEventListener("click", () => {
+  if (!selectedItem) return;
+
+  const width = Math.min(400, selectedItem.offsetWidth + 20);
+  selectedItem.style.width = width + "px";
+  selectedItem.dataset.width = String(width);
+});
+
+document.getElementById("smaller").addEventListener("click", () => {
+  if (!selectedItem) return;
+
+  const width = Math.max(45, selectedItem.offsetWidth - 20);
+  selectedItem.style.width = width + "px";
+  selectedItem.dataset.width = String(width);
+});
+
+document.getElementById("rotate-left").addEventListener("click", () => {
+  if (!selectedItem) return;
+
+  selectedItem.dataset.rotation = String(
+    (parseFloat(selectedItem.dataset.rotation) || 0) - 15
   );
 
-document
-  .getElementById(
-    "smaller"
-  )
-  .addEventListener(
-    "click",
-    () => {
+  updateItemTransform(selectedItem);
+});
 
-      if (
-        !selectedItem
-      ) {
+document.getElementById("rotate-right").addEventListener("click", () => {
+  if (!selectedItem) return;
 
-        return;
-      }
-
-      const width =
-        Math.max(
-          45,
-          selectedItem.offsetWidth -
-          20
-        );
-
-      selectedItem.style.width =
-        width + "px";
-
-      selectedItem.dataset.width =
-        String(width);
-    }
+  selectedItem.dataset.rotation = String(
+    (parseFloat(selectedItem.dataset.rotation) || 0) + 15
   );
 
-document
-  .getElementById(
-    "rotate-left"
-  )
-  .addEventListener(
-    "click",
-    () => {
+  updateItemTransform(selectedItem);
+});
 
-      if (
-        !selectedItem
-      ) {
+document.getElementById("delete-item").addEventListener("click", () => {
+  if (!selectedItem) return;
 
-        return;
-      }
+  if (selectedItem === figItem) {
+    figItem = null;
+    figToggle.textContent = "ADD FIG";
+    figToggle.setAttribute("aria-pressed", "false");
+  }
 
-      selectedItem.dataset.rotation =
-        String(
-          (
-            parseFloat(
-              selectedItem
-                .dataset
-                .rotation
-            ) || 0
-          ) -
-          15
-        );
+  selectedItem.remove();
+  selectItem(null);
+});
 
-      updateItemTransform(
-        selectedItem
-      );
-    }
-  );
-
-document
-  .getElementById(
-    "rotate-right"
-  )
-  .addEventListener(
-    "click",
-    () => {
-
-      if (
-        !selectedItem
-      ) {
-
-        return;
-      }
-
-      selectedItem.dataset.rotation =
-        String(
-          (
-            parseFloat(
-              selectedItem
-                .dataset
-                .rotation
-            ) || 0
-          ) +
-          15
-        );
-
-      updateItemTransform(
-        selectedItem
-      );
-    }
-  );
-
-document
-  .getElementById(
-    "delete-item"
-  )
-  .addEventListener(
-    "click",
-    () => {
-
-      if (
-        !selectedItem
-      ) {
-
-        return;
-      }
-
-      if (
-        selectedItem ===
-        figItem
-      ) {
-
-        figItem =
-          null;
-
-        figToggle.textContent =
-          "ADD FIG";
-      }
-
-      selectedItem.remove();
-
-      selectItem(
-        null
-      );
-    }
-  );
-
-/* =========================================================
-   FIG
-========================================================= */
+/* FIG */
 
 const figEmotions = [
-
-  "calm",
-  "happy",
-  "sass",
-  "smug",
-  "shocked",
-  "shy",
-  "annoyed",
-  "mad"
-
+  "calm", "happy", "sass", "smug",
+  "shocked", "shy", "annoyed", "mad"
 ];
 
-let figEmotionIndex =
-  0;
+let figEmotionIndex = 0;
+let figItem = null;
 
-let figItem =
-  null;
-
-const figEmotionDisplay =
-  document.getElementById(
-    "fig-emotion"
-  );
-
-const figToggle =
-  document.getElementById(
-    "fig-toggle"
-  );
+const figEmotionDisplay = document.getElementById("fig-emotion");
+const figToggle = document.getElementById("fig-toggle");
 
 function currentFigEmotion() {
-
-  return figEmotions[
-    figEmotionIndex
-  ];
+  return figEmotions[figEmotionIndex];
 }
 
 function updateFigEmotion() {
+  figEmotionDisplay.textContent = currentFigEmotion().toUpperCase();
 
-  figEmotionDisplay.textContent =
-    currentFigEmotion()
-      .toUpperCase();
+  if (figItem) {
+    const image = figItem.querySelector("img");
+    image.src = `emotions/${currentFigEmotion()}.png`;
 
-  if (
-    figItem
-  ) {
+    figItem.dataset.label = `FIG — ${currentFigEmotion().toUpperCase()}`;
 
-    const image =
-      figItem.querySelector(
-        "img"
-      );
+    figItem.setAttribute(
+      "aria-label",
+      `${figItem.dataset.label} sticker. Press Enter to select, use arrow keys to move, Delete to remove.`
+    );
 
-    image.src =
-      `emotions/${currentFigEmotion()}.png`;
-
-    figItem.dataset.label =
-      `FIG — ${currentFigEmotion().toUpperCase()}`;
-
-    if (
-      selectedItem ===
-      figItem
-    ) {
-
-      objectLabel.textContent =
-        figItem.dataset.label;
+    if (selectedItem === figItem) {
+      objectLabel.textContent = figItem.dataset.label;
     }
   }
 }
 
 function addFig() {
-
-  if (
-    figItem
-  ) {
-
-    selectItem(
-      figItem
-    );
-
+  if (figItem) {
+    selectItem(figItem);
     return;
   }
 
-  figItem =
-    addImageItem(
-      `emotions/${currentFigEmotion()}.png`,
-      `FIG — ${currentFigEmotion().toUpperCase()}`,
-      245,
-      245,
-      145,
-      "fig-item"
-    );
+  figItem = addImageItem(
+    `emotions/${currentFigEmotion()}.png`,
+    `FIG — ${currentFigEmotion().toUpperCase()}`,
+    245, 245, 145, "fig-item"
+  );
 
-  figToggle.textContent =
-    "REMOVE FIG";
+  figToggle.textContent = "REMOVE FIG";
+  figToggle.setAttribute("aria-pressed", "true");
 }
 
 function removeFig() {
-
-  if (
-    !figItem
-  ) {
-
-    return;
-  }
+  if (!figItem) return;
 
   figItem.remove();
 
-  if (
-    selectedItem ===
-    figItem
-  ) {
-
-    selectItem(
-      null
-    );
+  if (selectedItem === figItem) {
+    selectItem(null);
   }
 
-  figItem =
-    null;
-
-  figToggle.textContent =
-    "ADD FIG";
+  figItem = null;
+  figToggle.textContent = "ADD FIG";
+  figToggle.setAttribute("aria-pressed", "false");
 }
 
-figToggle.addEventListener(
-  "click",
-  () => {
+figToggle.addEventListener("click", () => {
+  if (figItem) removeFig();
+  else addFig();
+});
 
-    if (
-      figItem
-    ) {
+document.getElementById("fig-prev").addEventListener("click", () => {
+  figEmotionIndex =
+    (figEmotionIndex - 1 + figEmotions.length) % figEmotions.length;
 
-      removeFig();
+  updateFigEmotion();
+});
 
-    } else {
+document.getElementById("fig-next").addEventListener("click", () => {
+  figEmotionIndex = (figEmotionIndex + 1) % figEmotions.length;
+  updateFigEmotion();
+});
 
-      addFig();
-    }
-  }
-);
+document.getElementById("random-fig").addEventListener("click", () => {
+  figEmotionIndex = Math.floor(Math.random() * figEmotions.length);
+  updateFigEmotion();
 
-document
-  .getElementById(
-    "fig-prev"
-  )
-  .addEventListener(
-    "click",
-    () => {
+  if (!figItem) addFig();
+});
 
-      figEmotionIndex =
-        (
-          figEmotionIndex -
-          1 +
-          figEmotions.length
-        ) %
-        figEmotions.length;
+/* SHOT MODE */
 
-      updateFigEmotion();
-    }
-  );
+let shotMode = "single";
 
-document
-  .getElementById(
-    "fig-next"
-  )
-  .addEventListener(
-    "click",
-    () => {
+const singleMode = document.getElementById("single-mode");
+const stripMode = document.getElementById("strip-mode");
+const takeButton = document.getElementById("take-photo");
 
-      figEmotionIndex =
-        (
-          figEmotionIndex +
-          1
-        ) %
-        figEmotions.length;
+function setShotMode(mode) {
+  shotMode = mode;
 
-      updateFigEmotion();
-    }
-  );
+  singleMode.classList.toggle("active", mode === "single");
+  stripMode.classList.toggle("active", mode === "strip");
 
-document
-  .getElementById(
-    "random-fig"
-  )
-  .addEventListener(
-    "click",
-    () => {
+  singleMode.setAttribute("aria-pressed", String(mode === "single"));
+  stripMode.setAttribute("aria-pressed", String(mode === "strip"));
 
-      figEmotionIndex =
-        Math.floor(
-          Math.random() *
-          figEmotions.length
-        );
-
-      updateFigEmotion();
-
-      if (
-        !figItem
-      ) {
-
-        addFig();
-      }
-    }
-  );
-
-/* =========================================================
-   SHOT MODE
-========================================================= */
-
-let shotMode =
-  "single";
-
-const singleMode =
-  document.getElementById(
-    "single-mode"
-  );
-
-const stripMode =
-  document.getElementById(
-    "strip-mode"
-  );
-
-const takeButton =
-  document.getElementById(
-    "take-photo"
-  );
-
-function setShotMode(
-  mode
-) {
-
-  shotMode =
-    mode;
-
-  singleMode.classList.toggle(
-    "active",
-    mode === "single"
-  );
-
-  stripMode.classList.toggle(
-    "active",
-    mode === "strip"
-  );
-
-  takeButton.textContent =
-    mode === "single"
-      ? "TAKE PHOTO"
-      : "TAKE 4 PHOTOS";
+  takeButton.textContent = mode === "single"
+    ? "TAKE PHOTO"
+    : "TAKE 4 PHOTOS";
 }
 
-singleMode.addEventListener(
-  "click",
-  () => {
+singleMode.addEventListener("click", () => setShotMode("single"));
+stripMode.addEventListener("click", () => setShotMode("strip"));
 
-    setShotMode(
-      "single"
-    );
-  }
-);
-
-stripMode.addEventListener(
-  "click",
-  () => {
-
-    setShotMode(
-      "strip"
-    );
-  }
-);
-
-/* =========================================================
-   CAPTURE CANVAS
-========================================================= */
+/* CANVAS DRAWING */
 
 function drawCover(
   context,
@@ -2834,255 +1701,80 @@ function drawCover(
   destinationHeight,
   mirror = false
 ) {
+  const scale = Math.max(
+    destinationWidth / sourceWidth,
+    destinationHeight / sourceHeight
+  );
 
-  const scale =
-    Math.max(
-      destinationWidth /
-        sourceWidth,
-      destinationHeight /
-        sourceHeight
-    );
-
-  const width =
-    sourceWidth *
-    scale;
-
-  const height =
-    sourceHeight *
-    scale;
-
-  const x =
-    (
-      destinationWidth -
-      width
-    ) / 2;
-
-  const y =
-    (
-      destinationHeight -
-      height
-    ) / 2;
+  const width = sourceWidth * scale;
+  const height = sourceHeight * scale;
+  const x = (destinationWidth - width) / 2;
+  const y = (destinationHeight - height) / 2;
 
   context.save();
 
-  if (
-    mirror
-  ) {
-
-    context.translate(
-      destinationWidth,
-      0
-    );
-
-    context.scale(
-      -1,
-      1
-    );
-
-    context.drawImage(
-      source,
-      x,
-      y,
-      width,
-      height
-    );
-
-  } else {
-
-    context.drawImage(
-      source,
-      x,
-      y,
-      width,
-      height
-    );
+  if (mirror) {
+    context.translate(destinationWidth, 0);
+    context.scale(-1, 1);
   }
 
+  context.drawImage(source, x, y, width, height);
   context.restore();
 }
 
-/* =========================================================
-   WAIT FOR IMAGE
-========================================================= */
-
-function ensureImage(
-  image
-) {
-
-  return new Promise(
-    resolve => {
-
-      if (
-        image.complete &&
-        image.naturalWidth
-      ) {
-
-        resolve();
-
-        return;
-      }
-
-      image.addEventListener(
-        "load",
-        resolve,
-        {
-          once: true
-        }
-      );
-
-      image.addEventListener(
-        "error",
-        resolve,
-        {
-          once: true
-        }
-      );
+function ensureImage(image) {
+  return new Promise(resolve => {
+    if (image.complete && image.naturalWidth) {
+      resolve();
+      return;
     }
-  );
+
+    image.addEventListener("load", resolve, { once: true });
+    image.addEventListener("error", resolve, { once: true });
+  });
 }
 
-/* =========================================================
-   WRAP TEXT
-========================================================= */
+function wrapText(context, text, maxWidth) {
+  const words = text.split(/\s+/);
+  const lines = [];
+  let line = "";
 
-function wrapText(
-  context,
-  text,
-  maxWidth
-) {
+  for (const word of words) {
+    const test = line ? `${line} ${word}` : word;
 
-  const words =
-    text.split(/\s+/);
-
-  const lines =
-    [];
-
-  let line =
-    "";
-
-  for (
-    const word
-    of words
-  ) {
-
-    const test =
-      line
-        ? `${line} ${word}`
-        : word;
-
-    if (
-      context.measureText(
-        test
-      ).width >
-        maxWidth &&
-      line
-    ) {
-
-      lines.push(
-        line
-      );
-
-      line =
-        word;
-
+    if (context.measureText(test).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
     } else {
-
-      line =
-        test;
+      line = test;
     }
   }
 
-  if (
-    line
-  ) {
-
-    lines.push(
-      line
-    );
-  }
-
+  if (line) lines.push(line);
   return lines;
 }
 
-/* =========================================================
-   DRAW OVERLAYS TO CANVAS
-========================================================= */
+async function drawStageItems(context) {
+  const items = [...overlayLayer.querySelectorAll(".stage-item")];
 
-async function drawStageItems(
-  context
-) {
+  for (const item of items) {
+    const image = item.querySelector("img");
+    await ensureImage(image);
 
-  const items =
-    [
-      ...overlayLayer
-        .querySelectorAll(
-          ".stage-item"
-        )
-    ];
+    if (!image.naturalWidth) continue;
 
-  for (
-    const item
-    of items
-  ) {
-
-    const image =
-      item.querySelector(
-        "img"
-      );
-
-    await ensureImage(
-      image
-    );
-
-    if (
-      !image.naturalWidth
-    ) {
-
-      continue;
-    }
-
-    const x =
-      parseFloat(
-        item.style.left
-      ) || 0;
-
-    const y =
-      parseFloat(
-        item.style.top
-      ) || 0;
-
-    const width =
-      item.offsetWidth;
-
-    const ratio =
-      image.naturalHeight /
-      image.naturalWidth;
-
-    const height =
-      width *
-      ratio;
+    const x = parseFloat(item.style.left) || 0;
+    const y = parseFloat(item.style.top) || 0;
+    const width = item.offsetWidth;
+    const ratio = image.naturalHeight / image.naturalWidth;
+    const height = width * ratio;
 
     const rotation =
-      (
-        parseFloat(
-          item.dataset.rotation
-        ) || 0
-      ) *
-      Math.PI /
-      180;
+      (parseFloat(item.dataset.rotation) || 0) * Math.PI / 180;
 
     context.save();
-
-    context.translate(
-      x +
-      width / 2,
-      y +
-      height / 2
-    );
-
-    context.rotate(
-      rotation
-    );
+    context.translate(x + width / 2, y + height / 2);
+    context.rotate(rotation);
 
     context.drawImage(
       image,
@@ -3092,457 +1784,217 @@ async function drawStageItems(
       height
     );
 
-    if (
-      item.dataset.type ===
-      "note"
-    ) {
+    if (item.dataset.type === "note") {
+      const text = item.dataset.text || "";
 
-      const text =
-        item.dataset.text ||
-        "";
+      context.fillStyle = "#111";
+      context.textAlign = "center";
+      context.textBaseline = "middle";
 
-      context.fillStyle =
-        "#111";
+      context.font = `700 ${Math.max(11, width / 13)}px Quicksand`;
 
-      context.textAlign =
-        "center";
+      const maxTextWidth = width * .62;
+      const lines = wrapText(context, text, maxTextWidth).slice(0, 4);
+      const lineHeight = Math.max(13, width / 12);
+      const total = lines.length * lineHeight;
 
-      context.textBaseline =
-        "middle";
-
-      context.font =
-        `700 ${Math.max(
-          11,
-          width / 13
-        )}px Quicksand`;
-
-      const maxTextWidth =
-        width *
-        .62;
-
-      const lines =
-        wrapText(
-          context,
-          text,
-          maxTextWidth
-        ).slice(
-          0,
-          4
-        );
-
-      const lineHeight =
-        Math.max(
-          13,
-          width / 12
-        );
-
-      const total =
-        lines.length *
-        lineHeight;
-
-      lines.forEach(
-        (
+      lines.forEach((line, index) => {
+        context.fillText(
           line,
-          index
-        ) => {
-
-          context.fillText(
-            line,
-            0,
-            (
-              index *
-              lineHeight
-            ) -
-            total / 2 +
-            lineHeight / 2
-          );
-        }
-      );
+          0,
+          index * lineHeight - total / 2 + lineHeight / 2
+        );
+      });
     }
 
     context.restore();
   }
 }
 
-/* =========================================================
-   CAPTURE ONE PHOTO
-========================================================= */
+/* CREATE PHOTO */
 
 async function createShot() {
+  const shot = document.createElement("canvas");
+  shot.width = STAGE_W;
+  shot.height = STAGE_H;
 
-  const shot =
-    document.createElement(
-      "canvas"
-    );
+  const shotCtx = shot.getContext("2d");
 
-  shot.width =
-    STAGE_W;
-
-  shot.height =
-    STAGE_H;
-
-  const shotCtx =
-    shot.getContext(
-      "2d"
-    );
-
-  /* background */
-
-  if (
-    !video.hidden &&
-    video.readyState >= 2
-  ) {
-
+  if (!video.hidden && video.readyState >= 2) {
     drawCover(
-      shotCtx,
-      video,
-      video.videoWidth,
-      video.videoHeight,
-      STAGE_W,
-      STAGE_H,
+      shotCtx, video,
+      video.videoWidth, video.videoHeight,
+      STAGE_W, STAGE_H,
       cameraMirror
     );
 
   } else if (
-    uploadPhoto.style.display ===
-      "block" &&
+    uploadPhoto.style.display === "block" &&
     uploadPhoto.naturalWidth
   ) {
-
     drawCover(
-      shotCtx,
-      uploadPhoto,
-      uploadPhoto.naturalWidth,
-      uploadPhoto.naturalHeight,
-      STAGE_W,
-      STAGE_H,
+      shotCtx, uploadPhoto,
+      uploadPhoto.naturalWidth, uploadPhoto.naturalHeight,
+      STAGE_W, STAGE_H,
       cameraMirror
     );
 
   } else {
-
-    const gradient =
-      shotCtx.createLinearGradient(
-        0,
-        0,
-        STAGE_W,
-        STAGE_H
-      );
-
-    gradient.addColorStop(
-      0,
-      "#f7d7cc"
+    const gradient = shotCtx.createLinearGradient(
+      0, 0, STAGE_W, STAGE_H
     );
 
-    gradient.addColorStop(
-      1,
-      "#fff2dc"
-    );
+    gradient.addColorStop(0, "#f7d7cc");
+    gradient.addColorStop(1, "#fff2dc");
 
-    shotCtx.fillStyle =
-      gradient;
+    shotCtx.fillStyle = gradient;
+    shotCtx.fillRect(0, 0, STAGE_W, STAGE_H);
 
-    shotCtx.fillRect(
-      0,
-      0,
-      STAGE_W,
-      STAGE_H
-    );
+    shotCtx.fillStyle = "#a71929";
+    shotCtx.font = "34px Bungee";
+    shotCtx.textAlign = "center";
+    shotCtx.fillText("NO CAMERA.", STAGE_W / 2, 210);
 
-    shotCtx.fillStyle =
-      "#a71929";
-
-    shotCtx.font =
-      '34px Bungee';
-
-    shotCtx.textAlign =
-      "center";
-
-    shotCtx.fillText(
-      "NO CAMERA.",
-      STAGE_W / 2,
-      210
-    );
-
-    shotCtx.font =
-      '18px Bungee';
-
-    shotCtx.fillText(
-      "STILL EVIDENCE.",
-      STAGE_W / 2,
-      245
-    );
+    shotCtx.font = "18px Bungee";
+    shotCtx.fillText("STILL EVIDENCE.", STAGE_W / 2, 245);
   }
 
-  await drawStageItems(
-    shotCtx
-  );
-
-  /* Ninth Room stamp */
+  await drawStageItems(shotCtx);
 
   shotCtx.save();
 
-  shotCtx.fillStyle =
-    "rgba(239,255,0,.92)";
+  shotCtx.fillStyle = "rgba(239,255,0,.92)";
+  shotCtx.translate(92, 60);
+  shotCtx.rotate(-8 * Math.PI / 180);
+  shotCtx.fillRect(-73, -24, 210, 47);
 
-  shotCtx.translate(
-    92,
-    60
-  );
-
-  shotCtx.rotate(
-    -8 *
-    Math.PI /
-    180
-  );
-
-  shotCtx.fillRect(
-    -73,
-    -24,
-    210,
-    47
-  );
-
-  shotCtx.fillStyle =
-    "#111";
-
-  shotCtx.font =
-    "17px Bungee";
-
-  shotCtx.textAlign =
-    "left";
-
-  shotCtx.fillText(
-    "THE NINTH ROOM",
-    -60,
-    7
-  );
+  shotCtx.fillStyle = "#111";
+  shotCtx.font = "17px Bungee";
+  shotCtx.textAlign = "left";
+  shotCtx.fillText("THE NINTH ROOM", -60, 7);
 
   shotCtx.restore();
-
   return shot;
 }
 
-/* =========================================================
-   COUNTDOWN
-========================================================= */
+/* COUNTDOWN AND FLASH */
 
-const countdown =
-  document.getElementById(
-    "countdown"
-  );
+const countdown = document.getElementById("countdown");
+const flash = document.getElementById("flash");
 
-const flash =
-  document.getElementById(
-    "flash"
-  );
-
-function sleep(
-  milliseconds
-) {
-
-  return new Promise(
-    resolve => {
-
-      setTimeout(
-        resolve,
-        milliseconds
-      );
-    }
-  );
+function sleep(milliseconds) {
+  return new Promise(resolve => setTimeout(resolve, milliseconds));
 }
 
 async function countdownShot() {
-
-  countdown.hidden =
-    false;
-
-  for (
-    const number
-    of [3,2,1]
-  ) {
-
-    countdown.textContent =
-      number;
-
-    await sleep(
-      550
-    );
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
   }
 
-  countdown.textContent =
-    "★";
+  countdown.hidden = false;
 
-  await sleep(
-    150
-  );
+  for (const number of [3, 2, 1]) {
+    countdown.textContent = number;
+    await sleep(550);
+  }
 
-  countdown.hidden =
-    true;
+  countdown.textContent = "★";
+  await sleep(150);
+  countdown.hidden = true;
 }
 
 async function cameraFlash() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
 
-  flash.style.opacity =
-    "1";
-
-  await sleep(
-    90
-  );
-
-  flash.style.opacity =
-    "0";
-
-  await sleep(
-    120
-  );
+  flash.style.opacity = "1";
+  await sleep(90);
+  flash.style.opacity = "0";
+  await sleep(120);
 }
 
-/* =========================================================
-   SHOTS
-========================================================= */
+/* SHOTS */
 
-let shots =
-  [];
+let shots = [];
+let takingPhotos = false;
 
-let takingPhotos =
-  false;
+const outputCanvas = document.getElementById("output-canvas");
+const outputCtx = outputCanvas.getContext("2d");
 
-const outputCanvas =
-  document.getElementById(
-    "output-canvas"
-  );
+const downloadPhotoButton = document.getElementById("download-photo");
+const downloadStripButton = document.getElementById("download-strip");
+const retakeButton = document.getElementById("retake");
 
-const outputCtx =
-  outputCanvas.getContext(
-    "2d"
-  );
+/* HIRONO DIALOGUE */
 
-const downloadPhotoButton =
-  document.getElementById(
-    "download-photo"
-  );
-
-const downloadStripButton =
-  document.getElementById(
-    "download-strip"
-  );
-
-const retakeButton =
-  document.getElementById(
-    "retake"
-  );
-
-/* =========================================================
-   HIRONO
-========================================================= */
-
-const hirono =
-  document.getElementById(
-    "hirono"
-  );
-
-const hironoTalk =
-  document.getElementById(
-    "hirono-talk"
-  );
+const hirono = document.getElementById("hirono");
+const hironoTalk = document.getElementById("hirono-talk");
 
 const hironoLines = [
-
   "Okay. Try not to blink.",
-
   "Fig moved again.",
-
   "No, I am not fixing that picture.",
-
   "The googly eyes were your decision.",
-
   "Three... two... please stop moving.",
-
   "Fig, get back in the frame.",
-
   "I saw nothing. 📸"
-
 ];
 
-let hironoIndex =
-  0;
+let hironoIndex = 0;
 
-function hironoSay(
-  message = null
-) {
+function hironoSay(message = null) {
+  hironoTalk.textContent = message ?? hironoLines[hironoIndex];
 
-  hironoTalk.textContent =
-    message ??
-    hironoLines[
-      hironoIndex
-    ];
+  document.getElementById("hirono-announcement").textContent =
+    hironoTalk.textContent;
 
-  hironoTalk.style.display =
-    "block";
+  hironoTalk.style.display = "block";
+  hironoIndex = (hironoIndex + 1) % hironoLines.length;
 
-  hironoIndex =
-    (
-      hironoIndex +
-      1
-    ) %
-    hironoLines.length;
+  clearTimeout(hironoSay.timer);
 
-  clearTimeout(
-    hironoSay.timer
-  );
-
-  hironoSay.timer =
-    setTimeout(
-      () => {
-
-        hironoTalk.style.display =
-          "none";
-
-      },
-      2800
-    );
+  hironoSay.timer = setTimeout(() => {
+    hironoTalk.style.display = "none";
+  }, 2800);
 }
 
-hirono.addEventListener(
-  "click",
-  () => {
+hirono.addEventListener("click", () => hironoSay());
 
+hirono.addEventListener("keydown", event => {
+  if (event.key === "Enter" || event.key === " ") {
+    event.preventDefault();
     hironoSay();
   }
-);
+});
 
-/* =========================================================
-   DRAW OUTPUT
-========================================================= */
+/* DRAW OUTPUT */
 
 function drawOutput() {
+  const description = shots.length === 0
+    ? "Photobooth preview; no photos taken yet"
+    : shots.length === 1
+      ? "Photobooth preview showing one photo"
+      : `Photobooth preview showing ${shots.length} photos in a strip`;
+
+  outputCanvas.setAttribute("aria-label", description);
 
   outputCtx.clearRect(
-    0,
-    0,
+    0, 0,
     outputCanvas.width,
     outputCanvas.height
   );
 
-  outputCtx.fillStyle =
-    "#fff";
-
+  outputCtx.fillStyle = "#fff";
   outputCtx.fillRect(
-    0,
-    0,
+    0, 0,
     outputCanvas.width,
     outputCanvas.height
   );
 
-  outputCtx.fillStyle =
-    "#a71929";
-
-  outputCtx.font =
-    "26px Bungee";
-
-  outputCtx.textAlign =
-    "center";
+  outputCtx.fillStyle = "#a71929";
+  outputCtx.font = "26px Bungee";
+  outputCtx.textAlign = "center";
 
   outputCtx.fillText(
     "THE NINTH ROOM",
@@ -3550,15 +2002,9 @@ function drawOutput() {
     38
   );
 
-  if (
-    shots.length === 0
-  ) {
-
-    outputCtx.fillStyle =
-      "#d3cec4";
-
-    outputCtx.font =
-      "20px Bungee";
+  if (shots.length === 0) {
+    outputCtx.fillStyle = "#d3cec4";
+    outputCtx.font = "20px Bungee";
 
     outputCtx.fillText(
       "YOUR EVIDENCE",
@@ -3566,8 +2012,7 @@ function drawOutput() {
       510
     );
 
-    outputCtx.font =
-      "14px Bungee";
+    outputCtx.font = "14px Bungee";
 
     outputCtx.fillText(
       "WILL APPEAR HERE",
@@ -3578,57 +2023,22 @@ function drawOutput() {
     return;
   }
 
-  /* ONE PHOTO */
-
-  if (
-    shots.length === 1
-  ) {
-
-    const shot =
-      shots[0];
-
-    const x =
-      23;
-
-    const y =
-      65;
-
-    const width =
-      544;
-
-    const height =
-      348;
+  if (shots.length === 1) {
+    const shot = shots[0];
+    const x = 23, y = 65, width = 544, height = 348;
 
     outputCtx.drawImage(
       shot,
-      0,
-      0,
-      shot.width,
-      shot.height,
-      x,
-      y,
-      width,
-      height
+      0, 0, shot.width, shot.height,
+      x, y, width, height
     );
 
-    outputCtx.strokeStyle =
-      "#111";
+    outputCtx.strokeStyle = "#111";
+    outputCtx.lineWidth = 7;
+    outputCtx.strokeRect(x, y, width, height);
 
-    outputCtx.lineWidth =
-      7;
-
-    outputCtx.strokeRect(
-      x,
-      y,
-      width,
-      height
-    );
-
-    outputCtx.fillStyle =
-      "#111";
-
-    outputCtx.font =
-      "15px Bungee";
+    outputCtx.fillStyle = "#111";
+    outputCtx.font = "15px Bungee";
 
     outputCtx.fillText(
       "HIRONO TOOK THIS. FIG PROBABLY COMPLAINED.",
@@ -3639,74 +2049,28 @@ function drawOutput() {
     return;
   }
 
-  /* FOUR PHOTO STRIP */
+  const left = 35;
+  const width = 520;
+  const height = 226;
+  const gap = 15;
+  const top = 60;
 
-  const left =
-    35;
+  shots.slice(0, 4).forEach((shot, index) => {
+    const y = top + index * (height + gap);
 
-  const width =
-    520;
-
-  const height =
-    226;
-
-  const gap =
-    15;
-
-  const top =
-    60;
-
-  shots
-    .slice(
-      0,
-      4
-    )
-    .forEach(
-      (
-        shot,
-        index
-      ) => {
-
-        const y =
-          top +
-          index *
-          (
-            height +
-            gap
-          );
-
-        outputCtx.drawImage(
-          shot,
-          0,
-          0,
-          shot.width,
-          shot.height,
-          left,
-          y,
-          width,
-          height
-        );
-
-        outputCtx.strokeStyle =
-          "#111";
-
-        outputCtx.lineWidth =
-          5;
-
-        outputCtx.strokeRect(
-          left,
-          y,
-          width,
-          height
-        );
-      }
+    outputCtx.drawImage(
+      shot,
+      0, 0, shot.width, shot.height,
+      left, y, width, height
     );
 
-  outputCtx.fillStyle =
-    "#111";
+    outputCtx.strokeStyle = "#111";
+    outputCtx.lineWidth = 5;
+    outputCtx.strokeRect(left, y, width, height);
+  });
 
-  outputCtx.font =
-    "14px Bungee";
+  outputCtx.fillStyle = "#111";
+  outputCtx.font = "14px Bungee";
 
   outputCtx.fillText(
     "FIG DID NOT APPROVE THIS.",
@@ -3717,344 +2081,167 @@ function drawOutput() {
 
 drawOutput();
 
-/* =========================================================
-   TAKE PHOTO
-========================================================= */
+/* TAKE PHOTO */
 
-takeButton.addEventListener(
-  "click",
-  async () => {
+takeButton.addEventListener("click", async () => {
+  if (takingPhotos) return;
 
-    if (
-      takingPhotos
-    ) {
+  takingPhotos = true;
+  takeButton.disabled = true;
 
-      return;
-    }
+  shots = [];
+  drawOutput();
 
-    takingPhotos =
-      true;
+  const total = shotMode === "strip" ? 4 : 1;
 
-    takeButton.disabled =
-      true;
-
-    shots =
-      [];
-
-    drawOutput();
-
-    const total =
-      shotMode === "strip"
-        ? 4
-        : 1;
-
-    hironoSay(
-      total === 4
-        ? "Four pictures. Don't make this difficult."
-        : "Okay. One picture."
-    );
-
-    for (
-      let index = 0;
-      index < total;
-      index++
-    ) {
-
-      status.textContent =
-        `HIRONO IS TAKING PHOTO ${index + 1}/${total}...`;
-
-      /* change Fig slightly between strip shots */
-
-      if (
-        total === 4 &&
-        figItem &&
-        index > 0
-      ) {
-
-        figEmotionIndex =
-          Math.floor(
-            Math.random() *
-            figEmotions.length
-          );
-
-        updateFigEmotion();
-      }
-
-      await countdownShot();
-
-      await cameraFlash();
-
-      const shot =
-        await createShot();
-
-      shots.push(
-        shot
-      );
-
-      drawOutput();
-
-      await sleep(
-        420
-      );
-    }
-
-    takingPhotos =
-      false;
-
-    takeButton.disabled =
-      false;
-
-    retakeButton.disabled =
-      false;
-
-    downloadPhotoButton.disabled =
-      shots.length !== 1;
-
-    downloadStripButton.disabled =
-      shots.length !== 4;
-
-    status.textContent =
-      "DONE. HIRONO HAS SEEN ENOUGH.";
-
-    hironoSay(
-      shots.length === 4
-        ? "There. Four pieces of evidence."
-        : "That's actually kind of cute."
-    );
-  }
-);
-
-/* =========================================================
-   DOWNLOAD
-========================================================= */
-
-function downloadCanvas(
-  canvas,
-  filename
-) {
-
-  const link =
-    document.createElement(
-      "a"
-    );
-
-  link.href =
-    canvas.toDataURL(
-      "image/png"
-    );
-
-  link.download =
-    filename;
-
-  document.body.appendChild(
-    link
+  hironoSay(
+    total === 4
+      ? "Four pictures. Don't make this difficult."
+      : "Okay. One picture."
   );
 
-  link.click();
+  for (let index = 0; index < total; index++) {
+    status.textContent =
+      `HIRONO IS TAKING PHOTO ${index + 1}/${total}...`;
 
+    if (total === 4 && figItem && index > 0) {
+      figEmotionIndex = Math.floor(
+        Math.random() * figEmotions.length
+      );
+      updateFigEmotion();
+    }
+
+    await countdownShot();
+    await cameraFlash();
+
+    const shot = await createShot();
+    shots.push(shot);
+
+    drawOutput();
+    await sleep(420);
+  }
+
+  takingPhotos = false;
+  takeButton.disabled = false;
+  retakeButton.disabled = false;
+
+  downloadPhotoButton.disabled = shots.length !== 1;
+  downloadStripButton.disabled = shots.length !== 4;
+
+  status.textContent = "DONE. HIRONO HAS SEEN ENOUGH.";
+
+  hironoSay(
+    shots.length === 4
+      ? "There. Four pieces of evidence."
+      : "That's actually kind of cute."
+  );
+});
+
+/* DOWNLOAD */
+
+function downloadCanvas(canvas, filename) {
+  const link = document.createElement("a");
+
+  link.href = canvas.toDataURL("image/png");
+  link.download = filename;
+
+  document.body.appendChild(link);
+  link.click();
   link.remove();
 }
 
-downloadPhotoButton.addEventListener(
-  "click",
-  () => {
+downloadPhotoButton.addEventListener("click", () => {
+  if (shots.length !== 1) return;
 
-    if (
-      shots.length !== 1
-    ) {
+  downloadCanvas(shots[0], "ninth-room-photo.png");
+  hironoSay("You're keeping that one?");
+});
 
-      return;
-    }
+downloadStripButton.addEventListener("click", () => {
+  if (shots.length !== 4) return;
 
-    downloadCanvas(
-      shots[0],
-      "ninth-room-photo.png"
-    );
+  downloadCanvas(outputCanvas, "ninth-room-photostrip.png");
+  hironoSay("Evidence successfully stolen.");
+});
 
-    hironoSay(
-      "You're keeping that one?"
-    );
-  }
-);
+/* CLEAR PHOTOS */
 
-downloadStripButton.addEventListener(
-  "click",
-  () => {
+retakeButton.addEventListener("click", () => {
+  shots = [];
+  drawOutput();
 
-    if (
-      shots.length !== 4
-    ) {
+  downloadPhotoButton.disabled = true;
+  downloadStripButton.disabled = true;
+  retakeButton.disabled = true;
 
-      return;
-    }
+  status.textContent = "PHOTOS CLEARED. HIRONO IS READY AGAIN.";
+});
 
-    downloadCanvas(
-      outputCanvas,
-      "ninth-room-photostrip.png"
-    );
+/* CLEAR DECOR */
 
-    hironoSay(
-      "Evidence successfully stolen."
-    );
-  }
-);
+document.getElementById("clear-decor")
+  .addEventListener("click", () => {
+    overlayLayer.innerHTML = "";
 
-/* =========================================================
-   CLEAR PHOTOS
-========================================================= */
+    figItem = null;
+    figToggle.textContent = "ADD FIG";
+    figToggle.setAttribute("aria-pressed", "false");
 
-retakeButton.addEventListener(
-  "click",
-  () => {
+    selectItem(null);
+    status.textContent = "DECORATIONS CLEARED.";
+  });
 
-    shots =
-      [];
+/* KIWI MENU */
 
-    drawOutput();
+const kiwiButton = document.getElementById("kiwi-button");
+const kiwiDropdown = document.getElementById("kiwi-dropdown");
 
-    downloadPhotoButton.disabled =
-      true;
+function setKiwiMenu(open) {
+  kiwiDropdown.hidden = !open;
 
-    downloadStripButton.disabled =
-      true;
-
-    retakeButton.disabled =
-      true;
-
-    status.textContent =
-      "PHOTOS CLEARED. HIRONO IS READY AGAIN.";
-  }
-);
-
-/* =========================================================
-   CLEAR DECOR
-========================================================= */
-
-document
-  .getElementById(
-    "clear-decor"
-  )
-  .addEventListener(
-    "click",
-    () => {
-
-      overlayLayer.innerHTML =
-        "";
-
-      figItem =
-        null;
-
-      figToggle.textContent =
-        "ADD FIG";
-
-      selectItem(
-        null
-      );
-
-      status.textContent =
-        "DECORATIONS CLEARED.";
-    }
-  );
-
-/* =========================================================
-   KIWI MENU
-========================================================= */
-
-const kiwiButton =
-  document.getElementById(
-    "kiwi-button"
-  );
-
-const kiwiDropdown =
-  document.getElementById(
-    "kiwi-dropdown"
-  );
-
-function setKiwiMenu(
-  open
-) {
-
-  kiwiDropdown.hidden =
-    !open;
-
+  kiwiButton.setAttribute("aria-expanded", String(open));
   kiwiButton.setAttribute(
-    "aria-expanded",
-    String(open)
+    "aria-label",
+    open ? "Close navigation" : "Open navigation"
   );
+
+  if (open) {
+    kiwiDropdown.querySelector("a")?.focus();
+  }
 }
 
-kiwiButton.addEventListener(
-  "click",
-  event => {
+kiwiButton.addEventListener("click", event => {
+  event.stopPropagation();
+  setKiwiMenu(kiwiDropdown.hidden);
+});
 
-    event.stopPropagation();
+kiwiDropdown.addEventListener("click", event => {
+  event.stopPropagation();
+});
 
-    setKiwiMenu(
-      kiwiDropdown.hidden
-    );
-  }
-);
+document.addEventListener("click", () => {
+  setKiwiMenu(false);
+});
 
-kiwiDropdown.addEventListener(
-  "click",
-  event => {
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    setKiwiMenu(false);
 
-    event.stopPropagation();
-  }
-);
-
-document.addEventListener(
-  "click",
-  () => {
-
-    setKiwiMenu(
-      false
-    );
-  }
-);
-
-document.addEventListener(
-  "keydown",
-  event => {
-
-    if (
-      event.key ===
-      "Escape"
-    ) {
-
-      setKiwiMenu(
-        false
-      );
-
-      selectItem(
-        null
-      );
+    if (kiwiDropdown.contains(document.activeElement)) {
+      kiwiButton.focus();
     }
+
+    selectItem(null);
   }
-);
+});
 
-/* =========================================================
-   STOP CAMERA WHEN LEAVING
-========================================================= */
+/* STOP CAMERA WHEN LEAVING */
 
-window.addEventListener(
-  "beforeunload",
-  () => {
-
-    if (
-      cameraStream
-    ) {
-
-      cameraStream
-        .getTracks()
-        .forEach(
-          track =>
-            track.stop()
-        );
-    }
+window.addEventListener("beforeunload", () => {
+  if (cameraStream) {
+    cameraStream.getTracks().forEach(track => track.stop());
   }
-);
-
+});
 </script>
 </body>
 </html>
