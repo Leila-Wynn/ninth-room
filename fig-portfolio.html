@@ -731,7 +731,7 @@ img {
 
 
 .studio-tab:hover,
-.studio-tab[aria-selected="true"] {
+.studio-tab[aria-pressed="true"] {
 
   background:
     var(--yellow);
@@ -4829,7 +4829,7 @@ body.caffeinated
         class="studio-tab"
         type="button"
         data-view="home"
-        aria-selected="true"
+        aria-pressed="true"
       >
 
         <span class="tab-icon">
@@ -4855,7 +4855,7 @@ body.caffeinated
         class="studio-tab"
         type="button"
         data-view="work"
-        aria-selected="false"
+        aria-pressed="false"
       >
 
         <span class="tab-icon">
@@ -4881,7 +4881,7 @@ body.caffeinated
         class="studio-tab"
         type="button"
         data-view="career"
-        aria-selected="false"
+        aria-pressed="false"
       >
 
         <span class="tab-icon">
@@ -4907,7 +4907,7 @@ body.caffeinated
         class="studio-tab"
         type="button"
         data-view="process"
-        aria-selected="false"
+        aria-pressed="false"
       >
 
         <span class="tab-icon">
@@ -4933,7 +4933,7 @@ body.caffeinated
         class="studio-tab"
         type="button"
         data-view="play"
-        aria-selected="false"
+        aria-pressed="false"
       >
 
         <span class="tab-icon">
@@ -4959,7 +4959,7 @@ body.caffeinated
         class="studio-tab"
         type="button"
         data-view="contact"
-        aria-selected="false"
+        aria-pressed="false"
       >
 
         <span class="tab-icon">
@@ -4986,7 +4986,7 @@ body.caffeinated
         id="secretTab"
         type="button"
         data-view="secret"
-        aria-selected="false"
+        aria-pressed="false"
         hidden
       >
 
@@ -8120,7 +8120,7 @@ function openView(
 
         button.setAttribute(
 
-          "aria-selected",
+          "aria-pressed",
 
           String(
             button.dataset.view ===
